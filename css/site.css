@@ -1,4 +1,4 @@
-/* site.css - v1.1.0 - 2026-12-17 */
+/* site.css - v1.2.0 - 2026-12-17 */
 /* Buldiy Marketing standalone site. Tokens and components from AGENT/ui-direction.md (sections 2 to 5). */
 
 :root {
@@ -2402,4 +2402,168 @@ html.js .plans.is-swap .plan__period {
   .plan--featured .plan__btn {
     background-position: 0% center;
   }
+}
+
+/* ---------- Photo gallery (photo-video page) ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bm-s-3);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.gallery__link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--bm-r-md);
+  background: var(--bm-wash);
+  box-shadow: var(--bm-sh-1);
+  line-height: 0;
+}
+
+.js .gallery__link {
+  cursor: zoom-in;
+}
+
+.gallery__link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery__link:focus-visible {
+  outline: 3px solid var(--bm-blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Photo lightbox (native dialog, built by js/site.js) ---------- */
+
+html.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 10, 14, 0.94);
+  color: var(--bm-paper);
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 10, 14, 0.94);
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lb-in 0.2s var(--bm-ease-out);
+  }
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bm-s-3);
+  min-height: 64px;
+  padding: var(--bm-s-3) var(--bm-s-4);
+}
+
+.lightbox__count {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__stage {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bm-s-2);
+  min-height: 0;
+  padding: 0 var(--bm-s-3) var(--bm-s-5);
+}
+
+.lightbox__figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-width: 0;
+}
+
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+}
+
+.lightbox__btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--bm-paper);
+  cursor: pointer;
+}
+
+.lightbox__btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox__btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+}
+
+.lightbox__btn:focus-visible {
+  outline: 3px solid var(--bm-paper);
+  outline-offset: 3px;
 }

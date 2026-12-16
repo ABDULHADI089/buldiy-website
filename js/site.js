@@ -1,4 +1,4 @@
-/* site.js - v1.1.0 - 2026-12-17 */
+/* site.js - v1.2.0 - 2026-12-17 */
 /* Progressive enhancement only. The site works without this file. */
 (function () {
   'use strict';
@@ -256,4 +256,146 @@
       });
     }
   }
+  /* ---------- photo gallery lightbox (guarded, progressive) ---------- */
+  var gallery = document.querySelector('[data-gallery]');
+  var galleryLinks = gallery ? Array.prototype.slice.call(gallery.querySelectorAll('a[href]')) : [];
+
+  if (galleryLinks.length && typeof HTMLDialogElement === 'function') {
+    var total = galleryLinks.length;
+    var current = 0;
+    var opener = null;
+    var icon = {
+      close: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      prev: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      next: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.setAttribute('aria-label', 'Photo viewer');
+    dialog.innerHTML =
+      '<div class="lightbox__bar">' +
+        '<p class="lightbox__count" aria-live="polite"></p>' +
+        '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close photo viewer">' + icon.close + '</button>' +
+      '</div>' +
+      '<div class="lightbox__stage">' +
+        '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous photo">' + icon.prev + '</button>' +
+        '<figure class="lightbox__figure"><img class="lightbox__img" alt=""></figure>' +
+        '<button type="button" class="lightbox__btn lightbox__next" aria-label="Next photo">' + icon.next + '</button>' +
+      '</div>';
+    document.body.appendChild(dialog);
+
+    var countEl = dialog.querySelector('.lightbox__count');
+    var imgEl = dialog.querySelector('.lightbox__img');
+    var figureEl = dialog.querySelector('.lightbox__figure');
+    var stageEl = dialog.querySelector('.lightbox__stage');
+    var closeBtn = dialog.querySelector('.lightbox__close');
+    var prevBtn = dialog.querySelector('.lightbox__prev');
+    var nextBtn = dialog.querySelector('.lightbox__next');
+
+    function preload(index) {
+      var pre = new Image();
+      pre.src = galleryLinks[(index + total) % total].getAttribute('href');
+    }
+
+    function showPhoto(index) {
+      current = (index + total) % total;
+      var link = galleryLinks[current];
+      var thumb = link.querySelector('img');
+      imgEl.setAttribute('src', link.getAttribute('href'));
+      imgEl.alt = thumb ? thumb.getAttribute('alt') || '' : '';
+      countEl.textContent = (current + 1) + ' / ' + total;
+      preload(current + 1);
+      preload(current - 1);
+    }
+
+    function openPhoto(index) {
+      opener = galleryLinks[index];
+      showPhoto(index);
+      root.classList.add('lb-open');
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      closeBtn.focus();
+    }
+
+    function closePhoto() {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+
+    galleryLinks.forEach(function (link, index) {
+      link.addEventListener('click', function (event) {
+        // Modified clicks (new tab, new window) keep the normal link behaviour.
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+        event.preventDefault();
+        openPhoto(index);
+      });
+    });
+
+    closeBtn.addEventListener('click', closePhoto);
+    prevBtn.addEventListener('click', function () { showPhoto(current - 1); });
+    nextBtn.addEventListener('click', function () { showPhoto(current + 1); });
+
+    // A click on the dark area around the photo closes the viewer.
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog || event.target === stageEl || event.target === figureEl) {
+        closePhoto();
+      }
+    });
+
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPhoto(current - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(current + 1);
+      } else if (event.key === 'Tab') {
+        // Focus stays inside the viewer while it is open.
+        if (event.shiftKey && document.activeElement === closeBtn) {
+          event.preventDefault();
+          nextBtn.focus();
+        } else if (!event.shiftKey && document.activeElement === nextBtn) {
+          event.preventDefault();
+          closeBtn.focus();
+        }
+      }
+    });
+
+    // Escape closes natively; closing always returns focus to the thumbnail that opened it.
+    dialog.addEventListener('close', function () {
+      root.classList.remove('lb-open');
+      if (opener) {
+        opener.focus();
+      }
+    });
+
+    // Optional swipe left or right on the photo. Buttons and keys work without it.
+    var swipeX = null;
+    var swipeY = null;
+    stageEl.addEventListener('touchstart', function (event) {
+      if (event.touches.length !== 1) {
+        swipeX = null;
+        return;
+      }
+      swipeX = event.touches[0].clientX;
+      swipeY = event.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (event) {
+      if (swipeX === null || !event.changedTouches.length) {
+        return;
+      }
+      var dx = event.changedTouches[0].clientX - swipeX;
+      var dy = event.changedTouches[0].clientY - swipeY;
+      swipeX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        showPhoto(current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  }
+
 })();

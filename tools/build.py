@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-# Scratch generator (not part of the deliverable). Writes static HTML into the site folder.
+# build.py - v1.2.0 - 2026-12-17. Writes the static HTML into the site folder.
 import os
 
 OUT = "C:/Buldiy/buldiy-website"
 VER = "v1.1.0"
 DATE = "2026-12-17"
+# Pages changed in v1.2.0 carry the new version; the others keep VER.
+PAGE_VER = {"photo-video.html": "v1.2.0"}
 SITE = "https://abdulhadi089.github.io/buldiy-website/"
 SITE_NAME = "Buldiy Marketing"
 LIVE = "https://buldiymarketing.com/"
@@ -272,7 +274,7 @@ def page(c, title, desc, body, canonical=None, og_stem="hero", noindex=False, ba
     ]
     head_html = "\n  ".join(head)
     return (
-        f"<!-- {c['file']} - {VER} - {DATE} -->\n"
+        f"<!-- {c['file']} - {PAGE_VER.get(c['file'], VER)} - {DATE} -->\n"
         "<!doctype html>\n"
         '<html lang="en">\n<head>\n  ' + head_html + "\n</head>\n<body>\n"
         '<a class="skip-link" href="#main">Skip to content</a>\n'
@@ -447,6 +449,52 @@ def body_social(c):
     return h + body + BAND + chips(c, "social-media")
 
 
+# Buldiy's own photos, live order (gallery-01 = chicken sign, then marketing-01, -02, -03, -05 to -15).
+# Tuple: file stem, alt text, 800 file width, 800 file height, 1600 file width, 1600 file height.
+# To drop a photo, delete its entry and its two files; the other stems keep their names.
+GALLERY_PHOTOS = [
+    ("gallery-01", "A lit oval shop sign in red and yellow on a wooden shelf, beside a framed picture and a plant.", 800, 599, 1600, 1198),
+    ("gallery-02", "Three cocktails in pink, pale green and amber, with orange slices, on a dark surface.", 800, 1201, 1066, 1600),
+    ("gallery-03", "A hand pours a red drink through a strainer into a glass with a red-sugared rim, on a dark bar counter.", 800, 1000, 1122, 1402),
+    ("gallery-04", "Two hands hold black pans of roast poultry pieces with herbs, beside an orange bowl on a dark background.", 800, 1201, 1066, 1600),
+    ("gallery-05", "A warm restaurant interior with wooden chairs, a set table, string lights, a plant and a black patio heater in the foreground.", 800, 1068, 1198, 1600),
+    ("gallery-06", "A white cup of latte with leaf-pattern foam beside a dessert, on a wooden table.", 800, 1201, 1066, 1600),
+    ("gallery-07", "A hand sets a plate of roast poultry pieces with brown sauce, red pepper strips and herbs on a dark background.", 800, 1201, 1066, 1600),
+    ("gallery-08", "A dark mannequin in a white lace dress beside a cluster of white flowers in daylight.", 800, 1201, 1066, 1600),
+    ("gallery-09", "A slice of layered cake with red crumb and an orange garnish, beside a latte with leaf-pattern foam.", 800, 1067, 1200, 1600),
+    ("gallery-10", "A long outdoor restaurant table set with plates, glasses and cutlery, with a table card showing the number 56.", 800, 1201, 1066, 1600),
+    ("gallery-11", "A bar with backlit shelves of bottles, a lit pendant lamp and a beer tap tower in the foreground.", 800, 1201, 1066, 1600),
+    ("gallery-12", "A plate of seared meat under brown sauce, with mashed potato and sauteed vegetable strips.", 800, 1000, 1122, 1402),
+    ("gallery-13", "A hand resting on a laptop beside a clear dome-lidded cup with a straw and a milky drink.", 800, 1425, 898, 1600),
+    ("gallery-14", "A wrapped street-food roll in white paper on a printed sheet, with blurred meat cones behind.", 800, 1201, 1066, 1600),
+    ("gallery-15", "A hand holding a phone over a white cup of latte on a dark counter, with a blurred carton behind.", 800, 1201, 1066, 1600),
+]
+
+
+def gallery_section(c):
+    A = c["A"]
+    items = []
+    for stem, alt, w8, h8, w16, h16 in GALLERY_PHOTOS:
+        base = f"{A}images/gallery/{stem}"
+        items.append(
+            f'<li><a class="gallery__link" href="{base}-1600.webp">'
+            f'<img src="{base}-800.webp" srcset="{base}-800.webp 800w, {base}-1600.webp {w16}w" '
+            f'sizes="(min-width: 768px) 33vw, 50vw" width="{w8}" height="{h8}" '
+            f'loading="lazy" decoding="async" alt="{alt}"></a></li>'
+        )
+    return (
+        '<section class="section gallery-section" aria-labelledby="gallery-title">\n'
+        '  <div class="shell">\n'
+        '    <div class="section-head" data-reveal>\n'
+        '      <h2 id="gallery-title">Professional Photos, <span class="grad">Lasting Impressions</span></h2>\n'
+        '      <p class="lead">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>\n'
+        '    </div>\n'
+        '    <ul class="gallery" data-gallery>' + "".join(items) + "</ul>\n"
+        '  </div>\n'
+        '</section>\n'
+    )
+
+
 def body_photo(c):
     h = hero(
         c,
@@ -454,7 +502,7 @@ def body_photo(c):
         lead("We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence."),
         stem="photo-video",
     )
-    return h + BAND + chips(c, "photo-video")
+    return h + gallery_section(c) + BAND + chips(c, "photo-video")
 
 
 def body_crm(c):
