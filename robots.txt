@@ -1,0 +1,5 @@
+# robots.txt - v1.1.0 - 2026-12-17
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulhadi089.github.io/buldiy-website/sitemap.xml
