@@ -1,4 +1,4 @@
-// ui/tabs.js - v4.1.0 - 2026-12-17
+// ui/tabs.js - v4.3.0 - 2026-12-18
 // CRM module tabs (ported from v3): arrows, Home and End; the workflow nodes light one by one.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));

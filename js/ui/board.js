@@ -1,4 +1,4 @@
-// ui/board.js - v4.1.0 - 2026-12-17
+// ui/board.js - v4.3.0 - 2026-12-18
 // Live deal board (ported from v3): click or drag a deal to the next stage; the demo moves one deal once.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));

@@ -1,4 +1,4 @@
-/* site.src.css - v4.1.0 - 2026-12-17 (readable source; build.py minifies it into css/site.css) */
+/* site.src.css - v4.3.0 - 2026-12-18 (readable source; build.py minifies it into css/site.css) */
 
 /* view transitions (spec 8.5 V): an iris between pages; reduced motion and static get the plain navigation */
 @view-transition { navigation: auto; }
@@ -247,10 +247,31 @@ html.js[data-tier="full"] .hdr__nav.is-open .hdr__item:nth-child(4), html.js[dat
   .hero--home .hero__copy { padding-top: 46svh; }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .hero--home .hero__copy { padding-top: 54svh; } }
-@media (max-width: 767px) { .hero--home .hero__copy { padding-top: 52svh; } .hero--inner .hero__copy { padding-top: 30svh; } }
+@media (max-width: 767px) { .hero--home .hero__copy { padding-top: 52svh; } .hero--inner .hero__copy { padding-top: calc(var(--b4-header) + var(--b4-s-5)); } }
 @media (max-width: 767px) { .hero__title, .page-title { letter-spacing: -0.01em; } }
 .hero--inner .hero__copy { padding-top: var(--b4-s-9); }
-@media (max-width: 767px) { .hero--inner .hero__copy { padding-top: 30svh; } }
+@media (max-width: 767px) { .hero--inner .hero__copy { padding-top: calc(var(--b4-header) + var(--b4-s-5)); } }
+/* below 1024 px the Web and Social heroes stack (headline first, then the real photo). v4.2: they were a row, so the photo sat off-screen (phones);
+   v4.3: the same from 768 px, where the web frame had zero width beside the 72rem shell on lite, flat and static */
+@media (max-width: 1023px) {
+  .hero--web, .hero--social { display: flex; flex-direction: column; min-height: 0; padding-block: var(--b4-s-6) var(--b4-s-9); }
+  .hero--web .shell, .hero--social .shell { order: 1; }
+  .hero--web .frame, .hero--social .hero__visual-social { order: 2; margin-inline: var(--b4-gutter); align-self: stretch; }
+  .hero--web .hero__copy, .hero--social .hero__copy { padding-top: 0; }
+}
+/* 1024 px and wider, not full: the Web and Social heroes are two columns (copy, then the photo). Full keeps the photo behind the copy. */
+@media (min-width: 1024px) {
+  html:not([data-tier="full"]) .hero--web { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--b4-s-7); padding-inline: max(var(--b4-gutter), calc((100% - 72rem) / 2)); }
+  html:not([data-tier="full"]) .hero--web .shell { width: auto; margin: 0; }
+  html:not([data-tier="full"]) .hero--web .frame { margin: 0; }
+  html:not([data-tier="full"]) .hero--web .page-title { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); }
+  html:not([data-tier="full"]) .hero--social { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--b4-s-7); padding-inline: max(var(--b4-gutter), calc((100% - 72rem) / 2)); }
+  html:not([data-tier="full"]) .hero--social .shell { width: auto; margin: 0; grid-column: 1; grid-row: 1; }
+  html:not([data-tier="full"]) .hero--social .hero__visual-social { margin: 0; grid-column: 2; grid-row: 1; }
+  html:not([data-tier="full"]) .hero--social .page-title { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem); }
+}
+/* v4.3: the social Q&A puts the article (itself a 12-column grid) inside a half-width column; the article stacks there */
+@media (min-width: 1024px) { .grid-split__media .qa { grid-template-columns: minmax(0, 1fr); align-items: start; } .grid-split__media .qa__q, .grid-split__media .qa__a { grid-column: auto; } }
 .hero--split { align-items: center; }
 
 /* ---------- marquee ---------- */
@@ -263,34 +284,55 @@ html.js[data-tier="full"] .hdr__nav.is-open .hdr__item:nth-child(4), html.js[dat
 .marquee__sep path { fill: none; stroke: var(--b4-violet); stroke-width: 56; stroke-linecap: round; stroke-linejoin: round; }
 html:not(.js) .marquee__row--2, html[data-tier="static"] .marquee__row--2 { display: none; }
 
-/* ---------- flight (home) ---------- */
-.flight { position: relative; z-index: 2; padding-block: var(--b4-sec); }
-.flight__stage { position: relative; }
-.flight__title { position: relative; z-index: 3; font-size: var(--b4-fs-h2); font-weight: 800; line-height: .98; letter-spacing: -0.02em; }
-.flight__ghost { display: none; }
-.flight__list { display: grid; gap: var(--b4-s-6); grid-template-columns: 1fr; margin-top: var(--b4-s-7); }
-.panel { --pc: #7b00ff; position: relative; display: block; width: 100%; max-width: 400px; margin-inline: auto; aspect-ratio: 4 / 5; border-radius: var(--b4-r-l); overflow: clip; background: var(--b4-night); box-shadow: 0 28px 80px -24px color-mix(in srgb, var(--pc) 62%, transparent); border: 1px solid var(--b4-line); color: #fff; text-decoration: none; }
-.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.panel__scrim { position: absolute; inset: 0; background: var(--b4-scrim-photo); }
-.panel__name { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--b4-s-5); font-family: var(--b4-display); font-stretch: var(--b4-wdth); font-weight: 800; font-size: calc(var(--b4-fs-h3) * 1.2); line-height: 1; color: #fff; transition: font-stretch .24s; }
-.panel:hover .panel__name, .panel:focus-visible .panel__name { font-stretch: 120%; }
-.panel__chips { position: absolute; left: var(--b4-s-5); bottom: calc(var(--b4-s-5) + 56px); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* ---------- services (home) ----------
+   Below 1024 px: one vertical stack. 1024 px and wider: a horizontal track.
+   Motion on (full, lite, flat): the track is pinned and moves sideways with the scroll; full adds depth, rotateY and a streak
+   that follows scroll speed (set from motion/home.js). Static, reduced motion and no-JS: a scroll-snap row (keyboard: focus the row, arrow keys). */
+.svc { position: relative; z-index: 2; padding-block: var(--b4-sec); overflow: clip; }
+.svc__head { margin-bottom: var(--b4-s-7); }
+.svc__head h2 { font-size: var(--b4-fs-h2); font-weight: 800; line-height: .98; letter-spacing: -0.02em; }
+.svc__pin { position: relative; }
+.svc__track { position: relative; display: grid; gap: var(--b4-s-6); padding-inline: var(--b4-gutter); }
+.svc__track:focus-visible { border-radius: var(--b4-r-m); }
+.svc__streak { display: none; }
+.svc__card { --pc: #7b00ff; position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--b4-r-l); overflow: clip; background: var(--b4-night); border: 1px solid var(--b4-line); box-shadow: 0 28px 80px -28px color-mix(in srgb, var(--pc) 60%, transparent); transform-origin: 50% 50%; }
+.svc__media { position: relative; display: block; flex: 0 0 auto; aspect-ratio: 4 / 3; overflow: clip; background: var(--b4-deep); }
+.svc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--b4-ease-out); }
+.svc__scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 6, 26, .5) 0%, rgba(5, 6, 26, 0) 45%); pointer-events: none; }
+.svc__chips { position: absolute; left: var(--b4-s-5); bottom: var(--b4-s-5); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.svc__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--b4-s-3); padding: var(--b4-s-5); color: var(--b4-text); text-decoration: none; }
+.svc__body:focus-visible { outline-offset: -4px; }
+.svc__title { font-size: var(--b4-fs-h3); font-weight: 800; font-stretch: var(--b4-wdth); line-height: 1.02; letter-spacing: -0.01em; transition: font-stretch .24s; }
+.svc__line { font-size: var(--b4-fs-body); line-height: 1.5; color: var(--b4-muted); max-width: 62ch; }
+.svc__more { margin-top: auto; padding-top: var(--b4-s-2); font-family: var(--b4-sans); font-weight: 700; font-size: var(--b4-fs-small); color: var(--pct, var(--b4-text)); }
+.svc__card:hover .svc__img, .svc__card:focus-within .svc__img { transform: scale(1.03); }
+.svc__card { transition: box-shadow .4s var(--b4-ease-out); }
+.svc__card:hover, .svc__card:focus-within { box-shadow: 0 32px 90px -22px color-mix(in srgb, var(--pc) 85%, transparent); }
+.svc__body:hover .svc__more, .svc__body:focus-visible .svc__more { letter-spacing: .02em; }
+.svc__body:hover .svc__title, .svc__body:focus-visible .svc__title { font-stretch: 120%; }
+.svc__body:hover .svc__more, .svc__body:focus-visible .svc__more { text-decoration: underline; text-underline-offset: 4px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--b4-sans); font-weight: 600; font-size: 13px; line-height: 1; color: var(--b4-text); background: var(--b4-night); border-radius: 8px; padding: 6px 10px; }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--b4-blue-text)); }
 .chip--progress { --dot: var(--b4-stage-progress); }
 .chip--closed { --dot: var(--b4-stage-closed); }
 .chip-stage { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: var(--b4-violet); color: #fff; font-family: var(--b4-sans); font-weight: 600; font-size: 13px; }
 .chip-stage--inline { margin-left: 8px; height: auto; padding: 4px 8px; font-size: 12px; background: var(--b4-grad); }
-.flight__ghost { position: absolute; }
-html.js[data-tier="full"] .flight { height: 100svh; padding: 0; }
-html.js[data-tier="full"] .flight__stage { height: 100svh; overflow: clip; perspective: 1000px; perspective-origin: 50% 45%; }
-html.js[data-tier="full"] .flight__list { display: block; margin: 0; }
-html[data-tier="full"].motion-on .panel { opacity: 0; }
-html.js[data-tier="full"] .panel { position: absolute; left: 50%; top: 50%; width: clamp(260px, 26vw, 400px); max-width: none; margin: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
-html.js[data-tier="full"] .flight__title { position: absolute; top: calc(var(--b4-header) + 24px); left: max(var(--b4-gutter), calc((100% - 72rem) / 2)); right: var(--b4-gutter); }
-html.js[data-tier="full"] .flight__ghost { display: block; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: calc(var(--b4-fs-mega) * 2); font-weight: 900; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .3); z-index: 1; pointer-events: none; }
-@media (min-width: 640px) and (max-width: 1023px) { .flight__list { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .flight__list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) and (max-width: 1023px) { .svc__media { aspect-ratio: 16 / 10; } }
+@media (min-width: 1024px) {
+  .svc__track { display: flex; gap: var(--b4-s-6); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--b4-gutter), calc((100% - 72rem) / 2)); padding-inline: max(var(--b4-gutter), calc((100% - 72rem) / 2)); padding-bottom: var(--b4-s-3); }
+  .svc__card { flex: 0 0 min(64vw, 60rem); height: min(70svh, 46rem); scroll-snap-align: start; }
+  /* v4.3.0: the body keeps its own height (never clipped); the photo takes the rest of the card, with a floor of 36 % */
+  .svc__media { flex: 1 1 0; min-height: 36%; aspect-ratio: auto; }
+  .svc__body { flex: 0 0 auto; }
+  html.motion-on .svc { height: 100svh; padding: var(--b4-header) 0 0; display: flex; flex-direction: column; justify-content: center; }
+  html.motion-on .svc__pin { display: flex; flex-direction: column; justify-content: center; width: 100%; }
+  html.motion-on .svc__head { margin-bottom: var(--b4-s-6); }
+  html.motion-on .svc__track { overflow: visible; width: max-content; scroll-snap-type: none; padding-bottom: 0; }
+  html.motion-on .svc__card { will-change: transform; }
+}
+html.js[data-tier="full"].motion-on .svc__track { perspective: 1100px; perspective-origin: 50% 50%; }
+html.js[data-tier="full"].motion-on .svc__streak { display: block; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--streak, 0) * .9); transform: translateX(calc(var(--streak, 0) * -60px)); background: repeating-linear-gradient(90deg, transparent 0 160px, rgba(255, 255, 255, .10) 160px 161px, transparent 161px 260px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+@media (prefers-reduced-motion: reduce) { .svc__img { transition: none; } }
 
 /* ---------- scenes (home + service heroes) ---------- */
 .scene { position: relative; overflow: clip; z-index: 2; min-height: 70svh; display: flex; flex-direction: column; }
@@ -493,7 +535,7 @@ html.js[data-tier="full"] .cta__glow, html.js[data-tier="lite"] .cta__glow, html
 
 /* ---------- CRM modules: tabs (lite, flat, static, no-JS) and theatre (full, 1024 and up) ---------- */
 .modules { position: relative; margin-top: var(--b4-s-6); }
-.modules__tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--b4-line); }
+.modules__tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--b4-line); margin-inline: calc(var(--b4-gutter) * -1); padding-inline: var(--b4-gutter); scroll-padding-inline: var(--b4-gutter); }
 .modules__tabs::-webkit-scrollbar { display: none; }
 .modules__tab { flex: none; min-height: 48px; padding: 0 16px; background: none; border: 0; color: var(--b4-muted); font-family: var(--b4-display); font-stretch: 90%; font-weight: 700; font-size: 18px; white-space: nowrap; cursor: pointer; transition: color .24s; }
 .modules__tab:hover { color: var(--b4-text); }
@@ -753,7 +795,6 @@ html:not(.js) .hero__visual { position: relative; inset: auto; }
 html:not(.js) .hero--home .hero__copy { padding-top: 0; }
 html:not(.js) .universe, html:not(.js) .intro, html:not(.js) .cursor, html:not(.js) .hdr__motion { display: none !important; }
 html:not(.js) .bg-glow { position: absolute; }
-html:not(.js) .panel { opacity: 1; }
 html:not(.js) .lightbox { display: none; }
 html:not(.js) dialog.lightbox[open] { display: flex; }
 html:not(.js) .roller__item, html:not(.js) .roller__list { }

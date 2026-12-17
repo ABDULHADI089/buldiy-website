@@ -1,4 +1,4 @@
-// motion/inner.js - v4.1.0 - 2026-12-17
+// motion/inner.js - v4.3.0 - 2026-12-18
 // Motion for the inner pages (spec 8.4 M1-M3, W1, S1, P1, P2, C1, C2, K1, statement M2). Full tier pins the heroes.
 export function init({ gsap, ScrollTrigger, ctx, tier }) {
   const qa = (s, c = document) => Array.from(c.querySelectorAll(s));

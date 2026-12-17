@@ -1,4 +1,4 @@
-// three/universe.js - v4.1.0 - 2026-12-17
+// three/universe.js - v4.3.0 - 2026-12-18
 // The 3D Buldiy universe (spec 7): a glowing ribbon B traced from the logo, dust, nebula, a camera that flies
 // through the B's upper loop on Home, bloom on full, glow shells on lite, adaptive quality, poster handover.
 // Placement is stored as screen fractions, so the 3D B and the CSS poster share one centre at every width.
@@ -178,7 +178,7 @@ export async function startUniverse({ tier, page }) {
     scene.add(sp);
   });
 
-  // bloom (full only). BLOOM_ON is false in v4.1.0: with the EffectComposer the whole frame washes to a
+  // bloom (full only). BLOOM_ON is false (since v4.1.0): with the EffectComposer the whole frame washes to a
   // periwinkle (about #262a5a) in the tests, while the direct render stays at #05061a. Direct render is used.
   const BLOOM_ON = false;
   let composer = null;

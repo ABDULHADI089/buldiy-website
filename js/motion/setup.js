@@ -1,4 +1,4 @@
-// motion/setup.js - v4.1.0 - 2026-12-17
+// motion/setup.js - v4.3.0 - 2026-12-18
 // Loads GSAP + ScrollTrigger (every non-static tier) and Lenis (full tier), then the page module (spec 8.2).
 const ROOT = new URL('../../', import.meta.url);
 

@@ -1,10 +1,9 @@
-// fx/tilt.js - v4.1.0 - 2026-12-17
+// fx/tilt.js - v4.3.0 - 2026-12-18
 // Tilt cards (spec 8.5 T): perspective tilt up to 8 degrees and a glare that follows the pointer. Fine pointers only.
-// Flight panels (.panel) are placed by the scroll flight in full tier, so they never tilt there. No tilt while a deal is focused or dragged.
+// Services cards (.svc__card) carry their own 3D on full, so they do not tilt. No tilt while a deal is focused or dragged.
 export function initTilt(tier) {
   if (tier === 'static' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   document.querySelectorAll('[data-tilt]').forEach((el) => {
-    if (tier === 'full' && el.classList.contains('panel')) return;
     const glare = el.querySelector('.tilt__glare');
     el.style.transformStyle = 'preserve-3d';
     el.addEventListener('pointermove', (e) => {

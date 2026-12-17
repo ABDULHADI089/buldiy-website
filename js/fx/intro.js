@@ -1,4 +1,4 @@
-// fx/intro.js - v4.1.0 - 2026-12-17
+// fx/intro.js - v4.3.0 - 2026-12-18
 // Home intro (spec 9.13, payoff in v4.1): the B draws itself (about 1.3 s). Then an iris opens from the B's place
 // while the drawn B moves onto the hero poster. Skip button or Esc: a short fade, no iris.
 // The head script adds html.intro; without JS the failsafe CSS hides the overlay after 3 s.

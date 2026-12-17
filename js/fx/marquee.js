@@ -1,4 +1,4 @@
-// fx/marquee.js - v4.1.0 - 2026-12-17
+// fx/marquee.js - v4.3.0 - 2026-12-18
 // Two marquee rows (spec 8.5 Q). Full: speed and skew follow scroll velocity. Lite/flat: constant speed.
 // Static: one row, no movement. The frame loop stops when the marquee is off screen or the tab is hidden,
 // and starts again when either comes back.

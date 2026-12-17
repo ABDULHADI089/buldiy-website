@@ -1,4 +1,4 @@
-// tier.js - v4.1.0 - 2026-12-17
+// tier.js - v4.3.0 - 2026-12-18
 // Decides once per page load which experience runs: full, lite, flat or static (spec v4 section 6.1).
 // Reduced motion always wins, even over ?tier=. ?tier=full|lite|flat|static forces a tier for testing only.
 export function detectTier() {

@@ -1,5 +1,5 @@
-// motion/home.js - v4.1.0 - 2026-12-17
-// Home scroll story (spec 8.4 H1-H12). Full tier: pinned flight, three pinned scenes, pinned reel and roller.
+// motion/home.js - v4.3.0 - 2026-12-18
+// Home scroll story (spec 8.4 H1-H12). 1024 px+: pinned services track (full, lite, flat); full tier: three pinned scenes, pinned reel and roller.
 // Lite/flat: the same content in flow with light reveals.
 export function init({ gsap, ScrollTrigger, ctx, tier }) {
   const q = (s, c = document) => c.querySelector(s);
@@ -12,46 +12,71 @@ export function init({ gsap, ScrollTrigger, ctx, tier }) {
     // H1: hero progress feeds the universe camera
     ScrollTrigger.create({ trigger: '.hero--home', start: 'top top', end: 'bottom top', onUpdate: (self) => { progress.Uh = self.progress; } });
 
-    // H2: flight (full): panels fly towards the viewer, turn, and leave to the side
-    const flight = q('.flight');
-    if (flight && full) {
-      const cfg = qa('.flight .panel').map((el) => ({ el, z: Number(el.dataset.z), side: Number(el.dataset.side), y: Number(el.dataset.y) }));
-      const ghost = q('.flight__ghost');
-      const render = () => {
-        const Uf = progress.Uf;
-        const worldZ = Uf * 5300;
-        const spread = Math.min(window.innerWidth * 0.26, 380);
-        cfg.forEach(({ el, z, side, y }) => {
-          const rel = z + worldZ;
-          const x = side * spread * (1 + Math.max(0, rel) / 400);
-          const op = smooth(-3400, -2400, rel) * (1 - smooth(300, 650, rel));
-          el.style.opacity = op.toFixed(3);
-          el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y}px), ${Math.min(rel, 650).toFixed(1)}px) rotateY(${(side * -28)}deg)`;
-          el.style.pointerEvents = op < 0.05 ? 'none' : '';
-        });
-        if (ghost) {
-          const g = Math.min(Uf / 0.12, 1);
-          ghost.style.transform = `translateY(-50%) scale(${(1 + 2.2 * g).toFixed(3)})`;
-          ghost.style.opacity = (0.14 * (1 - g)).toFixed(3);
-        }
-      };
-      render();
-      ScrollTrigger.create({
-        trigger: flight, start: 'top top', end: '+=450%', pin: true, anticipatePin: 1, scrub: 0.8,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => { progress.Uf = self.progress; render(); },
-      });
-      cfg.forEach(({ el, z }) => el.addEventListener('focusin', () => {
-        const st = ScrollTrigger.getAll().find((t) => t.trigger === flight);
-        if (!st) return;
-        const y = st.start + (st.end - st.start) * (-z / 5300);
-        window.scrollTo({ top: y, behavior: 'instant' });
-      }));
-    } else if (flight) {
-      qa('.flight .panel').forEach((el) => {
-        gsap.fromTo(el, { rotateX: 18, y: 60, scale: 0.92, opacity: 0.4 },
-          { rotateX: 0, y: 0, scale: 1, opacity: 1, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: 0.4 } });
+    // H2: services. 1024 px and wider with motion on (full, lite, flat): one pinned horizontal track.
+    // Full adds depth and rotateY to the cards, moves the 3D camera through the B (progress.Uf), and drives a streak with scroll speed.
+    // Below 1024 px, and static or no-JS, nothing is pinned: the CSS stack or the scroll-snap row stands.
+    const svc = q('.svc');
+    if (svc) {
+      const track = q('.svc__track', svc);
+      const cards = qa('.svc__card', svc);
+      const streak = q('.svc__streak', svc);
+      const vw = () => document.documentElement.clientWidth;
+      ScrollTrigger.matchMedia({
+        '(min-width: 1024px)': () => {
+          // while pinned the track is not a keyboard stop (its cards are); the cleanup puts tabindex back
+          const ac = new AbortController();
+          track.removeAttribute('tabindex');
+          const dist = () => Math.max(0, track.scrollWidth - vw());
+          let centres = [];
+          const measure = () => { centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); };
+          const place = (p) => {
+            if (!full) return;
+            const x = -p * dist();
+            cards.forEach((card, i) => {
+              const c = (centres[i] + x - vw() / 2) / (vw() / 2);   // -1 at the left edge, 0 at the centre, +1 at the right edge
+              const a = Math.min(1, Math.abs(c));
+              const ry = Math.max(-24, Math.min(24, -c * 22));
+              card.style.transform = `translate3d(0, 0, ${(-a * 180).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${(1 - a * 0.06).toFixed(3)})`;
+            });
+          };
+          const st = ScrollTrigger.create({
+            trigger: svc, start: 'top top', end: () => '+=' + dist(), pin: true, anticipatePin: 1, scrub: 0.8,
+            invalidateOnRefresh: true,
+            animation: gsap.to(track, { x: () => -dist(), ease: 'none' }),
+            onRefresh: (self) => { measure(); place(self.progress); },
+            onUpdate: (self) => { progress.Uf = self.progress; place(self.progress); },
+          });
+          // a card that takes keyboard focus brings its place in the track into view
+          cards.forEach((card, i) => {
+            const body = card.querySelector('.svc__body');
+            if (body) body.addEventListener('focusin', () => {
+              const p = Math.max(0, Math.min(1, (centres[i] - vw() / 2) / Math.max(1, dist())));
+              window.scrollTo({ top: st.start + (st.end - st.start) * p, behavior: 'instant' });
+            }, { signal: ac.signal });
+          });
+          // streak: the scroll speed (smoothed) sets --streak on the full-tier streak layer
+          let tick = null;
+          if (full && streak) {
+            let last = window.scrollY; let v = 0;
+            tick = () => {
+              const y = window.scrollY; const d = Math.abs(y - last); last = y;
+              v += (Math.min(1, d / 48) - v) * 0.12;
+              streak.style.setProperty('--streak', v.toFixed(3));
+            };
+            gsap.ticker.add(tick);
+          }
+          return () => {
+            ac.abort();
+            track.setAttribute('tabindex', '0');
+            if (tick) gsap.ticker.remove(tick);
+            cards.forEach((card) => { card.style.transform = ''; });
+          };
+        },
+        '(max-width: 1023px)': () => {
+          // stacked cards rise once with the page (motion tiers only; without motion they simply sit in the stack)
+          gsap.fromTo(cards, { y: 48, opacity: 0.4 }, { y: 0, opacity: 1, stagger: 0.08, ease: 'none',
+            scrollTrigger: { trigger: track, start: 'top 90%', end: 'top 50%', scrub: 0.4 } });
+        },
       });
     }
 

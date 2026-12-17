@@ -1,4 +1,4 @@
-// main.js - v4.1.0 - 2026-12-17
+// main.js - v4.3.0 - 2026-12-18
 // Entry module. Order: tier -> UI (always, cheap) -> effects -> lazy motion libraries -> lazy 3D.
 // Every init runs inside its own try/catch: one failing feature never stops the page (failsafe, item 14).
 import { detectTier } from './tier.js';

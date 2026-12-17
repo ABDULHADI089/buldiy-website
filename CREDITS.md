@@ -1,8 +1,8 @@
-# Photo credits (v4.1.0)
+# Photo credits (v4.3.0)
 
-This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.1.0. Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history (v3.1.0 `812361d`, v2.0.0 `0de912b`).
+This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.3.0 (checked against the built HTML on 2026-12-18). Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history (v3.1.0 `812361d`, v2.0.0 `0de912b`).
 
-Each photo is a `{stem}-800.webp` (800 px) and/or `{stem}-1600.webp` (1600 px) WebP. Stock photos are in `images/photos/` and cropped to 3:2 (800×533 and 1600×1067). Buldiy's own gallery is in `images/gallery/`. Every `<img>` on the site carries its real width and height.
+Each photo is a `{stem}-800.webp` (800 px) and/or `{stem}-1600.webp` (1600 px) WebP; the stock HD photos also have `{stem}-2400.webp` (2400 px). Stock photos are in `images/stock-hd/` (v4.3.0), cropped to 4:5 panels, 16:9 scenes and 3:2 cards and heroes. Buldiy's own gallery is in `images/gallery/`. Share images (Open Graph and Twitter) are 1200 x 630 JPG files in `images/stock-hd/og/`. Every `<img>` on the site carries its real width and height.
 
 ## Buldiy's own gallery (photo-video page, and the Home reel, Marketing fan and Photo & Video collage) — © Buldiy Ltd
 
@@ -31,26 +31,26 @@ Notes:
 - Six photos show other businesses' names or logos (positions 6, 9, 11, 13, 14 and 15). The image inventory says to get the client's confirmation before publishing. They stay on the page as the client's live set until the client confirms; see `README.md` open items.
 - Alt text describes what is visible; it names no business.
 
-## Own photos on the Home page and elsewhere (v4.1.0)
+## Own photos on the Home page and elsewhere (v4.3.0)
 
-Home reel: `gallery-02, 03, 04, 05, 07, 08, 10, 12`. Home Photo & Video scene: `gallery-05`. Home panels: `gallery-02` (Marketing), `gallery-03` (Photo & Video). Marketing fan: `gallery-02, 05, 04`; Marketing card: `gallery-12`. Photo & Video collage: `gallery-05, 03, 04`. Photo & Video reel: all 15. OG: `gallery-05-1600` (Marketing), `gallery-02-1600` (Photo & Video).
+Home reel: `gallery-02, 03, 04, 05, 07, 08, 10, 12`. Home Photo & Video scene: `gallery-05`. Home services track: none in v4.3.0 (the five track photos are stock; `gallery-02` and `gallery-03` were on the track in v4.1.0 and now appear only in the reel and on their pages). Marketing fan: `gallery-02, 05, 04`; Marketing stack card (Photo & Video): `gallery-12`. Photo & Video collage: `gallery-05, 03, 04`. Photo & Video reel: all 15. OG: `gallery-05-1600` (Marketing), `gallery-02-1600` (Photo & Video).
 
-## Stock photos used in v4.1.0 (mood images, alt="", never captioned as Buldiy's team or work)
+## Stock photos from v4.1.0 (`images/photos/`, not used in v4.3.0)
 
-Stock photos are decorative mood images. They are never captioned, never placed next to words that name a client or a person, and never used in the reel, the sheet or the lightbox. Unsplash photos need no attribution under the licence; the names are kept for transparency. Photographer names come from the v2 and v3 credit records in git history.
+These files are in `images/photos/`. No page uses them in v4.3.0; they stay on disk until the owner decides (see `README.md`, Unused files). Stock photos are decorative mood images. They are never captioned, never placed next to words that name a client or a person, and never used in the reel, the sheet or the lightbox. Unsplash photos need no attribution under the licence; the names are kept for transparency. Photographer names come from the v2 and v3 credit records in git history.
 
-| Stem and files | Used on (v4.1.0) | Photographer | Photo page URL | Licence |
+| Stem and files | Used on (v4.1.0; not used in v4.3.0) | Photographer | Photo page URL | Licence |
 |---|---|---|---|---|
-| `design-work-1` (`-800`, `-1600`) | Home panel Web Design; Web Design hero frame; OG on web-design | Compagnons | https://unsplash.com/photos/website-wireframe-sketches-on-blue-_dJCBtdUu74 | Unsplash Licence |
-| `design-work-3` (`-800`, `-1600`) | Home scene Web Design | Amélie Mourichon | https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o | Unsplash Licence |
-| `design-work-4` (`-800`, `-1600`) | Marketing services card Web Design | Kelly Sikkema | https://unsplash.com/photos/person-drawing-on-tablet-at-workspace-Dx1b5ucschA | Unsplash Licence |
-| `abstract-tech-1` (`-800`, `-1600`) | Home flight panel CRM | همَّام (name as recorded in v2) | https://unsplash.com/photos/a-dark-blue-background-with-lines-of-light-QSmblh-rS40 | Unsplash Licence |
-| `phone-social-1` (`-800`, `-1600`) | Marketing services card Social Media | Gilles Lambert | https://unsplash.com/photos/silhouette-photo-of-person-holding-smartphone-pb_lF8VWaPU | Unsplash Licence |
-| `phone-social-3` (`-800`, `-1600`) | Home flight panel Social Media; Social Media Q&A card | Victor Larracuente | https://unsplash.com/photos/man-holding-black-android-smartphone-imjS0T-7PTs | Unsplash Licence |
-| `phone-social-4` (`-800`, `-1600`) | Home scene Social Media; Social Media hero; OG on social-media | Matt Wojtaś | https://unsplash.com/photos/black-smartphone--baMCm2CLKM | Unsplash Licence |
-| `cyprus-1` (`-800`, `-1600`) | Contact postcard; OG on contact | Fien Van Lint | https://unsplash.com/photos/stone-street-in-lefkara-with-shops-JMsiWTcEI5M | Unsplash Licence |
-| `agency-1` (`-1600`) | OG and Twitter image on index only (not shown on the page) | Vitaly Gariev | https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ | Unsplash Licence |
-| `crm` (`-1600`) | OG and Twitter image on crm only (OK for share use: it is never shown on the page, because the revenue figures in the picture are not Buldiy's results) | Antoni Shkraba | https://www.pexels.com/photo/statistics-displayed-on-a-monitor-5466250/ | Pexels License |
+| `design-work-1` (`-800`, `-1600`) | Not used in v4.3.0 (was: Home panel Web Design; Web Design hero frame; OG on web-design) | Compagnons | https://unsplash.com/photos/website-wireframe-sketches-on-blue-_dJCBtdUu74 | Unsplash Licence |
+| `design-work-3` (`-800`, `-1600`) | Not used in v4.3.0 (was: Home scene Web Design) | Amélie Mourichon | https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o | Unsplash Licence |
+| `design-work-4` (`-800`, `-1600`) | Not used in v4.3.0 (was: Marketing services card Web Design) | Kelly Sikkema | https://unsplash.com/photos/person-drawing-on-tablet-at-workspace-Dx1b5ucschA | Unsplash Licence |
+| `abstract-tech-1` (`-800`, `-1600`) | Not used in v4.3.0 (was: Home flight panel CRM) | همَّام (name as recorded in v2) | https://unsplash.com/photos/a-dark-blue-background-with-lines-of-light-QSmblh-rS40 | Unsplash Licence |
+| `phone-social-1` (`-800`, `-1600`) | Not used in v4.3.0 (was: Marketing services card Social Media) | Gilles Lambert | https://unsplash.com/photos/silhouette-photo-of-person-holding-smartphone-pb_lF8VWaPU | Unsplash Licence |
+| `phone-social-3` (`-800`, `-1600`) | Not used in v4.3.0 (was: Home flight panel Social Media; Social Media Q&A card) | Victor Larracuente | https://unsplash.com/photos/man-holding-black-android-smartphone-imjS0T-7PTs | Unsplash Licence |
+| `phone-social-4` (`-800`, `-1600`) | Not used in v4.3.0 (was: Home scene Social Media; Social Media hero; OG on social-media) | Matt Wojtaś | https://unsplash.com/photos/black-smartphone--baMCm2CLKM | Unsplash Licence |
+| `cyprus-1` (`-800`, `-1600`) | Not used in v4.3.0 (was: Contact postcard; OG on contact) | Fien Van Lint | https://unsplash.com/photos/stone-street-in-lefkara-with-shops-JMsiWTcEI5M | Unsplash Licence |
+| `agency-1` (`-1600`) | Not used in v4.3.0 (was: OG and Twitter image on index only (not shown on the page)) | Vitaly Gariev | https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ | Unsplash Licence |
+| `crm` (`-1600`) | Not used in v4.3.0 (was: OG and Twitter image on crm only (OK for share use: it is never shown on the page, because the revenue figures in the picture are not Buldiy's results)) | Antoni Shkraba | https://www.pexels.com/photo/statistics-displayed-on-a-monitor-5466250/ | Pexels License |
 
 Not used in v4.1.0: `camera-studio-1` (the empty studio; the user asked that the Photo & Video scene use Buldiy's own photos), `phone-social-2`, `design-work-2` (a readable personal name in the picture), `creative-team-*`, `workspace-1`, `agency-2..4`, `marketing`, `hero`, `web-design`, `social-media`, `photo-video`, `camera-studio-2/3`, `abstract-tech-2/3`, `cyprus-3`, `bg-blob-1/2`.
 
@@ -64,7 +64,15 @@ Not used in v4.1.0: `camera-studio-1` (the empty studio; the user asked that the
 
 | File | Used on | Source | Made by |
 |---|---|---|---|
-| `images/brand/b-poster-600.webp`, `images/brand/b-poster-1200.webp` | the B on every hero (still image before the 3D loads, and the permanent image on flat, static and no-JS), the 404 page | Buldiy's own logo: the 3000 px source PNG in the client folder (`Customers/Buldiy Ltd/AGENT/images/optimised-2026-12-16/source/692037e27d31bf3b422acb4c.png`) | `tools/make_poster.py` (Pillow, RGBA, LANCZOS resize, WebP quality 88). Not stock. |
+| `images/brand/b-poster-600.webp`, `images/brand/b-poster-1200.webp` | the B on index, crm, marketing, photo-video and contact (still image before the 3D loads, and the permanent image on flat, static and no-JS), and the 404 page; web-design and social-media have no 3D, so no B | Buldiy's own logo: the 3000 px source PNG in the client folder (`Customers/Buldiy Ltd/AGENT/images/optimised-2026-12-16/source/692037e27d31bf3b422acb4c.png`) | `tools/make_poster.py` (Pillow, RGBA, LANCZOS resize, WebP quality 88). Not stock. |
+
+## Buldiy logo (own; not a photo)
+
+| File | Used on | Notes |
+|---|---|---|
+| `images/brand/logo-buldiy-120.webp` | every page: header and footer logo, and the mock-up window bars | Buldiy's own logo |
+| `images/brand/logo-buldiy.webp` | `index.html` (Buldiy AI section, 400 x 400) | Buldiy's own logo |
+| `images/brand/logo-buldiy.png` | every page: favicon (`link rel="icon"`) | Buldiy's own logo |
 
 ## Vendored libraries (v4.1.0, served from `vendor/`, no CDN at run time)
 
@@ -75,3 +83,32 @@ Not used in v4.1.0: `camera-studio-1` (the empty studio; the user asked that the
 | Lenis (`vendor/lenis/`) | 1.3.31 | MIT | `vendor/LICENSES/lenis-LICENSE.txt` | © the Lenis authors. Full tier only. |
 
 Exact versions, source URLs and file sizes: `vendor/VERSIONS.txt`.
+
+## Stock photos v4.3 (HD, `images/stock-hd/`)
+
+These are the HD stock photos that v4.3.0 uses (`images/stock-hd/`). They replace the v4.1.0 stock slots listed above and add four panels for the Home services track (`marketing-panel`, `photovideo-panel`, `crm-panel-2`, `webdesign-panel-2`). All are from Pexels under the Pexels License (free to use, https://www.pexels.com/license/). The files are `{slug}-800.webp`, `{slug}-1600.webp` and `{slug}-2400.webp`. The slot map, sizes and original sizes are in `images/stock-hd/MANIFEST.md`. They are decorative mood images: alt text is empty and they are never captioned as Buldiy's team or work. The five share images in `images/stock-hd/og/` are 1200 x 630 JPG files made from the 1600 px files by `tools/make_og.py`; each carries the credit of its source slug.
+
+| Slug | Used on (v4.3.0) | Photographer | Source URL | Licence |
+|---|---|---|---|---|
+| `crm-panel` | Not used (kept) | Caleb Oquendo | https://www.pexels.com/photo/woman-in-control-room-monitoring-screens-39071423/ | Pexels License |
+| `webdesign-panel` | Not used (kept) | Stefan Lobont | https://www.pexels.com/photo/black-flat-screen-computer-monitor-4069064/ | Pexels License |
+| `social-panel` | Home services track | Tahir Osman | https://www.pexels.com/photo/a-person-using-a-smartphone-on-a-gimbal-13807652/ | Pexels License |
+| `webdesign-scene` | Home scene Web Design | Rubaitul Azad | https://www.pexels.com/photo/man-sitting-on-black-office-chair-while-using-laptop-12812687/ | Pexels License |
+| `social-scene` | Home scene Social Media | cottonbro studio | https://www.pexels.com/photo/woman-smiling-while-using-cellphone-in-the-dark-5473880/ | Pexels License |
+| `og-home` | Not on a page (source of the index OG and Twitter image, `og/og-home-1200x630.jpg`) | Vitaly Gariev | https://www.pexels.com/photo/creative-team-collaborating-in-modern-office-39190570/ | Pexels License |
+| `marketing-card-webdesign` | Marketing services card Web Design | Junior Teixeira | https://www.pexels.com/photo/semi-opened-laptop-computer-turned-on-on-table-2047905/ | Pexels License |
+| `marketing-card-social` | Marketing services card Social Media | MART PRODUCTION (profile name as shown on Pexels) | https://www.pexels.com/photo/overhead-shot-of-a-person-using-a-cellphone-7278805/ | Pexels License |
+| `social-hero` | Social Media hero; source of the Social Media OG and Twitter image (`og/social-hero-1200x630.jpg`) | Artem Podrez | https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/ | Pexels License |
+| `social-qa` | Social Media Q&A card | Anderson Martins | https://www.pexels.com/photo/recording-video-of-desk-with-cellphone-13069979/ | Pexels License |
+| `webdesign-hero` | Web Design hero frame; source of the Web Design OG and Twitter image (`og/webdesign-hero-1200x630.jpg`) | SHVETS production | https://www.pexels.com/photo/laptop-computer-beside-a-cup-8037008/ | Pexels License |
+| `contact-postcard` | Contact postcard; source of the Contact OG and Twitter image (`og/contact-postcard-1200x630.jpg`) | Ron Lach | https://www.pexels.com/photo/people-looking-at-the-screen-8102700/ | Pexels License |
+| `og-crm` | Not on a page (source of the CRM OG and Twitter image, `og/og-crm-1200x630.jpg`) | Kampus Production | https://www.pexels.com/photo/computer-monitor-with-stock-exchange-figures-in-an-office-8204311/ | Pexels License |
+| `marketing-panel` | Home services track | Mikael Blomkvist | https://www.pexels.com/photo/a-group-of-people-discussing-charts-6476260/ | Pexels License |
+| `photovideo-panel` | Home services track | Harry Shelton | https://www.pexels.com/photo/man-in-sweater-holding-a-black-video-camera-7239913/ | Pexels License |
+| `crm-panel-2` | Home services track | Muhammad Jawadur Rahman | https://www.pexels.com/photo/brainstorming-during-presentation-15096572/ | Pexels License |
+| `webdesign-panel-2` | Home services track | cottonbro studio | https://www.pexels.com/photo/person-using-macbook-3585000/ | Pexels License |
+| `og/og-home-1200x630.jpg` | Index OG and Twitter image (1200 x 630 JPG, made from `og-home-1600.webp` by `tools/make_og.py`); not on a page | Vitaly Gariev | https://www.pexels.com/photo/creative-team-collaborating-in-modern-office-39190570/ | Pexels License |
+| `og/og-crm-1200x630.jpg` | CRM OG and Twitter image (1200 x 630 JPG, made from `og-crm-1600.webp` by `tools/make_og.py`); not on a page | Kampus Production | https://www.pexels.com/photo/computer-monitor-with-stock-exchange-figures-in-an-office-8204311/ | Pexels License |
+| `og/webdesign-hero-1200x630.jpg` | Web Design OG and Twitter image (1200 x 630 JPG, made from `webdesign-hero-1600.webp` by `tools/make_og.py`); not on a page | SHVETS production | https://www.pexels.com/photo/laptop-computer-beside-a-cup-8037008/ | Pexels License |
+| `og/social-hero-1200x630.jpg` | Social Media OG and Twitter image (1200 x 630 JPG, made from `social-hero-1600.webp` by `tools/make_og.py`); not on a page | Artem Podrez | https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/ | Pexels License |
+| `og/contact-postcard-1200x630.jpg` | Contact OG and Twitter image (1200 x 630 JPG, made from `contact-postcard-1600.webp` by `tools/make_og.py`); not on a page | Ron Lach | https://www.pexels.com/photo/people-looking-at-the-screen-8102700/ | Pexels License |
