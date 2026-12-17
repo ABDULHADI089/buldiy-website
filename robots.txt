@@ -1,4 +1,4 @@
-# robots.txt - v3.1.0 - 2026-12-17
+# robots.txt - v4.1.0 - 2026-12-17
 User-agent: *
 Allow: /
 

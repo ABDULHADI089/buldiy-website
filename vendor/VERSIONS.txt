@@ -1,0 +1,7 @@
+vendor/VERSIONS.txt - v4.0.0 - 2026-12-17
+Library | exact version | source (npm tarball, served unmodified or bundled as noted) | files | licence
+three.js | 0.187.0 | npm "three" 0.187.0 (https://cdn.jsdelivr.net/npm/three@0.187.0/) | three/three.module.min.js (three.module.js bundled and minified with esbuild; it has no runtime imports) ; three/addons/postprocessing/{EffectComposer,RenderPass,ShaderPass,MaskPass,Pass,UnrealBloomPass,OutputPass}.js ; three/addons/shaders/{CopyShader,LuminosityHighPassShader,OutputShader}.js ; three/addons/loaders/SVGLoader.js (unused, kept from v3) | MIT, LICENSES/three-LICENSE.txt
+GSAP + ScrollTrigger | 3.15.1 | npm "gsap" 3.15.1 (https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/) | gsap/gsap.min.js ; gsap/ScrollTrigger.min.js (UMD) | GreenSock Standard "No Charge" licence, LICENSES/gsap-LICENSE.txt
+Lenis | 1.3.31 | npm "lenis" 1.3.31 (https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/) | lenis/lenis.min.js (UMD, window.Lenis) ; lenis/lenis.css | MIT, LICENSES/lenis-LICENSE.txt
+Import map (site pages): "three" -> vendor/three/three.module.min.js ; "three/addons/" -> vendor/three/addons/
+File sizes (bytes): see `ls -l vendor` ; three.module.min.js 748748 ; gsap.min.js 73357 ; ScrollTrigger.min.js 44683 ; lenis.min.js 22315 ; lenis.css 513

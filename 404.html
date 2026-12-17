@@ -1,4 +1,4 @@
-<!-- 404.html - v3.1.0 - 2026-12-17 -->
+<!-- 404.html - v4.1.0 - 2026-12-17 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,20 +9,23 @@
   <link rel="icon" href="/buldiy-website/images/brand/logo-buldiy.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Inter:wght@400..700&amp;display=swap">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&amp;family=Manrope:wght@400..700&amp;display=swap">
+  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;h.classList.add('js');if(d.currentScript.dataset.home){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('b4-intro')&&localStorage.getItem('b4-motion')!=='off'){h.classList.add('intro');sessionStorage.setItem('b4-intro','1');}}catch(e){}}})(document)</script>
   <link rel="stylesheet" href="/buldiy-website/css/site.css">
-  <script src="/buldiy-website/js/site.js" defer></script>
+  <script type="importmap">{"imports":{"three":"/buldiy-website/vendor/three/three.module.min.js","three/addons/":"/buldiy-website/vendor/three/addons/"}}</script>
+  <script type="module" src="/buldiy-website/js/main.js"></script>
 </head>
-<body>
+<body data-page="404">
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg-glow" aria-hidden="true"></div>
 <header class="hdr">
   <div class="shell hdr__bar">
     <a class="hdr__logo" href="/buldiy-website/index.html"><img src="/buldiy-website/images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"></a>
     <nav class="hdr__nav" id="site-nav" aria-label="Main">
       <ul class="hdr__list">
         <li class="hdr__item hdr__item--svc">
-          <button class="hdr__link hdr__trigger" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-menu">Services<svg class="hdr__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="hdr__trigger" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-menu">Services<svg class="hdr__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="svc-menu" id="svc-menu"><a class="svc-menu__row" href="/buldiy-website/web-design.html">Web Design &amp; Development</a><a class="svc-menu__row" href="/buldiy-website/social-media.html">Social Media Management</a><a class="svc-menu__row" href="/buldiy-website/photo-video.html">Photo &amp; Video Production</a><div class="svc-menu__rule" aria-hidden="true"></div><a class="svc-menu__row" href="/buldiy-website/marketing.html">Marketing</a></div>
         </li>
         <li class="hdr__item"><a class="hdr__link" href="/buldiy-website/crm.html">CRM</a></li>
@@ -31,15 +34,17 @@
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="https://app.buldiymarketing.com/">Login</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm hdr__cta" href="/buldiy-website/contact.html">Contact</a>
+    <button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>
+    <a class="btn btn--primary btn--sm hdr__cta" href="/buldiy-website/contact.html" data-magnetic><span class="btn__label">Contact</span></a>
     <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
 </header>
 <main id="main">
-<section class="sec nf" aria-labelledby="nf-title">
+<section class="nf" aria-labelledby="nf-title">
+  <div class="hero__visual" aria-hidden="true"><img class="b-poster" src="/buldiy-website/images/brand/b-poster-600.webp" srcset="/buldiy-website/images/brand/b-poster-600.webp 600w, /buldiy-website/images/brand/b-poster-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async"></div>
   <div class="shell nf__inner">
     <p class="nf__code" aria-hidden="true">404</p>
-    <h1 id="nf-title" class="nf__title">Page not found</h1>
+    <h1 id="nf-title" class="nf__title display">Page not found</h1>
     <nav aria-label="Pages"><ul class="svc-nav__list"><li><a class="svc-nav__link" href="/buldiy-website/">Home</a></li><li><a class="svc-nav__link" href="/buldiy-website/marketing.html">Marketing</a></li><li><a class="svc-nav__link" href="/buldiy-website/web-design.html">Web Design &amp; Development</a></li><li><a class="svc-nav__link" href="/buldiy-website/social-media.html">Social Media Management</a></li><li><a class="svc-nav__link" href="/buldiy-website/photo-video.html">Photo &amp; Video Production</a></li><li><a class="svc-nav__link" href="/buldiy-website/crm.html">CRM</a></li><li><a class="svc-nav__link" href="/buldiy-website/contact.html">Contact</a></li></ul></nav>
   </div>
 </section>
@@ -47,7 +52,7 @@
 <footer class="ftr">
   <div class="shell ftr__top">
     <div class="ftr__brand">
-      <a class="ftr__logo" href="/buldiy-website/index.html"><img src="/buldiy-website/images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async" loading="lazy"></a>
+      <a class="ftr__logo" href="/buldiy-website/index.html"><img src="/buldiy-website/images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Logo" decoding="async" loading="lazy"></a>
       <div class="ftr__badges">
         <a class="ftr__insta" href="https://www.instagram.com/buldiy.ltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         <span class="ftr__gdpr"><img src="/buldiy-website/images/brand/gdpr-badge.webp" width="123" height="36" alt="GDPR Friendly Tools" loading="lazy" decoding="async"></span>
@@ -91,7 +96,7 @@
     </nav>
   </div>
   <div class="shell ftr__legal">
-    <p>&copy; 2026 Buldiy Ltd. All rights reserved. Reg. Number: ΗΕ 461255 | Cyprus Registry of Companies</p>
+    <p>&copy; 2026 Buldiy Ltd. All rights reserved. Reg. Number: <span class="greek">ΗΕ 461255</span> | Cyprus Registry of Companies</p>
     <nav aria-label="Legal">
       <a href="https://buldiymarketing.com/privacy-policy">Privacy Policy</a>
       <a href="https://buldiymarketing.com/terms-and-conditions">Terms &amp; Conditions</a>

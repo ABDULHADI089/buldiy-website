@@ -1,4 +1,4 @@
-<!-- social-media.html - v3.1.0 - 2026-12-17 -->
+<!-- social-media.html - v4.1.0 - 2026-12-17 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,20 +22,23 @@
   <link rel="icon" href="images/brand/logo-buldiy.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Inter:wght@400..700&amp;display=swap">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&amp;family=Manrope:wght@400..700&amp;display=swap">
+  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;h.classList.add('js');if(d.currentScript.dataset.home){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('b4-intro')&&localStorage.getItem('b4-motion')!=='off'){h.classList.add('intro');sessionStorage.setItem('b4-intro','1');}}catch(e){}}})(document)</script>
   <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-page="social">
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg-glow" aria-hidden="true"></div>
 <header class="hdr">
   <div class="shell hdr__bar">
     <a class="hdr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"></a>
     <nav class="hdr__nav" id="site-nav" aria-label="Main">
       <ul class="hdr__list">
         <li class="hdr__item hdr__item--svc">
-          <button class="hdr__link hdr__trigger is-current" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-menu">Services<svg class="hdr__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="hdr__trigger is-current" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-menu">Services<svg class="hdr__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="svc-menu" id="svc-menu"><a class="svc-menu__row" href="web-design.html">Web Design &amp; Development</a><a class="svc-menu__row" href="social-media.html" aria-current="page">Social Media Management</a><a class="svc-menu__row" href="photo-video.html">Photo &amp; Video Production</a><div class="svc-menu__rule" aria-hidden="true"></div><a class="svc-menu__row" href="marketing.html">Marketing</a></div>
         </li>
         <li class="hdr__item"><a class="hdr__link" href="crm.html">CRM</a></li>
@@ -44,45 +47,36 @@
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="https://app.buldiymarketing.com/">Login</a></li>
       </ul>
     </nav>
-    <a class="btn btn--primary btn--sm hdr__cta" href="contact.html">Contact</a>
+    <button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>
+    <a class="btn btn--primary btn--sm hdr__cta" href="contact.html" data-magnetic><span class="btn__label">Contact</span></a>
     <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
 </header>
 <main id="main">
-<section class="hero hero--split-head" aria-labelledby="hero-title">
-  <div class="shell hero__head">
-    <h1 id="hero-title" class="page-title">Social Media Management</h1>
-    <div class="hero__side">
-      <p class="lead">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p>
-      <div class="btn-row"><a class="btn btn--primary btn--lg" href="contact.html">Get in contact with us</a></div>
-    </div>
-  </div>
+<section class="hero hero--inner hero--social" aria-labelledby="hero-title">
+  <div class="hero__visual-social"><img src="images/photos/phone-social-4-800.webp" srcset="images/photos/phone-social-4-800.webp 800w, images/photos/phone-social-4-1600.webp 1600w" sizes="100vw" width="800" height="533" alt="" decoding="async" loading="eager" fetchpriority="high"><span class="hero__scrim" aria-hidden="true"></span></div>
+  <div class="shell"><div class="hero__copy">
+    <h1 id="hero-title" class="page-title display"><span class="st-a">Social Media</span> <span class="st-b">Management</span></h1>
+    <p class="lead">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p>
+    <div class="btn-row"><a class="btn btn--primary btn--lg" href="contact.html" data-magnetic><span class="btn__label">Get in contact with us</span></a></div>
+  </div></div>
 </section><section class="sec">
-  <div class="shell grid-split grid-split--photo-first">
-    <figure class="grid-split__media photo-frame"><img src="images/photos/phone-social-4-800.webp" srcset="images/photos/phone-social-4-800.webp 800w, images/photos/phone-social-4-1600.webp 1600w" sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="eager" fetchpriority="high"></figure>
-    <div class="grid-split__text">
-      <p class="stmt">Engage your audience and build your brand with data-driven social media strategies. We handle everything from content creation to community management across all major platforms to maximize your online footprint.</p>
+  <div class="shell"><p class="stmt" data-words><span class="w">Engage</span> <span class="w">your</span> <span class="w">audience</span> <span class="w">and</span> <span class="w">build</span> <span class="w">your</span> <span class="w">brand</span> <span class="w">with</span> <span class="w">data-driven</span> <span class="w">social</span> <span class="w">media</span> <span class="w">strategies.</span> <span class="w">We</span> <span class="w">handle</span> <span class="w">everything</span> <span class="w">from</span> <span class="w">content</span> <span class="w">creation</span> <span class="w">to</span> <span class="w">community</span> <span class="w">management</span> <span class="w">across</span> <span class="w">all</span> <span class="w">major</span> <span class="w">platforms</span> <span class="w">to</span> <span class="w">maximize</span> <span class="w">your</span> <span class="w">online</span> <span class="w">footprint.</span></p></div>
+</section><section class="sec sec--deep" aria-labelledby="qa-title">
+  <div class="shell grid-split">
+    <figure class="grid-split__text tilt-card" data-tilt><img class="tilt-card__img" src="images/photos/phone-social-3-800.webp" srcset="images/photos/phone-social-3-800.webp 800w, images/photos/phone-social-3-1600.webp 1600w" sizes="(min-width: 1024px) 460px, 100vw" width="800" height="533" alt="" decoding="async" loading="lazy"></figure>
+    <div class="grid-split__media">
+      <article class="qa"><h2 id="qa-title" class="qa__q">How can social media management services help my business?</h2><p class="qa__a">Our social media marketing services are designed to boost your online presence, increase engagement, and generate more leads. We manage platforms like Facebook, Instagram and TikTok to help your brand grow effectively.</p></article>
     </div>
   </div>
-</section><section class="sec sec--mist" aria-labelledby="qa-title">
+</section><section class="cta" aria-labelledby="cta-title">
+  <div class="cta__glow" aria-hidden="true"></div>
   <div class="shell">
-    <article class="qa"><h2 id="qa-title" class="qa__q">How can social media management services help my business?</h2><p class="qa__a">Our social media marketing services are designed to boost your online presence, increase engagement, and generate more leads. We manage platforms like Facebook, Instagram and TikTok to help your brand grow effectively.</p></article>
-  </div>
-</section><section class="sec cta" aria-labelledby="cta-title">
-  <div class="shell">
-    <div class="cta__block">
-      <div class="cta__grid">
-        <div class="cta__main">
-          <p class="cta__line">Smart strategy. Strong results.</p>
-          <h2 class="cta__title" id="cta-title">Ready to Elevate Your Marketing?</h2>
-          <p class="cta__body">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
-        </div>
-        <div class="cta__aside">
-          <a class="btn btn--white btn--lg" href="contact.html">Get in contact with us</a>
-          <p class="cta__sub">Tell us what you are working on.</p>
-        </div>
-      </div>
-    </div>
+    <p class="cta__line">Smart strategy. Strong results.</p>
+    <h2 class="cta__title display" id="cta-title"><span class="visually-hidden">Ready to Elevate Your Marketing?</span><span aria-hidden="true"><span class="w">Ready</span> <span class="w">to</span> <span class="w">Elevate</span> <span class="w">Your</span> <span class="w">Marketing?</span></span></h2>
+    <p class="cta__body">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
+    <a class="btn btn--light btn--lg" href="contact.html" data-magnetic><span class="btn__label">Get in contact with us</span></a>
+    <p class="cta__sub">Tell us what you are working on.</p>
     <nav class="svc-nav" aria-label="Services"><ul class="svc-nav__list"><li><a class="svc-nav__link" href="web-design.html">Web Design &amp; Development</a></li><li><a class="svc-nav__link" href="social-media.html" aria-current="page">Social Media Management</a></li><li><a class="svc-nav__link" href="photo-video.html">Photo &amp; Video Production</a></li><li><a class="svc-nav__link" href="marketing.html">Marketing</a></li></ul></nav>
   </div>
 </section>
@@ -90,7 +84,7 @@
 <footer class="ftr">
   <div class="shell ftr__top">
     <div class="ftr__brand">
-      <a class="ftr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async" loading="lazy"></a>
+      <a class="ftr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Logo" decoding="async" loading="lazy"></a>
       <div class="ftr__badges">
         <a class="ftr__insta" href="https://www.instagram.com/buldiy.ltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         <span class="ftr__gdpr"><img src="images/brand/gdpr-badge.webp" width="123" height="36" alt="GDPR Friendly Tools" loading="lazy" decoding="async"></span>
@@ -134,7 +128,7 @@
     </nav>
   </div>
   <div class="shell ftr__legal">
-    <p>&copy; 2026 Buldiy Ltd. All rights reserved. Reg. Number: ΗΕ 461255 | Cyprus Registry of Companies</p>
+    <p>&copy; 2026 Buldiy Ltd. All rights reserved. Reg. Number: <span class="greek">ΗΕ 461255</span> | Cyprus Registry of Companies</p>
     <nav aria-label="Legal">
       <a href="https://buldiymarketing.com/privacy-policy">Privacy Policy</a>
       <a href="https://buldiymarketing.com/terms-and-conditions">Terms &amp; Conditions</a>
