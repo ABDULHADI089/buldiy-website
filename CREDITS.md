@@ -1,7 +1,8 @@
-# Photo credits
+# Photo credits (v3.1.0)
 
-Every photo on the site is listed here. Stock photos are decorative mood images: they carry `alt=""`, are never captioned as Buldiy's team or work, and never appear in the gallery or the lightbox.
-Each photo is a `{stem}-800.webp` (800 px) and `{stem}-1600.webp` (1600 px) pair. Stock photos are in `images/photos/` and cropped to 3:2 (800×533 and 1600×1067). Buldiy's own gallery is in `images/gallery/`.
+This file lists every photo file that a page or an Open Graph / Twitter share tag uses. Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history: v3.0.0 (`social-media` used `phone-social-2`, credited to Andrew Guan, Unsplash, https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw) and v2.0.0 (commit `0de912b`).
+
+Each photo is a `{stem}-800.webp` (800 px) and/or `{stem}-1600.webp` (1600 px) WebP. Stock photos are in `images/photos/` and cropped to 3:2 (800×533 and 1600×1067). Buldiy's own gallery is in `images/gallery/`.
 
 ## Buldiy's own gallery (photo-video page) — © Buldiy Ltd
 
@@ -26,40 +27,24 @@ The 15 photos in the gallery on `photo-video.html` are Buldiy Ltd's own photos. 
 | 15 | `gallery-15-800.webp`, `gallery-15-1600.webp` | `marketing-15.jpg` | 800×1201 | 1066×1600 |
 
 Notes:
-- Source files: the client's marketing gallery photos as supplied (the chicken sign is the photo already live in the gallery). Not used: `marketing-04.jpg` (a second copy of the chicken sign) and `marketing-extra-01.jpg` (a face photo; written consent needed).
-- Six photos show other businesses' names or logos (positions 6, 9, 11, 13, 14 and 15). The image inventory says to get the client's confirmation before publishing. These are kept in v1.2.0 as the client's live set; see the README open items.
+- All 15 photos are used on `photo-video.html` (v3.0.0 decision). Not used: `marketing-04.jpg` (a second copy of the chicken sign) and `marketing-extra-01.jpg` (a face photo; written consent needed).
+- Six photos show other businesses' names or logos (positions 6, 9, 11, 13, 14 and 15). The image inventory says to get the client's confirmation before publishing. They stay on the page as the client's live set until the client confirms; see `README.md` open items.
 - Alt text describes what is visible; it names no business.
 
-## Stock photos used (25)
+## Stock photos used (5 photographers, 8 files)
 
-Only photos referenced by the pages are listed. Unsplash photos need no attribution under the licence; the credits are kept for transparency. Photographer names are as shown on each photo page when checked.
+Stock photos are decorative mood images with `alt=""`, never captioned as Buldiy's team or work. Unsplash photos need no attribution under the licence; the credits are kept for transparency. Photographer names are as shown on each photo page when checked.
 
-| Stem | Used on | Photographer | Photo page URL | Licence | Licence URL |
+| Stem and files | Used on | Photographer | Photo page URL | Licence | Licence URL |
 |---|---|---|---|---|---|
-| `cyprus-1` | contact: hero (also OG image) | Fien Van Lint | https://unsplash.com/photos/stone-street-in-lefkara-with-shops-JMsiWTcEI5M | Unsplash Licence | https://unsplash.com/license |
-| `abstract-tech-3` | crm: Automations step | Yuvraj Singh Parmar | https://unsplash.com/photos/abstract-white-geometric-line-network-Dbc2-AA-e3E | Unsplash Licence | https://unsplash.com/license |
-| `agency-4` | crm: CRM System step | Pavel Gromov | https://unsplash.com/photos/empty-conference-room-with-a-panoramic-city-view-at-sunset-wEi2LkDF8LY | Unsplash Licence | https://unsplash.com/license |
-| `creative-team-4` | crm: Ecommerce step | Vladislav Klapin | https://unsplash.com/photos/NVaCKeSBU3o | Unsplash Licence | https://unsplash.com/license |
-| `cyprus-3` | crm: Financials step | Denis Vdovin | https://unsplash.com/photos/a-harbor-filled-with-lots-of-boats-next-to-a-building-nMV-9oekyyY | Unsplash Licence | https://unsplash.com/license |
-| `design-work-4` | crm: Scheduling step | Kelly Sikkema | https://unsplash.com/photos/person-drawing-on-tablet-at-workspace-Dx1b5ucschA | Unsplash Licence | https://unsplash.com/license |
-| `abstract-tech-1` | index: Buldiy AI cell | همَّام | https://unsplash.com/photos/a-dark-blue-background-with-lines-of-light-QSmblh-rS40 | Unsplash Licence | https://unsplash.com/license |
-| `agency-1` | index: reveal band | Vitaly Gariev | https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ | Unsplash Licence | https://unsplash.com/license |
-| `camera-studio-1` | index: services step 03 | Joshua Wann | https://unsplash.com/photos/a-dark-room-with-a-camera-and-lights-nue6Esmpk3M | Unsplash Licence | https://unsplash.com/license |
-| `crm` | index: CRM bento cell 1; crm: hero (also OG image) | Antoni Shkraba | https://www.pexels.com/photo/statistics-displayed-on-a-monitor-5466250/ | Pexels License | https://www.pexels.com/license/ |
-| `design-work-1` | index: services step 01 | Compagnons | https://unsplash.com/photos/website-wireframe-sketches-on-blue-_dJCBtdUu74 | Unsplash Licence | https://unsplash.com/license |
-| `phone-social-1` | index: services step 02 | Gilles Lambert | https://unsplash.com/photos/silhouette-photo-of-person-holding-smartphone-pb_lF8VWaPU | Unsplash Licence | https://unsplash.com/license |
-| `agency-2` | marketing: hero | Mario Gogh | https://unsplash.com/photos/group-of-people-having-a-meeting-VBLHICVh-lI | Unsplash Licence | https://unsplash.com/license |
-| `camera-studio-2` | marketing: Photo card | Philip Waern | https://unsplash.com/photos/a-chair-in-a-dark-room-LVCWCaGk3mo | Unsplash Licence | https://unsplash.com/license |
-| `design-work-2` | marketing: Web card | Mohammad Rahmani | https://unsplash.com/photos/black-flat-screen-computer-monitor-CDBkMNZmd7o | Unsplash Licence | https://unsplash.com/license |
-| `marketing` | marketing: photo band | Ivan S | https://www.pexels.com/photo/high-angle-shot-of-three-people-working-in-the-office-7213548/ | Pexels License | https://www.pexels.com/license/ |
-| `phone-social-2` | marketing: Social card | Andrew Guan | https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw | Unsplash Licence | https://unsplash.com/license |
-| `camera-studio-3` | photo-video: hero (also OG image) | Kyle Loftus | https://unsplash.com/photos/man-in-red-shirt-and-black-pants-standing-on-stage-xYkVtNlkWOE | Unsplash Licence | https://unsplash.com/license |
-| `agency-3` | social-media: Q&A photo | Startaê Team | https://unsplash.com/photos/person-pointing-white-paper-on-wall-7tXA8xwe4W4 | Unsplash Licence | https://unsplash.com/license |
-| `creative-team-2` | social-media: hero card (right) | Marlis Trio Akbar | https://unsplash.com/photos/eMB60hNHFL8 | Unsplash Licence | https://unsplash.com/license |
-| `phone-social-3` | social-media: hero card (left) | Victor Larracuente | https://unsplash.com/photos/man-holding-black-android-smartphone-imjS0T-7PTs | Unsplash Licence | https://unsplash.com/license |
-| `phone-social-4` | social-media: hero card (centre; also OG image) | Matt Wojtaś | https://unsplash.com/photos/black-smartphone--baMCm2CLKM | Unsplash Licence | https://unsplash.com/license |
-| `abstract-tech-2` | web-design: photo band | S A | https://unsplash.com/photos/blue-light-beams-illuminating-against-a-dark-background-Res2Oc44wrA | Unsplash Licence | https://unsplash.com/license |
-| `design-work-3` | web-design: hero (also OG image) | Amélie Mourichon | https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o | Unsplash Licence | https://unsplash.com/license |
-| `workspace-1` | web-design: body cell | JC Gellidon | https://unsplash.com/photos/lit-desk-lamp-on-top-of-desk-EH9f0TI5wco | Unsplash Licence | https://unsplash.com/license |
+| `design-work-1` (`-800`, `-1600`) | web-design: visible photo (800 px); share image (1600 px) | Compagnons | https://unsplash.com/photos/website-wireframe-sketches-on-blue-_dJCBtdUu74 | Unsplash Licence | https://unsplash.com/license |
+| `phone-social-4` (`-800`, `-1600`) | social-media: visible photo (800 px); share image (1600 px). Checked: no logos, no faces, no readable text | Matt Wojtaś | https://unsplash.com/photos/black-smartphone--baMCm2CLKM | Unsplash Licence | https://unsplash.com/license |
+| `cyprus-1` (`-800`, `-1600`) | contact: visible photo (800 px); share image (1600 px) | Fien Van Lint | https://unsplash.com/photos/stone-street-in-lefkara-with-shops-JMsiWTcEI5M | Unsplash Licence | https://unsplash.com/license |
+| `agency-1` (`-1600`) | index: share image only (Open Graph and Twitter); not shown on the page | Vitaly Gariev | https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ | Unsplash Licence | https://unsplash.com/license |
+| `crm` (`-1600`) | crm: share image only (Open Graph and Twitter); not shown on the page | Antoni Shkraba | https://www.pexels.com/photo/statistics-displayed-on-a-monitor-5466250/ | Pexels License | https://www.pexels.com/license/ |
 
-Not used by any page in v2.0.0, kept in `images/photos/` because the brief asked only for unused new photos to be deleted: `hero`, `web-design`, `social-media`, `photo-video` (their credits are in the v1.2.0 history). Unused v2.0.0 candidates were deleted.
+## Badge
+
+| File | Used on | Source | Notes |
+|---|---|---|---|
+| `images/brand/gdpr-badge.webp` (246×72, shown at 123×36) | every page, footer | "GDPR Friendly Tools" badge, downloaded from the image the v3.0.0 footer loaded from the client's GHL media storage, and saved here so the site does not load it from another host | A certification mark, not a photo. Its artwork and rights belong to its owner. Remove it if the client prefers the live badge. |

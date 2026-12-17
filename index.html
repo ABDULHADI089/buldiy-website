@@ -1,4 +1,4 @@
-<!-- index.html - v2.0.0 - 2026-12-17 -->
+<!-- index.html - v3.1.0 - 2026-12-17 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,124 +22,119 @@
   <link rel="icon" href="images/brand/logo-buldiy.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Playfair+Display:ital,wght@1,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=Inter:wght@400..700&amp;display=swap">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="css/site.css">
   <script src="js/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="hdr" data-theme="dark">
-  <div class="hdr__bar">
-    <a class="hdr__logo" href="index.html"><img src="images/brand/logo-buldiy.webp" width="400" height="400" alt="Buldiy Logo"></a>
+<header class="hdr">
+  <div class="shell hdr__bar">
+    <a class="hdr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"></a>
     <nav class="hdr__nav" id="site-nav" aria-label="Main">
       <ul class="hdr__list">
-        <li class="hdr__item hdr__item--mega">
-          <button class="hdr__link hdr__trigger" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-panel">Services<svg class="hdr__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="mega" id="svc-panel"><div class="mega__rows"><a class="mega__row" href="web-design.html"><span class="ico ico--web" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="mega__name">Web Design &amp; Development</span></a><a class="mega__row" href="social-media.html"><span class="ico ico--social" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span><span class="mega__name">Social Media Management</span></a><a class="mega__row" href="photo-video.html"><span class="ico ico--photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="mega__name">Photo &amp; Video Production</span></a></div><a class="mega__feature" href="marketing.html"><span class="mega__glow" aria-hidden="true"><span class="glow__orb" style="--x:30%;--y:20%;--s:140%;--c:rgba(123,0,255,.45)"></span><span class="glow__orb" style="--x:90%;--y:100%;--s:120%;--c:rgba(230,0,0,.35)"></span></span><span class="mega__feat-name">Marketing</span><span class="mega__feat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+        <li class="hdr__item hdr__item--svc">
+          <button class="hdr__link hdr__trigger" id="svc-trigger" type="button" aria-expanded="false" aria-controls="svc-menu">Services<svg class="hdr__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="svc-menu" id="svc-menu"><a class="svc-menu__row" href="web-design.html">Web Design &amp; Development</a><a class="svc-menu__row" href="social-media.html">Social Media Management</a><a class="svc-menu__row" href="photo-video.html">Photo &amp; Video Production</a><div class="svc-menu__rule" aria-hidden="true"></div><a class="svc-menu__row" href="marketing.html">Marketing</a></div>
         </li>
         <li class="hdr__item"><a class="hdr__link" href="crm.html">CRM</a></li>
         <li class="hdr__item"><a class="hdr__link" href="https://buldiymarketing.com/buldiy-ai">Buldiy AI</a></li>
+        <li class="hdr__item"><a class="hdr__link" href="https://buldiymarketing.com/careers">Careers</a></li>
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="https://app.buldiymarketing.com/">Login</a></li>
       </ul>
     </nav>
-    <a class="btn btn--glow btn--sm hdr__cta" href="contact.html">Contact</a>
-    <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    <a class="btn btn--primary btn--sm hdr__cta" href="contact.html">Contact</a>
+    <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
-  <div class="hdr__progress" aria-hidden="true"></div>
 </header>
 <main id="main">
-<section class="sec sec--dark hero hero--home" data-theme="dark" aria-labelledby="hero-title">
-  <div class="gridlines" aria-hidden="true"></div><div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:15%;--y:25%;--s:55%;--c:rgba(0,34,204,0.45)"></span><span class="glow__orb" style="--x:60%;--y:60%;--s:65%;--c:rgba(123,0,255,0.4)"></span><span class="glow__orb" style="--x:90%;--y:20%;--s:45%;--c:rgba(230,0,0,0.35)"></span></div>
-  <div class="shell hero__grid">
+<section class="hero hero--home" aria-labelledby="hero-title">
+  <div class="shell">
     <div class="hero__text">
       <h1 id="hero-title" class="hero__title">
         <span class="line"><span>Powerful Software.</span></span>
         <span class="line"><span>Proven Marketing.</span></span>
-        <span class="line"><span class="grad">Real Growth.</span></span>
+        <span class="line"><span>Real Growth.</span></span>
       </h1>
-      <p class="hero__line"><span class="pulse" aria-hidden="true"></span>Operating and supporting clients across 25+ countries.</p>
-      <div class="hero__actions"><a class="btn btn--glow btn--lg" href="contact.html">Get in contact with us<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+      <div class="hero__aside">
+        <p class="hero__line">Operating and supporting clients across 25+ countries.</p>
+        <a class="btn btn--primary btn--lg" href="contact.html">Get in contact with us</a>
+      </div>
     </div>
-    <figure class="hero__logo">
-      <div class="hero__orb"><div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:50%;--y:50%;--s:120%;--c:rgba(123,0,255,0.55)"></span></div></div>
-      <img src="images/brand/logo-buldiy.webp" width="400" height="400" alt="" decoding="async">
-    </figure>
+    <div class="hero__board"><div class="window board" data-board data-board-demo><div class="window__bar"><img class="window__logo" src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"><p class="chip-stage">AI Autopilot</p></div><div class="window__body board__cols"><div class="board__col" data-stage="new" role="group" aria-labelledby="st-new"><p class="board__head" id="st-new"><span class="board__dot" aria-hidden="true"></span>New Leads</p><ul class="board__list"><li><div class="deal" id="deal-1"><span class="deal__name">Skyline Real Estate</span><span class="deal__sub">Facebook Lead Gen</span></div></li></ul></div><div class="board__col" data-stage="progress" role="group" aria-labelledby="st-progress"><p class="board__head" id="st-progress"><span class="board__dot" aria-hidden="true"></span>In Progress</p><ul class="board__list"><li><div class="deal" id="deal-2"><span class="deal__name">Smile Dental Clinic</span><span class="deal__sub">CRM Automation Setup</span></div></li></ul></div><div class="board__col" data-stage="closed" role="group" aria-labelledby="st-closed"><p class="board__head" id="st-closed"><span class="board__dot" aria-hidden="true"></span>Closed</p><ul class="board__list"><li><div class="deal" id="deal-3"><span class="deal__name">Peak Performance Gym</span><span class="deal__sub">SMM &amp; Web Design</span></div></li></ul></div></div><p class="visually-hidden" aria-live="polite" data-board-status></p></div></div>
   </div>
-</section><div class="marquee" data-theme="dark" data-marquee><div class="marquee__row marquee__row--big" aria-hidden="true"><div class="marquee__track"><ul class="marquee__group"><li class="marquee__item">Web Design &amp; Development</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Social Media Management</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Photo &amp; Video Production</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">CRM</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Buldiy AI</li><li class="marquee__star" aria-hidden="true"></li></ul><ul class="marquee__group"><li class="marquee__item">Web Design &amp; Development</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Social Media Management</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Photo &amp; Video Production</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">CRM</li><li class="marquee__star" aria-hidden="true"></li><li class="marquee__item">Buldiy AI</li><li class="marquee__star" aria-hidden="true"></li></ul></div></div><div class="marquee__row marquee__row--tags" aria-hidden="true"><div class="marquee__track"><ul class="marquee__group tags"><li>See all contacts info</li><li>Filters &amp; relations</li><li>Conversions</li><li>Pipelines</li><li>Marketing automation</li><li>Social post scheduling</li><li>Detailed Reporting</li><li>AI Employees</li><li>Website &amp; funnels</li><li>Forms &amp; Surveys</li><li>Web chatbots</li><li>QR Codes</li><li>Custom Calendars</li><li>Communities</li><li>Drag &amp; Drop emails</li><li>Payments</li><li>Inventory management</li><li>Client billing</li><li>Invoicing tools</li><li>Mobile lead hub</li><li>Real-time bookings</li><li>Instant outreach</li><li>Organized dashboard</li></ul><ul class="marquee__group tags"><li>See all contacts info</li><li>Filters &amp; relations</li><li>Conversions</li><li>Pipelines</li><li>Marketing automation</li><li>Social post scheduling</li><li>Detailed Reporting</li><li>AI Employees</li><li>Website &amp; funnels</li><li>Forms &amp; Surveys</li><li>Web chatbots</li><li>QR Codes</li><li>Custom Calendars</li><li>Communities</li><li>Drag &amp; Drop emails</li><li>Payments</li><li>Inventory management</li><li>Client billing</li><li>Invoicing tools</li><li>Mobile lead hub</li><li>Real-time bookings</li><li>Instant outreach</li><li>Organized dashboard</li></ul></div></div><div class="marquee__ctl"><button class="marquee__pause" type="button" aria-pressed="false" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg></button></div></div><figure class="band-photo reveal"><img class="band-photo__img" src="images/photos/agency-1-800.webp" srcset="images/photos/agency-1-800.webp 800w, images/photos/agency-1-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><section class="sec sec--light" data-theme="light" aria-labelledby="services-title">
+</section><section class="sec" aria-labelledby="services-title">
   <div class="shell">
-    <div class="head" data-reveal><h2 id="services-title"><span class="grad">Services</span></h2></div>
-    <div class="story" data-story>
-      <div class="story__stage" aria-hidden="true"><figure class="story__fig is-active"><img src="images/photos/design-work-1-800.webp" srcset="images/photos/design-work-1-800.webp 800w, images/photos/design-work-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><figure class="story__fig"><img src="images/photos/phone-social-1-800.webp" srcset="images/photos/phone-social-1-800.webp 800w, images/photos/phone-social-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><figure class="story__fig"><img src="images/photos/camera-studio-1-800.webp" srcset="images/photos/camera-studio-1-800.webp 800w, images/photos/camera-studio-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure></div>
-      <ol class="story__steps"><li class="story__step is-active"><figure class="story__figure"><img src="images/photos/design-work-1-800.webp" srcset="images/photos/design-work-1-800.webp 800w, images/photos/design-work-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><p class="story__num" aria-hidden="true">01</p><h3 class="story__title"><a href="web-design.html">Web Design &amp; Development</a><span class="story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></h3><p class="story__text">We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.</p></li><li class="story__step"><figure class="story__figure"><img src="images/photos/phone-social-1-800.webp" srcset="images/photos/phone-social-1-800.webp 800w, images/photos/phone-social-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><p class="story__num" aria-hidden="true">02</p><h3 class="story__title"><a href="social-media.html">Social Media Management</a><span class="story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></h3><p class="story__text">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p></li><li class="story__step"><figure class="story__figure"><img src="images/photos/camera-studio-1-800.webp" srcset="images/photos/camera-studio-1-800.webp 800w, images/photos/camera-studio-1-1600.webp 1600w" sizes="(min-width: 1024px) 544px, calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure><p class="story__num" aria-hidden="true">03</p><h3 class="story__title"><a href="photo-video.html">Photo &amp; Video Production</a><span class="story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></h3><p class="story__text">We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.</p></li></ol>
-    </div>
-    <div class="link-row"><a class="link-arrow" href="marketing.html">Marketing<span class="link-arrow__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="head head--split"><h2 id="services-title">Services</h2><div class="head__side"><a class="link" href="marketing.html">Marketing</a></div></div>
+    <ul class="ledger"><li><a class="ledger__row" href="web-design.html" aria-labelledby="home-svc-0-t" aria-describedby="home-svc-0-d"><h3 class="ledger__name" id="home-svc-0-t">Web Design &amp; Development</h3><p class="ledger__text" id="home-svc-0-d">We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.</p></a></li><li><a class="ledger__row" href="social-media.html" aria-labelledby="home-svc-1-t" aria-describedby="home-svc-1-d"><h3 class="ledger__name" id="home-svc-1-t">Social Media Management</h3><p class="ledger__text" id="home-svc-1-d">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p></a></li><li><a class="ledger__row" href="photo-video.html" aria-labelledby="home-svc-2-t" aria-describedby="home-svc-2-d"><h3 class="ledger__name" id="home-svc-2-t">Photo &amp; Video Production</h3><p class="ledger__text" id="home-svc-2-d">We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.</p></a></li></ul>
   </div>
-</section><section class="sec sec--dark stats-sec" data-theme="dark">
-  <div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:50%;--y:50%;--s:80%;--c:rgba(123,0,255,0.35)"></span></div>
+</section><section class="sec" aria-labelledby="crm-title">
   <div class="shell">
-    <ul class="stats">
-      <li class="stat">
-        <p class="stat__num" aria-hidden="true"><span data-count="25">25</span>+</p>
-        <p class="stat__label">Operating and supporting clients across 25+ countries.</p>
-      </li>
-    </ul>
-  </div>
-</section><section class="sec sec--fog" data-theme="light" aria-labelledby="crm-title">
-  <div class="shell">
-    <div class="head head--split" data-reveal>
-      <div class="head__main"><p class="pill">CRM</p><h2 id="crm-title">Everything in <span class="grad">One Place</span></h2></div>
+    <div class="head head--split">
+      <h2 id="crm-title">Everything in One Place</h2>
       <p class="lead">Access your full suite of tools to build, launch, and scale your marketing.</p>
     </div>
-    <ul class="bento bento--b6"><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>CRM System</h3><ul class="tags"><li>See all contacts info</li><li>Filters &amp; relations</li><li>Conversions</li><li>Pipelines</li></ul><figure class="cell__media"><img src="images/photos/crm-800.webp" srcset="images/photos/crm-800.webp 800w, images/photos/crm-1600.webp 1600w" sizes="(min-width: 1024px) 620px, (min-width: 768px) calc(100vw - 5rem), calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure></article></li><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><h3>Automations</h3><ul class="tags"><li>Marketing automation</li><li>Social post scheduling</li><li>Detailed Reporting</li><li>AI Employees</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span><h3>Sites &amp; Forms</h3><ul class="tags"><li>Website &amp; funnels</li><li>Forms &amp; Surveys</li><li>Web chatbots</li><li>QR Codes</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span><h3>Other Tools</h3><ul class="tags"><li>Custom Calendars</li><li>Communities</li><li>Drag &amp; Drop emails</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h3>Ecommerce</h3><ul class="tags"><li>Payments</li><li>Inventory management</li><li>Client billing</li><li>Invoicing tools</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--light"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3>Mobile App</h3><ul class="tags"><li>Mobile lead hub</li><li>Real-time bookings</li><li>Instant outreach</li><li>Organized dashboard</li></ul></article></li></ul>
-    <div class="btn-row btn-row--center">
-      <a class="btn btn--solid" href="crm.html">CRM</a>
-      <a class="link-arrow" href="crm.html#pricing">View Pricing<span class="link-arrow__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+    <div class="spec"><div class="spec__item"><h3>CRM System</h3><ul class="spec__list"><li>See all contacts info</li><li>Filters &amp; relations</li><li>Conversions</li><li>Pipelines</li></ul></div><div class="spec__item"><h3>Automations</h3><ul class="spec__list"><li>Marketing automation</li><li>Social post scheduling</li><li>Detailed Reporting</li><li>AI Employees</li></ul></div><div class="spec__item"><h3>Sites &amp; Forms</h3><ul class="spec__list"><li>Website &amp; funnels</li><li>Forms &amp; Surveys</li><li>Web chatbots</li><li>QR Codes</li></ul></div><div class="spec__item"><h3>Other Tools</h3><ul class="spec__list"><li>Custom Calendars</li><li>Communities</li><li>Drag &amp; Drop emails</li></ul></div><div class="spec__item"><h3>Ecommerce</h3><ul class="spec__list"><li>Payments</li><li>Inventory management</li><li>Client billing</li><li>Invoicing tools</li></ul></div><div class="spec__item"><h3>Mobile App</h3><ul class="spec__list"><li>Mobile lead hub</li><li>Real-time bookings</li><li>Instant outreach</li><li>Organized dashboard</li></ul></div></div>
+    <div class="btn-row btn-row--start">
+      <a class="btn btn--ink" href="crm.html">CRM</a>
+      <a class="link" href="crm.html#pricing">View Pricing</a>
     </div>
   </div>
-</section><section class="sec sec--dark" data-theme="dark" aria-labelledby="ai-title">
-  <div class="gridlines" aria-hidden="true"></div><div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:0%;--y:0%;--s:60%;--c:rgba(0,34,204,0.4)"></span><span class="glow__orb" style="--x:100%;--y:100%;--s:70%;--c:rgba(123,0,255,0.45)"></span></div>
+</section><section class="sec sec--mist" aria-labelledby="ai-title">
   <div class="shell">
-    <div class="head head--split" data-reveal>
-      <div class="head__main"><p class="pill">Buldiy AI</p><h2 id="ai-title">Stop Coding.<br> <span class="grad">Start Creating with Buldiy AI.</span></h2></div>
-      <p class="lead">Meet your new intelligent assistant. Transform simple text prompts into fully responsive, conversion-ready websites in seconds.</p>
+    <div class="grid-ai">
+      <div class="grid-ai__text">
+        <h2 id="ai-title">Stop Coding.<br class="br-md"> Start Creating with Buldiy&nbsp;AI.</h2>
+        <p class="lead">Meet your new intelligent assistant. Transform simple text prompts into fully responsive, conversion-ready websites in seconds.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://buldiymarketing.com/buldiy-ai">Explore Features</a></div>
+      </div>
+      <div class="grid-ai__window"><div class="window mock mock--prompt"><div class="window__bar"><img class="window__logo" src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="" decoding="async" loading="lazy"></div><div class="window__body"><p class="prompt">"Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, a bold headline, and a lead capture form in the hero section."</p><p class="prompt__status"><img class="prompt__logo" src="images/brand/logo-buldiy.webp" width="400" height="400" alt="" decoding="async" loading="lazy"><span>Generating your website...</span></p></div></div></div>
     </div>
-    <ul class="bento bento--b6"><li class="bento__item" data-reveal><article class="cell cell--dark cell--glow cell--prompt"><div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:0%;--y:0%;--s:60%;--c:rgba(0,34,204,0.4)"></span><span class="glow__orb" style="--x:100%;--y:100%;--s:70%;--c:rgba(123,0,255,0.45)"></span></div><div class="cell__body"><div class="prompt"><p class="prompt__box"><span class="typing" aria-hidden="true">"Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, a bold headline, and a lead capture form in the hero section."</span><span class="visually-hidden">"Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, a bold headline, and a lead capture form in the hero section."</span></p><p class="prompt__status"><img src="images/brand/logo-buldiy.webp" width="400" height="400" alt="" class="prompt__logo"><span>Generating your website...</span></p></div></div><figure class="cell__media"><img src="images/photos/abstract-tech-1-800.webp" srcset="images/photos/abstract-tech-1-800.webp 800w, images/photos/abstract-tech-1-1600.webp 1600w" sizes="(min-width: 1024px) 620px, (min-width: 768px) calc(100vw - 5rem), calc(100vw - 2.5rem)" width="1600" height="1067" alt="" decoding="async" loading="lazy"></figure></article></li><li class="bento__item" data-reveal><article class="cell cell--dark"><h3>Instant Generation</h3><ul class="tags"><li>Turn ideas into live pages</li><li>No technical skills needed</li><li>Bypass development time</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--dark"><h3>Smart Responsive Design</h3><ul class="tags"><li>Flawless on every screen</li><li>Automatic mobile scaling</li><li>Perfect fluid grids</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--dark"><h3>Conversion-Focused Copy</h3><ul class="tags"><li>Persuasive sales text</li><li>Tailored to your industry</li><li>Drives immediate action</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--dark"><h3>Chat-Driven Tweaks</h3><ul class="tags"><li>Refine via simple chat</li><li>Change styles instantly</li><li>Real-time visual feedback</li></ul></article></li><li class="bento__item" data-reveal><article class="cell cell--dark"><h3>Built-In Automation</h3><ul class="tags"><li>Direct CRM connection</li><li>Capture leads instantly</li><li>Launch workflows on day one</li></ul></article></li></ul>
-    <div class="btn-row btn-row--center"><a class="btn btn--glow" href="https://buldiymarketing.com/buldiy-ai">Explore Features<span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="ai-spec"><div class="spec spec--five"><div class="spec__item"><h3>Instant Generation</h3><ul class="spec__list"><li>Turn ideas into live pages</li><li>No technical skills needed</li><li>Bypass development time</li></ul></div><div class="spec__item"><h3>Smart Responsive Design</h3><ul class="spec__list"><li>Flawless on every screen</li><li>Automatic mobile scaling</li><li>Perfect fluid grids</li></ul></div><div class="spec__item"><h3>Conversion-Focused Copy</h3><ul class="spec__list"><li>Persuasive sales text</li><li>Tailored to your industry</li><li>Drives immediate action</li></ul></div><div class="spec__item"><h3>Chat-Driven Tweaks</h3><ul class="spec__list"><li>Refine via simple chat</li><li>Change styles instantly</li><li>Real-time visual feedback</li></ul></div><div class="spec__item"><h3>Built-In Automation</h3><ul class="spec__list"><li>Direct CRM connection</li><li>Capture leads instantly</li><li>Launch workflows on day one</li></ul></div></div></div>
   </div>
-</section><section class="sec sec--light cta-sec" data-theme="light" aria-labelledby="cta-title">
+</section><section class="sec cta" aria-labelledby="cta-title">
   <div class="shell">
-    <div class="cta__card" data-theme="dark">
-      <div class="glow cta__glow" aria-hidden="true"><span class="glow__orb" style="--x:12%;--y:10%;--s:70%;--c:rgba(0,34,204,0.55)"></span><span class="glow__orb" style="--x:88%;--y:95%;--s:70%;--c:rgba(230,0,0,0.45)"></span><span class="glow__orb" style="--x:50%;--y:55%;--s:60%;--c:rgba(123,0,255,0.4)"></span></div>
-      <div class="gridlines" aria-hidden="true"></div>
-      <div class="cta__content">
-        <p class="cta__eyebrow">Smart strategy. Strong results.</p>
-        <h2 class="cta__title" id="cta-title">Ready to Elevate <span class="grad">Your Marketing?</span></h2>
-        <p class="cta__body">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
-        <div class="cta__actions"><a class="btn btn--white btn--lg" href="contact.html">Get in contact with us</a></div>
-        <p class="cta__sub">Tell us what you are working on.</p>
+    <div class="cta__block">
+      <div class="cta__grid">
+        <div class="cta__main">
+          <p class="cta__line">Smart strategy. Strong results.</p>
+          <h2 class="cta__title" id="cta-title">Ready to Elevate Your Marketing?</h2>
+          <p class="cta__body">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
+        </div>
+        <div class="cta__aside">
+          <a class="btn btn--white btn--lg" href="contact.html">Get in contact with us</a>
+          <p class="cta__sub">Tell us what you are working on.</p>
+        </div>
       </div>
     </div>
     
   </div>
 </section>
 </main>
-<footer class="ftr" data-theme="dark">
-  <div class="ftr__glow"><div class="glow" aria-hidden="true"><span class="glow__orb" style="--x:50%;--y:100%;--s:90%;--c:rgba(123,0,255,0.3)"></span></div></div>
-  <div class="shell ftr__cols">
+<footer class="ftr">
+  <div class="shell ftr__top">
     <div class="ftr__brand">
-      <a class="ftr__logo" href="index.html"><img src="images/brand/logo-buldiy.webp" width="400" height="400" alt="Buldiy Logo" loading="lazy" decoding="async"></a>
+      <a class="ftr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async" loading="lazy"></a>
       <div class="ftr__badges">
-        <a class="ftr__insta" href="https://www.instagram.com/buldiy.ltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-        <span class="ftr__gdpr"><img src="https://storage.googleapis.com/msgsndr/XIeY6KZqAZV67JiIvlra/media/6921f99577eb5b75135c1f3e.png" width="123" height="36" alt="GDPR Friendly Tools" loading="lazy" decoding="async"></span>
+        <a class="ftr__insta" href="https://www.instagram.com/buldiy.ltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <span class="ftr__gdpr"><img src="images/brand/gdpr-badge.webp" width="123" height="36" alt="GDPR Friendly Tools" loading="lazy" decoding="async"></span>
       </div>
     </div>
-    <nav class="ftr__col" aria-labelledby="f-company">
+    <nav class="ftr__col ftr__col--company" aria-labelledby="f-company">
       <h2 id="f-company">Company</h2>
       <ul class="ftr__list">
         <li><a href="index.html">Home</a></li>
         <li><a href="https://buldiymarketing.com/careers">Careers</a></li>
         <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="ftr__col ftr__col--partner" aria-labelledby="f-partner">
+      <h2 id="f-partner">Partner With Us</h2>
+      <ul class="ftr__list">
+        <li><a href="https://app.buldiymarketing.com/">Login</a></li>
+        <li><a href="https://buldiymarketing.com/become-an-affiliate">Become An Affiliate</a></li>
+        <li><a href="https://buldiymarketing.com/affiliate-terms">Affiliate Legal Terms</a></li>
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--services" aria-labelledby="f-services">
@@ -153,20 +148,12 @@
         <li><a href="marketing.html">Marketing</a></li>
       </ul>
     </nav>
-    <nav class="ftr__col" aria-labelledby="f-partner">
-      <h2 id="f-partner">Partner With Us</h2>
-      <ul class="ftr__list">
-        <li><a href="https://app.buldiymarketing.com/">Login</a></li>
-        <li><a href="https://buldiymarketing.com/become-an-affiliate">Become An Affiliate</a></li>
-        <li><a href="https://buldiymarketing.com/affiliate-terms">Affiliate Legal Terms</a></li>
-      </ul>
-    </nav>
     <nav class="ftr__col ftr__col--contact" aria-labelledby="f-contact">
       <h2 id="f-contact">Contact Info</h2>
       <ul class="ftr__list">
         <li><a href="tel:+35722522303">+357 22 522303 (CY)</a></li>
         <li><a href="tel:+18622420873">+1 (862) 242-0873 (US)</a></li>
-        <li><a href="mailto:admin@buldiymarketing.com">admin@buldiymarketing.com</a></li>
+        <li><a href="mailto:admin@buldiymarketing.com">admin@<wbr>buldiymarketing<wbr>.com</a></li>
         <li><a href="mailto:info@buldiy.com">info@buldiy.com</a></li>
       </ul>
     </nav>
@@ -178,7 +165,6 @@
       <a href="https://buldiymarketing.com/terms-and-conditions">Terms &amp; Conditions</a>
     </nav>
   </div>
-  <p class="ftr__mark" aria-hidden="true">Buldiy</p>
 </footer>
 </body>
 </html>
