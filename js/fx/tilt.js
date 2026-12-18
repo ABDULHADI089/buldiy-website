@@ -1,4 +1,4 @@
-// fx/tilt.js - v4.3.0 - 2026-12-18
+// fx/tilt.js - v4.4.0 - 2026-12-18
 // Tilt cards (spec 8.5 T): perspective tilt up to 8 degrees and a glare that follows the pointer. Fine pointers only.
 // Services cards (.svc__card) carry their own 3D on full, so they do not tilt. No tilt while a deal is focused or dragged.
 export function initTilt(tier) {

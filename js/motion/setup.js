@@ -1,5 +1,6 @@
-// motion/setup.js - v4.3.0 - 2026-12-18
-// Loads GSAP + ScrollTrigger (every non-static tier) and Lenis (full tier), then the page module (spec 8.2).
+// motion/setup.js - v4.4.0 - 2026-12-18
+// Loads GSAP + ScrollTrigger (every non-static tier), then the page module (spec 8.2). v4.4: no smooth-scroll library
+// (Lenis is gone): the page scrolls natively. If the page module fails, its hidden start states are reverted and every item shows.
 const ROOT = new URL('../../', import.meta.url);
 
 function loadScript(href) {
@@ -19,25 +20,18 @@ export async function startMotion(tier, page) {
   const ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  document.documentElement.classList.add('motion-on');   // hidden start states in CSS only apply when this is set
-  let lenis = null;
-  if (tier === 'full') {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = new URL('vendor/lenis/lenis.css', ROOT).href;
-    document.head.appendChild(css);
-    await loadScript('vendor/lenis/lenis.min.js');
-    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    window.b4.lenis = lenis;
-  }
   const ctx = gsap.context(() => {});
-  if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
-  if (document.readyState === 'complete') ScrollTrigger.refresh();
-  else window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-  const mod = page === 'index' ? await import('./home.js') : await import('./inner.js');
-  mod.init({ gsap, ScrollTrigger, ctx, tier, page });
-  return { gsap, ScrollTrigger, ctx, lenis };
+  document.documentElement.classList.add('motion-on');   // hidden start states in CSS only apply when this is set
+  try {
+    if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+    if (document.readyState === 'complete') ScrollTrigger.refresh();
+    else window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    const mod = page === 'index' ? await import('./home.js') : await import('./inner.js');
+    mod.init({ gsap, ScrollTrigger, ctx, tier, page });
+  } catch (err) {
+    ctx.revert();                                          // undo whatever the page module already set
+    document.documentElement.classList.remove('motion-on');
+    throw err;
+  }
+  return { gsap, ScrollTrigger, ctx };
 }

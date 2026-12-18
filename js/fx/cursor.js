@@ -1,4 +1,4 @@
-// fx/cursor.js - v4.3.0 - 2026-12-18
+// fx/cursor.js - v4.4.0 - 2026-12-18
 // Glow cursor (spec 8.5 C). Fine pointers only; the native cursor stays visible; the loop stops when settled.
 export function initCursor(tier) {
   if (tier === 'static' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;

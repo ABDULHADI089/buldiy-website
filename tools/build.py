@@ -1,9 +1,9 @@
-# build.py - v4.3.0 - 2026-12-18
+# build.py - v4.4.0 - 2026-12-18
 import os
 import re
 
 OUT = "C:/Buldiy/buldiy-website"
-VER = "v4.3.0"
+VER = "v4.4.0"
 DATE = "2026-12-18"
 SITE = "https://abdulhadi089.github.io/buldiy-website/"
 SITE_NAME = "Buldiy Marketing"
@@ -82,7 +82,22 @@ HOME_REEL = ["gallery-02", "gallery-03", "gallery-04", "gallery-05", "gallery-07
 SZ_SHEET = "(min-width: 1280px) 25vw, (min-width: 768px) 34vw, 50vw"
 SZ_REEL = "(min-width: 1024px) 480px, 72vw"
 SZ_PANEL = "(min-width: 1024px) 400px, (min-width: 640px) 46vw, 100vw"
-SZ_SVC = "(min-width: 1024px) min(64vw, 60rem), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"   # home services cards: card width (gutter 40 px from 768, 20 px below)
+SZ_SVC_TILE = "(min-width: 1024px) 20vw, (min-width: 768px) 34vw, (min-width: 640px) 50vw, 100vw"   # v4.4 services: five across at 1024 px, three at 768, two at 640
+# Home services photos (v4.4.0). ONE dict: to switch a card to new photos, change its "tall" slug, and set "wide": True once
+# {slug}-wide-800.webp and {slug}-wide-1600.webp exist. Tall files: {slug}-800/-1600/-2400.webp (4:5). Until the wide files
+# exist, the 4:5 photo is cropped to 16:10 on phones. Add a HD_DIMS entry for a new slug (its 800 px size) before the build.
+# v4.4.0 (part 2): the five -pro photos. marketing-pro is wide False: its 16:10 file shows an "INSURANCE" sheet at the top right,
+# which no object-position can hide (the 16:10 file has no slack), so on phones the 4:5 file is shown in the 16:10 box at pos 50% 45%
+# (the 4:5 file has no sheet). The other four use their 16:10 files on phones; their pos has no effect at the exact ratio.
+SVC_PHOTOS = {
+    "marketing.html":    {"tall": "marketing-pro",   "wide": False, "pos": "50% 45%"},
+    "crm.html":          {"tall": "crm-pro",         "wide": True,  "pos": "50% 30%"},
+    "web-design.html":   {"tall": "webdesign-pro",   "wide": True,  "pos": "50% 40%"},
+    "social-media.html": {"tall": "social-pro",      "wide": True,  "pos": "50% 40%"},
+    "photo-video.html":  {"tall": "photovideo-pro",  "wide": True,  "pos": "50% 40%"},
+}
+# Services card names and links (the labels in the cards are the live service names)
+SVC_ORDER = ["marketing.html", "crm.html", "web-design.html", "social-media.html", "photo-video.html"]
 SZ_FULL = "100vw"
 SZ_CARD = "(min-width: 1024px) 640px, 100vw"
 
@@ -166,6 +181,8 @@ HD_DIMS = {
     "marketing-card-webdesign": (800, 533), "marketing-card-social": (800, 533), "social-hero": (800, 533),
     "social-qa": (800, 533), "webdesign-hero": (800, 533), "contact-postcard": (800, 533),
     "og-home": (800, 533), "og-crm": (800, 533),
+    "marketing-pro": (800, 1000), "crm-pro": (800, 1000), "webdesign-pro": (800, 1000), "social-pro": (800, 1000),
+    "photovideo-pro": (800, 1000),
 }
 
 
@@ -179,6 +196,16 @@ def hd(P, slug, sizes, eager=False, pos="50% 50%", cls=""):
     return (f'<img{c} src="{base}-1600.webp" srcset="{base}-800.webp 800w, {base}-1600.webp 1600w, {base}-2400.webp 2400w" '
             f'sizes="{sizes}" width="{w8}" height="{h8}" alt="" decoding="async" {load}{st}>')
 
+
+
+def hd_wide(P, slug, sizes, eager=False, pos="50% 50%", cls=""):
+    """HD photo at 16:10 ({slug}-wide-800 and -wide-1600 only; the wide files have no 2400 size)."""
+    base = f"{P}images/stock-hd/{slug}-wide"
+    c = f' class="{cls}"' if cls else ""
+    st = f' style="object-position: {pos}"' if pos != "50% 50%" else ""
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img{c} src="{base}-1600.webp" srcset="{base}-800.webp 800w, {base}-1600.webp 1600w" '
+            f'sizes="{sizes}" width="800" height="500" alt="" decoding="async" {load}{st}>')
 
 
 # ---------- text splitting (spec 15.4) ----------
@@ -479,15 +506,16 @@ def plan(pid, name, desc, eur_m, usd_m, eur_y, usd_y, shown, url, feats, feature
     )
 
 
+ROLLER_FLOOD = ["#0022cc", "#7b00ff", "#e60000", "#7b00ff", "#0022cc"]   # v4.4: each step's colour (turns on when the step enters the view)
+
+
 def roller(items):
     lis = []
     for i, (label, words) in enumerate(items):
-        ws = "".join(f'<span class="rw"><span>{w}</span></span>' for w in words)
-        cls = "roller__item is-on" if i == 0 else "roller__item"
-        lis.append(f'<li class="{cls}">{sticker(label, "-4deg")}<h3 class="roller__words display">{ws}</h3></li>')
-    return ('<div class="roller" data-roller><div class="roller__stage">'
-            '<div class="roller__glow" aria-hidden="true"></div>'
-            '<ul class="roller__list">' + "".join(lis) + "</ul></div></div>")
+        lis.append(f'<li class="roller__item" style="--flood:{ROLLER_FLOOD[i % len(ROLLER_FLOOD)]}">'
+                   f'<div class="roller__inner">{sticker(label, "-4deg")}'
+                   f'<h3 class="roller__words display">{" ".join(words)}</h3></div></li>')
+    return '<div class="roller" data-roller><ul class="roller__list">' + "".join(lis) + "</ul></div>"
 
 
 ROLLER_ITEMS = [
@@ -505,7 +533,17 @@ PANEL_COL = {"marketing.html": "#7b00ff", "crm.html": "#0022cc", "web-design.htm
 
 # link colour on dark: the light text tints of the palette (the bright brand colours are too dark to read as small text)
 SVC_TEXT = {"marketing.html": "var(--b4-violet-text)", "crm.html": "var(--b4-blue-text)", "web-design.html": "var(--b4-red-text)",
-            "social-media.html": "var(--b4-cyan)", "photo-video.html": "var(--b4-violet-text)"}
+            "social-media.html": "var(--b4-cyan-text)", "photo-video.html": "var(--b4-violet-text)"}
+
+
+def svc_photo(P, href):
+    m = SVC_PHOTOS[href]
+    tall = hd(P, m["tall"], SZ_SVC_TILE, pos=m["pos"], cls="svc__img")
+    if not m["wide"]:
+        return tall
+    base = f"{P}images/stock-hd/{m['tall']}-wide"
+    src = f'<source media="(max-width: 639px)" srcset="{base}-800.webp 800w, {base}-1600.webp 1600w" sizes="100vw">'
+    return f'<picture>{src}{tall}</picture>'
 
 
 def svc_card(P, href, label, img, line, chips=""):
@@ -547,26 +585,20 @@ def body_home(c):
   </div>
 </section>"""
 
-    cards = (
-        svc_card(P, "marketing.html", "Marketing", hd(P, "marketing-panel", SZ_SVC, pos="50% 40%", cls="svc__img"),
-                 "Work with professional problem solvers who deliver fast results and support you around the clock.")
-        + svc_card(P, "crm.html", "CRM", hd(P, "crm-panel-2", SZ_SVC, pos="50% 40%", cls="svc__img"),
-                   "We prioritize your growth by delivering robust CRM solutions tailored to your business needs. Close deals faster, automate tedious tasks, and keep track of your pipelines with ease.",
-                   '<span class="svc__chips" aria-hidden="true"><span class="chip">New Leads</span>'
-                   '<span class="chip chip--progress">In Progress</span><span class="chip chip--closed">Closed</span></span>')
-        + svc_card(P, "web-design.html", "Web Design &amp; Development", hd(P, "webdesign-panel-2", SZ_SVC, pos="50% 50%", cls="svc__img"),
-                   "We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.")
-        + svc_card(P, "social-media.html", "Social Media Management", hd(P, "social-panel", SZ_SVC, pos="50% 40%", cls="svc__img"),
-                   "We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.")
-        + svc_card(P, "photo-video.html", "Photo &amp; Video Production", hd(P, "photovideo-panel", SZ_SVC, pos="50% 40%", cls="svc__img"),
-                   "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.")
-    )
+    card_text = {
+        "marketing.html": ("Marketing", "Work with professional problem solvers who deliver fast results and support you around the clock.", ""),
+        "crm.html": ("CRM", "We prioritize your growth by delivering robust CRM solutions tailored to your business needs. Close deals faster, automate tedious tasks, and keep track of your pipelines with ease.",
+                     '<span class="svc__chips" aria-hidden="true"><span class="chip">New Leads</span>'
+                     '<span class="chip chip--progress">In Progress</span><span class="chip chip--closed">Closed</span></span>'),
+        "web-design.html": ("Web Design &amp; Development", "We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.", ""),
+        "social-media.html": ("Social Media Management", "We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.", ""),
+        "photo-video.html": ("Photo &amp; Video Production", "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.", ""),
+    }
+    cards = "".join(svc_card(P, href, card_text[href][0], svc_photo(P, href), card_text[href][1], card_text[href][2])
+                    for href in SVC_ORDER)
     services = f"""<section class="svc" data-universe-zone aria-labelledby="svc-title">
-  <div class="svc__pin">
-    <div class="shell svc__head"><h2 id="svc-title" class="display">Services</h2></div>
-    <div class="svc__track" role="region" aria-labelledby="svc-title" tabindex="0" data-svc-track>{cards}</div>
-    <span class="svc__streak" aria-hidden="true"></span>
-  </div>
+  <div class="shell svc__head"><h2 id="svc-title" class="display">Services</h2></div>
+  <div class="shell svc__track">{cards}</div>
 </section>"""
 
     scenes = (
@@ -681,8 +713,8 @@ def body_marketing(c):
 </section>"""
 
     cards = [
-        ("web-design.html", "Web Design &amp; Development", "Generate high-converting landing pages instantly or let our experts craft a custom, mobile-optimized experience. We build fast, beautiful, and fully functional websites tailored perfectly to your business identity.", hd(P, "marketing-card-webdesign", SZ_CARD)),
-        ("social-media.html", "Social Media Management", "Engage your audience and build your brand with data-driven social media strategies. We handle everything from content creation to community management across all major platforms to maximize your online footprint.", hd(P, "marketing-card-social", SZ_CARD, pos="60% 50%")),
+        ("web-design.html", "Web Design &amp; Development", "Generate high-converting landing pages instantly or let our experts craft a custom, mobile-optimized experience. We build fast, beautiful, and fully functional websites tailored perfectly to your business identity.", hd(P, "webdesign-pro", SZ_CARD)),
+        ("social-media.html", "Social Media Management", "Engage your audience and build your brand with data-driven social media strategies. We handle everything from content creation to community management across all major platforms to maximize your online footprint.", hd(P, "social-pro", SZ_CARD, pos="60% 50%")),
         ("photo-video.html", "Photo &amp; Video Production", "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.", pic(P, "gallery-12", SZ_CARD)),
     ]
     stack = "".join(
@@ -717,7 +749,7 @@ def body_web(c):
     <p class="lead">We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.</p>
     <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", " data-magnetic")}</div>
   </div></div>
-  <div class="frame">{hd(P, "webdesign-hero", SZ_FULL, eager=True, cls="frame__img")}<span class="frame__scrim" aria-hidden="true"></span></div>
+  <div class="frame">{hd_wide(P, "webdesign-pro", SZ_FULL, eager=True, cls="frame__img")}<span class="frame__scrim" aria-hidden="true"></span></div>
 </section>"""
 
     statement = f"""<section class="sec">
@@ -748,7 +780,7 @@ def body_web(c):
 def body_social(c):
     P = c["P"]
     hero = f"""<section class="hero hero--inner hero--social" aria-labelledby="hero-title">
-  <div class="hero__visual-social">{hd(P, "social-hero", SZ_FULL, eager=True)}<span class="hero__scrim" aria-hidden="true"></span></div>
+  <div class="hero__visual-social">{hd_wide(P, "social-pro", SZ_FULL, eager=True)}<span class="hero__scrim" aria-hidden="true"></span></div>
   <div class="shell"><div class="hero__copy">
     <h1 id="hero-title" class="page-title display"><span class="st-a">Social Media</span> <span class="st-b">Management</span></h1>
     <p class="lead">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p>
@@ -1106,6 +1138,9 @@ def page(c, title, desc, body, canonical=None, og=None, noindex=False, body_key=
     head = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta name="color-scheme" content="light dark">',
+        '<meta name="theme-color" content="#05061a" media="(prefers-color-scheme: dark)">',
+        '<meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">',
         f"<title>{title}</title>",
     ]
     if desc:
@@ -1241,7 +1276,7 @@ def write(path, text):
 
 def trace_html():
     paths = f'<path d="{B_D["ribbon"]}"/><path d="{B_D["stem"]}"/>'
-    return ('<!-- trace-b.html - v4.3.0 - 2026-12-18 -->'
+    return ('<!-- trace-b.html - v4.4.0 - 2026-12-18 -->'
             '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>trace-b (dev, not linked)</title>'
             '<meta name="robots" content="noindex"></head><body style="margin:0;background:#05061a">'
             '<div style="position:relative;width:600px;height:600px">'

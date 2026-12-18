@@ -1,4 +1,4 @@
-// ui/motion-toggle.js - v4.3.0 - 2026-12-18
+// ui/motion-toggle.js - v4.4.0 - 2026-12-18
 // Pause motion / Play motion (spec 8.6). The label says what the button does now; the icon follows data-paused.
 // No aria-pressed: a changing label is the state. Pausing stores the choice and reloads at the same scroll
 // fraction as a static page; Play removes the choice and reloads.

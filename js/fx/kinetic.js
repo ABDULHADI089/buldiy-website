@@ -1,4 +1,4 @@
-// fx/kinetic.js - v4.3.0 - 2026-12-18
+// fx/kinetic.js - v4.4.0 - 2026-12-18
 // Hero characters lean and grow toward the pointer (spec 8.5 K). Full tier, and flat tier with a fine pointer.
 // Transforms only; the load animation is CSS (fill-mode backwards so the hover transform can take over).
 export function initKinetic(tier) {

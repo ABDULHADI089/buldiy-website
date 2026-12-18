@@ -1,4 +1,4 @@
-// main.js - v4.3.0 - 2026-12-18
+// main.js - v4.4.0 - 2026-12-18
 // Entry module. Order: tier -> UI (always, cheap) -> effects -> lazy motion libraries -> lazy 3D.
 // Every init runs inside its own try/catch: one failing feature never stops the page (failsafe, item 14).
 import { detectTier } from './tier.js';
@@ -20,14 +20,14 @@ const page = document.body.dataset.page || 'index';
 let tier = 'flat';
 try { tier = detectTier(); } catch (e) { tier = 'flat'; }
 root.dataset.tier = tier;
-window.b4 = { tier, page, lenis: null, progress: { Uh: 0, Uf: 0 } };
+window.b4 = { tier, page, progress: { Uh: 0, Uf: 0 } };
 
 // Falls back to the flat layout (no GSAP, no 3D) and removes any overlay that is still waiting.
 function degrade(reason) {
   console.error(reason);
   root.dataset.tier = 'flat';
   window.b4.tier = 'flat';
-  root.classList.remove('intro');
+  root.classList.remove('intro', 'motion-on');   // everything shows: no hidden start states without a working motion layer
   root.classList.add('intro-done');
 }
 
@@ -60,11 +60,11 @@ async function start() {
     degrade('motion failed: ' + (err && err.message));
     return;
   }
-  // Web and Social heroes have no 3D B (spec 10.3, 10.4 as revised in v4.1).
+  // Web and Social heroes have no 3D B (spec 10.3, 10.4 as revised in v4.1). The 3D never holds the scroll (v4.4).
   if ((tier === 'full' || tier === 'lite') && page !== 'web' && page !== 'social') {
     const kick = () => import('./three/universe.js')
       .then((m) => m.startUniverse({ tier, page }))
-      .then(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); })   // pins re-measure after the canvas exists
+      .then(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); })   // scroll positions re-measure after the canvas exists
       .catch((err) => { console.error('3D failed', err); });
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
     const when = () => idle(() => { kick(); }, { timeout: 1500 });

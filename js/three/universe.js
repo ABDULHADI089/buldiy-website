@@ -1,4 +1,4 @@
-// three/universe.js - v4.3.0 - 2026-12-18
+// three/universe.js - v4.4.0 - 2026-12-18
 // The 3D Buldiy universe (spec 7): a glowing ribbon B traced from the logo, dust, nebula, a camera that flies
 // through the B's upper loop on Home, bloom on full, glow shells on lite, adaptive quality, poster handover.
 // Placement is stored as screen fractions, so the 3D B and the CSS poster share one centre at every width.
@@ -10,12 +10,13 @@ const VERT = `attribute float aU; varying float vU; varying vec3 vN; varying vec
 void main() { vU = aU; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
 const PAL = `uniform vec3 uC0, uC1, uC2, uC3;
 vec3 pal(float t) { t = fract(t); float s = t * 4.0; vec3 a = mix(uC0, uC1, clamp(s, 0.0, 1.0)); a = mix(a, uC2, clamp(s - 1.0, 0.0, 1.0)); a = mix(a, uC3, clamp(s - 2.0, 0.0, 1.0)); return mix(a, uC0, clamp(s - 3.0, 0.0, 1.0)); }`;
-const FRAG_RIBBON = PAL + `uniform float uTime, uIntensity, uHue; uniform vec3 uRim; varying float vU; varying vec3 vN; varying vec3 vV; varying float vD;
+const FRAG_RIBBON = PAL + `uniform float uTime, uIntensity, uHue, uRimAmt, uSpec, uEdgeAmt; uniform vec3 uRim, uEdge, uFade; varying float vU; varying vec3 vN; varying vec3 vV; varying float vD;
 void main() { vec3 N = normalize(vN), V = normalize(vV); vec3 L = normalize(vec3(0.4, 0.6, 0.7));
   float diff = 0.45 + 0.55 * max(dot(N, L), 0.0); float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);
   float spec = pow(max(dot(N, normalize(L + V)), 0.0), 48.0); vec3 base = pal(vU * 2.6 - uTime * 0.04 + uHue);
-  vec3 col = base * diff * 1.25 + mix(base, uRim, 0.35) * fres * 0.45 + vec3(1.0) * spec * 0.8 * 0.45;
-  gl_FragColor = vec4(col * uIntensity * smoothstep(0.3, 1.1, vD), 1.0);   // surfaces right at the camera fade out (no wash)
+  vec3 col = base * diff * 1.25 + mix(base, uRim, 0.35) * fres * uRimAmt + vec3(1.0) * spec * uSpec;
+  col = mix(col, uEdge, clamp(fres * uEdgeAmt, 0.0, 1.0));   // v4.4.0: ink edge on white (amount 0 in dark)
+  gl_FragColor = vec4(mix(uFade, col * uIntensity, smoothstep(0.3, 1.1, vD)), 1.0);   // surfaces right at the camera fade out to the page colour (black in dark)
   #include <colorspace_fragment>
 }`;
 const FRAG_SHELL = PAL + `uniform float uTime, uAlpha, uHue; varying float vU; varying vec3 vN; varying vec3 vV; varying float vD;
@@ -23,6 +24,17 @@ void main() { float f = pow(max(dot(normalize(vN), normalize(vV)), 0.0), 2.0);
   gl_FragColor = vec4(pal(vU * 2.6 - uTime * 0.04 + uHue) * f * uAlpha * smoothstep(0.3, 1.1, vD), 1.0);
   #include <colorspace_fragment>
 }`;
+
+// v4.4.0 colour schemes. Dark is the v4 look (every value equals the v4.4 literal). Light follows prefers-color-scheme
+// (spec ui-direction-standalone-v4.4-light.md, section 5): a glossy solid B on white with an ink edge, no glow shells, a faint lilac halo.
+const THEMES = {
+  dark: { clear: 0x05061a, clearHex: '#05061a', fade: 0x000000, rimAmt: 0.45, spec: 0.36, edge: 0x1b0f5c, edgeAmt: 0.0, intensity: 1.0,
+          shells: true, haloBlend: THREE.AdditiveBlending, haloMax: 0.18,
+          dustLimited: false, dustBlend: THREE.AdditiveBlending, dustOpacity: 1.0, dustTint: 0xffffff, nebula: true },
+  light: { clear: 0xf7f8fc, clearHex: '#f7f8fc', fade: 0xf7f8fc, rimAmt: 0.20, spec: 0.30, edge: 0x1b0f5c, edgeAmt: 0.45, intensity: 1.0,
+           shells: false, haloBlend: THREE.NormalBlending, haloMax: 0.10,
+           dustLimited: true, dustBlend: THREE.NormalBlending, dustOpacity: 0.28, dustTint: 0x4b3fb0, nebula: false },
+};
 
 // Home camera path (spec 7.8). Rows 1 to 3 follow the B: their x values move with the B's x (reference x 2.2).
 const KEYS = [  // C, camera position, look-at, B-follow weight
@@ -116,6 +128,8 @@ export async function startUniverse({ tier, page }) {
     uTime: { value: 0 }, uC0: { value: new THREE.Color('#0022cc') }, uC1: { value: new THREE.Color('#7b00ff') },
     uC2: { value: new THREE.Color('#ff2bd6') }, uC3: { value: new THREE.Color('#e60000') },
     uRim: { value: new THREE.Color('#3ad1ff') }, uIntensity: { value: 1.0 }, uHue: { value: HUE[page] ?? 0 },
+    uFade: { value: new THREE.Color(0x000000) }, uEdge: { value: new THREE.Color(0x1b0f5c) },
+    uEdgeAmt: { value: 0 }, uRimAmt: { value: 0.45 }, uSpec: { value: 0.36 },
   };
   const ribbonMat = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG_RIBBON });
   const shellMat = new THREE.ShaderMaterial({
@@ -137,7 +151,7 @@ export async function startUniverse({ tier, page }) {
   const stemShell = new THREE.Mesh(ribbonGeometry(curves.stem, { segments: L.shell[0] / 2, radial: L.shell[1], R: 0.13, flat: 0.8 }), shellMat);
   ribbonMesh.renderOrder = 1; stemMesh.renderOrder = 1;
   ribbonShell.renderOrder = 2; stemShell.renderOrder = 2;
-  ribbonShell.visible = stemShell.visible = !full;
+  // shell visibility is set by applyTheme (below): on in dark on every tier, as before
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
     map: radialTexture(128, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']]),
     color: 0x7b00ff, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.18, transparent: true,
@@ -171,11 +185,13 @@ export async function startUniverse({ tier, page }) {
   const dust = new THREE.Points(dustGeo, dustMat);
   scene.add(dust);
   const nebulaTex = radialTexture(128, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']]);
+  const nebulae = [];
   [[0x0022cc, -6, 3, -30, 14], [0x7b00ff, 8, -4, -40, 16], [0xe60000, 2, 6, -55, 12]].forEach(([col, x, y, z, s]) => {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: nebulaTex, color: col, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.05, transparent: true }));
     sp.position.set(x, y, z);
     sp.scale.set(s, s, 1);
     scene.add(sp);
+    nebulae.push(sp);
   });
 
   // bloom (full only). BLOOM_ON is false (since v4.1.0): with the EffectComposer the whole frame washes to a
@@ -216,6 +232,26 @@ export async function startUniverse({ tier, page }) {
   let dead = false;
   const undo = [];
   const on = (target, type, fn, opts) => { target.addEventListener(type, fn, opts); undo.push(() => target.removeEventListener(type, fn, opts)); };
+
+  // colour scheme: follows prefers-color-scheme live, through the same listener list as everything else (no reload, no storage)
+  let shellsWanted = true;   // dark: shells on (the composer is off, so they were always on)
+  let haloMax = THEMES.dark.haloMax;
+  let currentTheme = 'dark';
+  const applyTheme = (name) => {
+    const t = THEMES[name]; currentTheme = name;
+    renderer.setClearColor(t.clear, 1);
+    uniforms.uFade.value.set(t.fade); uniforms.uEdge.value.set(t.edge);
+    uniforms.uEdgeAmt.value = t.edgeAmt; uniforms.uRimAmt.value = t.rimAmt; uniforms.uSpec.value = t.spec; uniforms.uIntensity.value = t.intensity;
+    ribbonShell.visible = stemShell.visible = shellsWanted && t.shells;
+    halo.material.blending = t.haloBlend; halo.material.needsUpdate = true; haloMax = t.haloMax;
+    dust.visible = !t.dustLimited || (home && full);
+    dustMat.blending = t.dustBlend; dustMat.opacity = t.dustOpacity; dustMat.color.set(t.dustTint); dustMat.needsUpdate = true;
+    nebulae.forEach((sp) => { sp.visible = t.nebula; });
+    if (window.b4) { window.b4.theme = name; window.b4.clear = t.clearHex; }   // read-only hooks for the tests
+  };
+  const schemeMq = matchMedia('(prefers-color-scheme: light)');
+  applyTheme(schemeMq.matches ? 'light' : 'dark');
+  on(schemeMq, 'change', (e) => applyTheme(e.matches ? 'light' : 'dark'));
   let rt = 0;
   const resize = () => {
     const w = window.innerWidth; const h = window.innerHeight;
@@ -252,7 +288,7 @@ export async function startUniverse({ tier, page }) {
   }
   const degrade = () => {
     step += 1;
-    if (step === 1 && composer) { composer = null; bloomOn = false; ribbonShell.visible = stemShell.visible = true; }
+    if (step === 1 && composer) { composer = null; bloomOn = false; ribbonShell.visible = stemShell.visible = shellsWanted && THEMES[currentTheme].shells; }
     else if (step === 2) { dprCap = 1; renderer.setPixelRatio(1); }
     else if (step === 3) { dustGeo.setDrawRange(0, Math.min(1200, count)); }
     else if (step >= 4) { stop(true); return; }
@@ -333,7 +369,7 @@ export async function startUniverse({ tier, page }) {
     // the halo fades out as the camera flies up to it, so it never fills the screen with a lilac wash
     halo.getWorldPosition(hp);
     const dh = Math.min(1, Math.max(0, (camera.position.distanceTo(hp) - 1.5) / 3.5));
-    halo.material.opacity = 0.18 * dh * dh * (3 - 2 * dh);
+    halo.material.opacity = haloMax * dh * dh * (3 - 2 * dh);
     // Composer path: the clear colour must be linear, because OutputPass encodes the frame to sRGB once.
     // The sRGB hex was encoded twice and washed the whole screen (measured in v4.1 tests).
     if (composer && bloomOn) composer.render(); else renderer.render(scene, camera);

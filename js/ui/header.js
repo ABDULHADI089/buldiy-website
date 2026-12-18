@@ -1,4 +1,4 @@
-// ui/header.js - v4.3.0 - 2026-12-18
+// ui/header.js - v4.4.0 - 2026-12-18
 // Header: scrolled state, Services dropdown (hover on fine pointers, click, keys), mobile menu with focus loop.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -24,7 +24,6 @@ export function initHeader() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const lock = (on) => { const l = window.b4 && window.b4.lenis; if (l) (on ? l.stop() : l.start()); };
   const svcOpen = () => !!svcItem && svcItem.classList.contains('is-open');
   const setSvc = (open) => {
     if (!svcItem) return;
@@ -51,7 +50,6 @@ export function initHeader() {
     root.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    lock(open);
     if (!open) setSvc(false);
   };
   const focusables = (ctx) => $$('a[href], button:not([disabled])', ctx).filter((el) => el.offsetParent !== null);

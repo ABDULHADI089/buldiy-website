@@ -1,13 +1,11 @@
-// ui/tabs.js - v4.3.0 - 2026-12-18
+// ui/tabs.js - v4.4.0 - 2026-12-18
 // CRM module tabs (ported from v3): arrows, Home and End; the workflow nodes light one by one.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
 export function initTabs() {
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // On the full tier at 1024 and up the CRM theatre (motion/inner.js) replaces the tabs.
-  const theatre = window.b4 && window.b4.tier === 'full' && matchMedia('(min-width: 1024px)').matches;
-  if (theatre) return;
+  // v4.4: the tabs are the CRM module view on every tier (the pinned theatre is gone).
   $$('[data-tabs]').forEach((mod) => {
     const list = $('.modules__tabs', mod);
     const tabs = $$('.modules__tab', mod);

@@ -1,4 +1,4 @@
-// ui/lightbox.js - v4.3.0 - 2026-12-18
+// ui/lightbox.js - v4.4.0 - 2026-12-18
 // Photo viewer (ported from v3, now with several galleries per page: Home reel 8, Photo & Video 15).
 // Each [data-gallery] container lists its photo links (a.lb). Native <dialog>: Esc closes, focus returns.
 const $ = (s, c = document) => c.querySelector(s);
@@ -65,16 +65,12 @@ export function initLightbox() {
   });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('lb-open');
-    const lenis = window.b4 && window.b4.lenis;
-    if (lenis) lenis.start();
     if (opener) opener.focus();
   });
   dialog.addEventListener('show', () => {});
   const origShow = dialog.showModal.bind(dialog);
   dialog.showModal = () => {
     document.documentElement.classList.add('lb-open');
-    const lenis = window.b4 && window.b4.lenis;
-    if (lenis) lenis.stop();
     origShow();
   };
   let swipeX = null;

@@ -1,4 +1,4 @@
-# make_og.py - v4.3.0 - 2026-12-18
+# make_og.py - v4.4.0 - 2026-12-18
 # Makes the five OG and Twitter images: 1200x630 JPG (centre crop, Lanczos) from the 1600 px WebP of each stock photo.
 # Run from the repo root: python tools/make_og.py  (needs Pillow). Output: images/stock-hd/og/
 import os

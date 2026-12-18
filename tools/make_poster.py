@@ -1,4 +1,4 @@
-# make_poster.py - v4.0.0 - 2026-12-17
+# make_poster.py - v4.4.0 - 2026-12-18
 # Makes the still B poster (all tiers before the 3D frame, and the permanent visual on flat/static/no-JS).
 # Source: the 3000 px logo master. Run: python -I tools/make_poster.py
 import os

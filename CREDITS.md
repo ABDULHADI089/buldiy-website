@@ -1,6 +1,6 @@
-# Photo credits (v4.3.0)
+# Photo credits (v4.4.0)
 
-This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.3.0 (checked against the built HTML on 2026-12-18). Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history (v3.1.0 `812361d`, v2.0.0 `0de912b`).
+This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.4.0 (checked against the built HTML on 2026-12-18; v4.4.0 adds the five -pro photos (listed at the end of the stock section); no other photo changed). Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history (v3.1.0 `812361d`, v2.0.0 `0de912b`).
 
 Each photo is a `{stem}-800.webp` (800 px) and/or `{stem}-1600.webp` (1600 px) WebP; the stock HD photos also have `{stem}-2400.webp` (2400 px). Stock photos are in `images/stock-hd/` (v4.3.0), cropped to 4:5 panels, 16:9 scenes and 3:2 cards and heroes. Buldiy's own gallery is in `images/gallery/`. Share images (Open Graph and Twitter) are 1200 x 630 JPG files in `images/stock-hd/og/`. Every `<img>` on the site carries its real width and height.
 
@@ -74,41 +74,45 @@ Not used in v4.1.0: `camera-studio-1` (the empty studio; the user asked that the
 | `images/brand/logo-buldiy.webp` | `index.html` (Buldiy AI section, 400 x 400) | Buldiy's own logo |
 | `images/brand/logo-buldiy.png` | every page: favicon (`link rel="icon"`) | Buldiy's own logo |
 
-## Vendored libraries (v4.1.0, served from `vendor/`, no CDN at run time)
+## Vendored libraries (v4.4.0, served from `vendor/`, no CDN at run time)
 
 | Library | Version | Licence | Copy of the licence | Notice |
 |---|---|---|---|---|
 | Three.js (`vendor/three/`) | 0.187.0 | MIT | `vendor/LICENSES/three-LICENSE.txt` | © three.js authors. Only the modules the site uses are shipped (core, the bloom and output passes, SVG loader kept from v3). The bloom passes are shipped but not loaded in v4.1.0 (`BLOOM_ON = false`). |
 | GSAP and ScrollTrigger (`vendor/gsap/`) | 3.15.1 | GreenSock Standard "No Charge" licence | `vendor/LICENSES/gsap-LICENSE.txt` | © GreenSock. Used free of charge on this site; the licence text is kept with the files. |
-| Lenis (`vendor/lenis/`) | 1.3.31 | MIT | `vendor/LICENSES/lenis-LICENSE.txt` | © the Lenis authors. Full tier only. |
 
 Exact versions, source URLs and file sizes: `vendor/VERSIONS.txt`.
 
 ## Stock photos v4.3 (HD, `images/stock-hd/`)
 
-These are the HD stock photos that v4.3.0 uses (`images/stock-hd/`). They replace the v4.1.0 stock slots listed above and add four panels for the Home services track (`marketing-panel`, `photovideo-panel`, `crm-panel-2`, `webdesign-panel-2`). All are from Pexels under the Pexels License (free to use, https://www.pexels.com/license/). The files are `{slug}-800.webp`, `{slug}-1600.webp` and `{slug}-2400.webp`. The slot map, sizes and original sizes are in `images/stock-hd/MANIFEST.md`. They are decorative mood images: alt text is empty and they are never captioned as Buldiy's team or work. The five share images in `images/stock-hd/og/` are 1200 x 630 JPG files made from the 1600 px files by `tools/make_og.py`; each carries the credit of its source slug.
+These are the HD stock photos (`images/stock-hd/`). The "Used on" column is the v4.4.0 build (checked against the built HTML on 2026-12-18). They replace the v4.1.0 stock slots listed above and add four panels for the Home services track (`marketing-panel`, `photovideo-panel`, `crm-panel-2`, `webdesign-panel-2`). All are from Pexels under the Pexels License (free to use, https://www.pexels.com/license/). The files are `{slug}-800.webp`, `{slug}-1600.webp` and `{slug}-2400.webp`. The slot map, sizes and original sizes are in `images/stock-hd/MANIFEST.md`. They are decorative mood images: alt text is empty and they are never captioned as Buldiy's team or work. The five share images in `images/stock-hd/og/` are 1200 x 630 JPG files made from the 1600 px files by `tools/make_og.py`; each carries the credit of its source slug.
 
 | Slug | Used on (v4.3.0) | Photographer | Source URL | Licence |
 |---|---|---|---|---|
 | `crm-panel` | Not used (kept) | Caleb Oquendo | https://www.pexels.com/photo/woman-in-control-room-monitoring-screens-39071423/ | Pexels License |
 | `webdesign-panel` | Not used (kept) | Stefan Lobont | https://www.pexels.com/photo/black-flat-screen-computer-monitor-4069064/ | Pexels License |
-| `social-panel` | Home services track | Tahir Osman | https://www.pexels.com/photo/a-person-using-a-smartphone-on-a-gimbal-13807652/ | Pexels License |
+| `social-panel` | Not used since v4.4.0 (kept on disk; replaced by `social-pro`) | Tahir Osman | https://www.pexels.com/photo/a-person-using-a-smartphone-on-a-gimbal-13807652/ | Pexels License |
 | `webdesign-scene` | Home scene Web Design | Rubaitul Azad | https://www.pexels.com/photo/man-sitting-on-black-office-chair-while-using-laptop-12812687/ | Pexels License |
 | `social-scene` | Home scene Social Media | cottonbro studio | https://www.pexels.com/photo/woman-smiling-while-using-cellphone-in-the-dark-5473880/ | Pexels License |
 | `og-home` | Not on a page (source of the index OG and Twitter image, `og/og-home-1200x630.jpg`) | Vitaly Gariev | https://www.pexels.com/photo/creative-team-collaborating-in-modern-office-39190570/ | Pexels License |
-| `marketing-card-webdesign` | Marketing services card Web Design | Junior Teixeira | https://www.pexels.com/photo/semi-opened-laptop-computer-turned-on-on-table-2047905/ | Pexels License |
-| `marketing-card-social` | Marketing services card Social Media | MART PRODUCTION (profile name as shown on Pexels) | https://www.pexels.com/photo/overhead-shot-of-a-person-using-a-cellphone-7278805/ | Pexels License |
-| `social-hero` | Social Media hero; source of the Social Media OG and Twitter image (`og/social-hero-1200x630.jpg`) | Artem Podrez | https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/ | Pexels License |
+| `marketing-card-webdesign` | Not used since v4.4.0 (kept on disk; replaced by `webdesign-pro` on marketing.html) | Junior Teixeira | https://www.pexels.com/photo/semi-opened-laptop-computer-turned-on-on-table-2047905/ | Pexels License |
+| `marketing-card-social` | Not used since v4.4.0 (kept on disk; replaced by `social-pro` on marketing.html) | MART PRODUCTION (profile name as shown on Pexels) | https://www.pexels.com/photo/overhead-shot-of-a-person-using-a-cellphone-7278805/ | Pexels License |
+| `social-hero` | Not on a page since v4.4.0 (replaced by `social-pro` on social-media.html); source of the Social Media OG and Twitter image (`og/social-hero-1200x630.jpg`) | Artem Podrez | https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/ | Pexels License |
 | `social-qa` | Social Media Q&A card | Anderson Martins | https://www.pexels.com/photo/recording-video-of-desk-with-cellphone-13069979/ | Pexels License |
-| `webdesign-hero` | Web Design hero frame; source of the Web Design OG and Twitter image (`og/webdesign-hero-1200x630.jpg`) | SHVETS production | https://www.pexels.com/photo/laptop-computer-beside-a-cup-8037008/ | Pexels License |
+| `webdesign-hero` | Not on a page since v4.4.0 (replaced by `webdesign-pro` on web-design.html); source of the Web Design OG and Twitter image (`og/webdesign-hero-1200x630.jpg`) | SHVETS production | https://www.pexels.com/photo/laptop-computer-beside-a-cup-8037008/ | Pexels License |
 | `contact-postcard` | Contact postcard; source of the Contact OG and Twitter image (`og/contact-postcard-1200x630.jpg`) | Ron Lach | https://www.pexels.com/photo/people-looking-at-the-screen-8102700/ | Pexels License |
 | `og-crm` | Not on a page (source of the CRM OG and Twitter image, `og/og-crm-1200x630.jpg`) | Kampus Production | https://www.pexels.com/photo/computer-monitor-with-stock-exchange-figures-in-an-office-8204311/ | Pexels License |
-| `marketing-panel` | Home services track | Mikael Blomkvist | https://www.pexels.com/photo/a-group-of-people-discussing-charts-6476260/ | Pexels License |
-| `photovideo-panel` | Home services track | Harry Shelton | https://www.pexels.com/photo/man-in-sweater-holding-a-black-video-camera-7239913/ | Pexels License |
-| `crm-panel-2` | Home services track | Muhammad Jawadur Rahman | https://www.pexels.com/photo/brainstorming-during-presentation-15096572/ | Pexels License |
-| `webdesign-panel-2` | Home services track | cottonbro studio | https://www.pexels.com/photo/person-using-macbook-3585000/ | Pexels License |
+| `marketing-panel` | Not used since v4.4.0 (kept on disk; replaced by `marketing-pro`) | Mikael Blomkvist | https://www.pexels.com/photo/a-group-of-people-discussing-charts-6476260/ | Pexels License |
+| `photovideo-panel` | Not used since v4.4.0 (kept on disk; replaced by `photovideo-pro`) | Harry Shelton | https://www.pexels.com/photo/man-in-sweater-holding-a-black-video-camera-7239913/ | Pexels License |
+| `crm-panel-2` | Not used since v4.4.0 (kept on disk; replaced by `crm-pro`) | Muhammad Jawadur Rahman | https://www.pexels.com/photo/brainstorming-during-presentation-15096572/ | Pexels License |
+| `webdesign-panel-2` | Not used since v4.4.0 (kept on disk; replaced by `webdesign-pro`) | cottonbro studio | https://www.pexels.com/photo/person-using-macbook-3585000/ | Pexels License |
 | `og/og-home-1200x630.jpg` | Index OG and Twitter image (1200 x 630 JPG, made from `og-home-1600.webp` by `tools/make_og.py`); not on a page | Vitaly Gariev | https://www.pexels.com/photo/creative-team-collaborating-in-modern-office-39190570/ | Pexels License |
 | `og/og-crm-1200x630.jpg` | CRM OG and Twitter image (1200 x 630 JPG, made from `og-crm-1600.webp` by `tools/make_og.py`); not on a page | Kampus Production | https://www.pexels.com/photo/computer-monitor-with-stock-exchange-figures-in-an-office-8204311/ | Pexels License |
 | `og/webdesign-hero-1200x630.jpg` | Web Design OG and Twitter image (1200 x 630 JPG, made from `webdesign-hero-1600.webp` by `tools/make_og.py`); not on a page | SHVETS production | https://www.pexels.com/photo/laptop-computer-beside-a-cup-8037008/ | Pexels License |
 | `og/social-hero-1200x630.jpg` | Social Media OG and Twitter image (1200 x 630 JPG, made from `social-hero-1600.webp` by `tools/make_og.py`); not on a page | Artem Podrez | https://www.pexels.com/photo/person-holding-black-mobile-phone-6279114/ | Pexels License |
 | `og/contact-postcard-1200x630.jpg` | Contact OG and Twitter image (1200 x 630 JPG, made from `contact-postcard-1600.webp` by `tools/make_og.py`); not on a page | Ron Lach | https://www.pexels.com/photo/people-looking-at-the-screen-8102700/ | Pexels License |
+| `marketing-pro` | Used on: index.html (Home services card Marketing) | Kindel Media | https://www.pexels.com/photo/7688329/ | Pexels License |
+| `crm-pro` | Used on: index.html (Home services card CRM) | Kampus Production | https://www.pexels.com/photo/8353831/ | Pexels License |
+| `webdesign-pro` | Used on: index.html (Home services card Web Design); marketing.html (stack card Web Design); web-design.html (hero frame) | Lisa Fotios | https://www.pexels.com/photo/16129700/ | Pexels License |
+| `social-pro` | Used on: index.html (Home services card Social Media); marketing.html (stack card Social Media); social-media.html (hero) | Anna Shvets | https://www.pexels.com/photo/6593719/ | Pexels License |
+| `photovideo-pro` | Used on: index.html (Home services card Photo & Video) | Zain Ali | https://www.pexels.com/photo/14933978/ | Pexels License |

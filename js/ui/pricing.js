@@ -1,4 +1,4 @@
-// ui/pricing.js - v4.3.0 - 2026-12-18
+// ui/pricing.js - v4.4.0 - 2026-12-18
 // CRM pricing toggles: EUR/USD and monthly/yearly (ported from v3). Values come from data attributes only.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
