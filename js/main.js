@@ -1,4 +1,4 @@
-// main.js - v4.4.0 - 2026-12-18
+// main.js - v4.5.0 - 2026-12-24
 // Entry module. Order: tier -> UI (always, cheap) -> effects -> lazy motion libraries -> lazy 3D.
 // Every init runs inside its own try/catch: one failing feature never stops the page (failsafe, item 14).
 import { detectTier } from './tier.js';
@@ -46,6 +46,26 @@ safe('magnetic', () => initMagnetic(tier));
 safe('tilt', () => initTilt(tier));
 safe('cursor', () => initCursor(tier));
 safe('marquee', () => initMarquee(tier));
+// The photo wall (photo-video.html only): its script loads when the wall is near the viewport, not before.
+safe('wall', () => {
+  const wall = document.querySelector('[data-bg3d]');
+  if (!wall) return;
+  const load = () => {
+    // Reduced motion and the flat tier get the plain grid: no 3D code is fetched.
+    if (tier === 'flat' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      wall.querySelectorAll('img[data-src]').forEach((img) => { img.loading = 'lazy'; img.src = img.getAttribute('data-src'); });
+      return;
+    }
+    import('./gallery/wall3d.js')
+      .then((m) => m.initWall(wall, tier))
+      .catch((err) => console.error('wall failed', err));
+  };
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: '300px 0px' });
+  io.observe(wall);
+});
 
 async function start() {
   if (tier === 'static' || page === '404') {  // 404: no GSAP, no 3D (spec 10.8)
@@ -61,7 +81,8 @@ async function start() {
     return;
   }
   // Web and Social heroes have no 3D B (spec 10.3, 10.4 as revised in v4.1). The 3D never holds the scroll (v4.4).
-  if ((tier === 'full' || tier === 'lite') && page !== 'web' && page !== 'social') {
+  // Only where the page has a universe zone (data-universe-zone); a page without one would keep the B on screen for the whole scroll.
+  if ((tier === 'full' || tier === 'lite') && page !== 'web' && page !== 'social' && document.querySelector('[data-universe-zone]')) {
     const kick = () => import('./three/universe.js')
       .then((m) => m.startUniverse({ tier, page }))
       .then(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); })   // scroll positions re-measure after the canvas exists

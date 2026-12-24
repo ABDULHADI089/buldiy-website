@@ -1,0 +1,47 @@
+# Buldiy Marketing Terms & Conditions
+Last Updated: 17/12/2026
+## 1. Acceptance of Terms
+By using our Service, you represent and warrant that you are at least 18 years old and have the legal capacity to enter into and comply with these Terms.
+If you are using the Service on behalf of an organization, you represent that you are authorized to accept these Terms on behalf of that organization.
+## 2. Use of Service
+You agree to use the Service only for lawful purposes and in compliance with all applicable laws and regulations.
+You are solely responsible for any content you submit, upload, or transmit through the Service.
+You agree not to engage in any activity that could disrupt, interfere with, or impair the functionality of the Service, nor infringe upon the rights or privacy of other users.
+## 3. Intellectual Property
+All materials made available through the Service including, but not limited to, text, graphics, logos, icons, images, videos, software, and other content, are the exclusive property of Buldiy Marketing or its licensors.
+These materials are protected by copyright, trademark, and other intellectual property laws.
+You may not copy, modify, reproduce, distribute, display, perform, or use any materials from the Service without our prior written consent. Unauthorized use of our intellectual property is strictly prohibited.
+## 4. Privacy Policy
+Your use of the Service is governed by our Privacy Policy, which explains how we collect, use, and protect your personal information.
+By using the Service, you consent to our data practices as described in the Privacy Policy.
+## 5. Disclaimer of Warranties
+The Service is provided on an “as is” and “as available” basis, without any warranties of any kind, whether express or implied.
+We make no guarantees regarding the accuracy, reliability, or availability of the Service, nor do we warrant that the Service will be uninterrupted, error-free, or secure.
+To the fullest extent permitted by law, we disclaim all implied warranties, including those of merchantability, fitness for a particular purpose, and non-infringement.
+## 6. Limitation of Liability
+To the maximum extent permitted by applicable law, Buldiy Marketing, its affiliates, officers, directors, employees, agents, and licensors shall not be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with your use or inability to use the Service.
+This includes, without limitation, damages for loss of profits, data, goodwill, or other intangible losses, even if we have been advised of the possibility of such damages.
+## 7. Indemnification
+You agree to indemnify, defend, and hold harmless Buldiy Marketing, its affiliates, officers, directors, employees, agents, and licensors from and against any and all claims, damages, liabilities, losses, costs, or expenses (including reasonable attorney’s fees) arising out of or related to:
+• Your use of the Service,
+• Your violation of these Terms, or
+• Your infringement of any rights of another individual or entity.
+## 8. Modification of Terms
+We reserve the right to modify, update, or replace these Terms at any time, at our sole discretion.
+Any changes will take effect immediately upon posting on our website or within the Service.
+By continuing to use the Service after such updates, you agree to be bound by the revised Terms. We encourage you to review this page periodically for any changes.
+## 9. Termination
+We may suspend or terminate your access to the Service at any time, with or without notice, if we believe you have violated these Terms, any applicable law, or engaged in conduct that may harm Buldiy Marketing, its users, or third parties.
+Upon termination, your right to use the Service will immediately cease. We will not be liable for any losses or damages resulting from such termination.
+## 10. Governing Law
+These Terms shall be governed by and construed in accordance with the laws of Cyprus, without regard to its conflict of laws principles. Any dispute arising under these Terms shall be subject to the exclusive jurisdiction of the courts located in Cyprus.
+## 11. Refund Policy
+As a company policy, Buldiy Marketing does not issue refunds, except in cases where a verified system malfunction has directly affected the functionality of the Service, or if an account has been terminated without cause.
+For any refund-related inquiries or issues, please contact our support team through our Contact Page.
+## 12. Non-Disclosure Agreement (NDA)
+In consideration of the access granted to you by Buldiy Marketing to use our software and services, you agree to be bound by the following confidentiality obligations:
+• Confidential Information: You acknowledge that the Service may involve access to proprietary and confidential information, including but not limited to software code, algorithms, marketing strategies, trade secrets, and technical data.
+• Obligations: You agree to maintain the confidentiality of all such information and to prevent unauthorized disclosure or use. You may not reproduce, share, or use this information for any purpose other than as expressly permitted by Buldiy Marketing.
+• Exceptions: These obligations do not apply to information that was already known to you prior to disclosure, is publicly available, or is independently developed without reference to the confidential information.
+• Duration: Your confidentiality obligations shall remain in effect throughout your use of the Service and for a period of twelve (12) months following the termination of your account.
+• Survival: These confidentiality obligations shall survive the termination of your use of the Service or any agreement between you and Buldiy Marketing.

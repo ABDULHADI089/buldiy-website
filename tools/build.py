@@ -1,14 +1,18 @@
-# build.py - v4.4.0 - 2026-12-18
+# build.py - v4.5.0 - 2026-12-24
+import json
 import os
 import re
 
 OUT = "C:/Buldiy/buldiy-website"
-VER = "v4.4.0"
-DATE = "2026-12-18"
+VER = "v4.5.0"
+DATE = "2026-12-24"
 SITE = "https://abdulhadi089.github.io/buldiy-website/"
 SITE_NAME = "Buldiy Marketing"
 LIVE = "https://buldiymarketing.com/"
-LIVE_CONTACT = LIVE + "contact"  # the live GHL form. Only contact.html links here.
+LIVE_CONTACT = LIVE + "contact"  # the live GHL form: the fallback link of the contact form slot (FORM_SLOTS) only.
+LIVE_AFFILIATE_LOGIN = "https://buldiymarketing.app.clientclub.net/"  # live Affiliate Login (an allowed external link)
+CRM_PRICING = "crm.html#pricing"  # Buldiy AI buttons: the local CRM pricing (the live #buldiy-pricing anchor is not on the local CRM page)
+from html import escape as hesc
 LOGIN = "https://app.buldiymarketing.com/"
 INSTA = "https://www.instagram.com/buldiy.ltd/"
 FONT_URL = ("https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900"
@@ -100,6 +104,9 @@ SVC_PHOTOS = {
 SVC_ORDER = ["marketing.html", "crm.html", "web-design.html", "social-media.html", "photo-video.html"]
 SZ_FULL = "100vw"
 SZ_CARD = "(min-width: 1024px) 640px, 100vw"
+SZ_GAL = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"   # v4.5 marketing gallery: three across at 1024 px, two at 640
+SZ_HALF = "(min-width: 1024px) 46vw, 100vw"   # v4.5 slot beside a text column
+SZ_HERO_SLOT = "(min-width: 1024px) 46vw, 100vw"
 
 SERVICES = [
     ("web-design.html", "Web Design &amp; Development", "web-design"),
@@ -107,6 +114,192 @@ SERVICES = [
     ("photo-video.html", "Photo &amp; Video Production", "photo-video"),
     ("marketing.html", "Marketing", "marketing"),
 ]
+
+# ---------- v4.5.0: form slots, photo slots (placeholders), legal documents, marketing gallery ----------
+# FORM_SLOTS: one entry per form (v4.5.0, the GHL forms of the live site, embedded). "embed": the iframe URL (api.leadconnectorhq.com,
+# listed in tests/links); "min_h": the iframe's minimum height in px (the GHL form grows inside it, no scroll lock); "fallback": the live
+# page with the same form, linked under the iframe for no-JS or a blocked iframe; "label": that link's text.
+# A form with "embed": "" falls back to a button to the live form page (no iframe).
+FORM_SLOTS = {
+    "careers-apply": {"title": "Careers application form", "embed": "https://api.leadconnectorhq.com/widget/form/j9MLPgVnwnegCTXbMcF2",
+                      "anchor": "join-the-team", "fallback": LIVE + "careers",
+                      "label": "Open the application form"},
+    "affiliate-signup": {"title": "Affiliate sign-up form", "embed": "https://api.leadconnectorhq.com/widget/form/PFI1XUOiQpXaqL5n7y25",
+                         "anchor": "affiliate-signup", "fallback": LIVE + "become-an-affiliate#form-77sdYDJStW",
+                         "label": "Open the sign-up form"},
+    "contact": {"title": "Contact form", "embed": "https://api.leadconnectorhq.com/widget/form/h9fnQ2tbC63go9QIFGke",
+                "anchor": "", "fallback": LIVE_CONTACT,
+                "label": "Open the contact form"},
+}
+
+# PHOTO_PLACEHOLDERS: one entry per photo still to come. "ready": False draws an empty tinted block (no image is requested, so
+# nothing breaks). When the files exist ({slug}-800/-1600/-2400.webp for "tall" 4:5, {slug}-wide-800/-1600/-2400.webp for "wide"
+# 16:10, in images/stock-hd/), set "ready": True and add the credit to CREDITS.md.
+PHOTO_PLACEHOLDERS = {
+    "careers-hero":    {"kind": "wide", "ready": True, "pos": "50% 50%"},     # team at an office table; the wide crop keeps the person at the right edge
+    "careers-culture": {"kind": "tall", "ready": True, "pos": "50% 50%"},        # woman on a laptop at a cafe
+    "ai-hero":         {"kind": "wide", "ready": True, "pos": "50% 50%"},        # woman coding on a large screen
+    "ai-detail":       {"kind": "tall", "ready": True, "pos": "50% 50%"},        # hands on a laptop, top-down, dark room
+}
+PH_DIMS = {"tall": (800, 1000), "wide": (800, 500)}
+
+
+def photo_slot(P, key, sizes, eager=False, cls=""):
+    """Photo from PHOTO_PLACEHOLDERS: the image once ready, else an empty decorative block with the same shape."""
+    d = PHOTO_PLACEHOLDERS[key]
+    c = f" {cls}" if cls else ""
+    if not d["ready"]:
+        return f'<span class="ph ph--{d["kind"]}{c}" data-slot="{key}" aria-hidden="true"></span>'
+    base = f"{P}images/stock-hd/{key}" + ("" if d["kind"] == "tall" else "-wide")
+    w8, h8 = PH_DIMS[d["kind"]]
+    st = f' style="object-position: {d["pos"]}"' if d["pos"] != "50% 50%" else ""
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    cattr = f' class="{cls.strip()}"' if cls.strip() else ''
+    return (f'<img{cattr} src="{base}-1600.webp" srcset="{base}-800.webp 800w, {base}-1600.webp 1600w, '
+            f'{base}-2400.webp 2400w" sizes="{sizes}" width="{w8}" height="{h8}" alt="" decoding="async" {load}{st}>')
+
+
+def form_slot(P, key, cls=""):
+    """Form slot: the GHL iframe (white card, min height, fallback link under it); a button when no embed is set."""
+    f = FORM_SLOTS[key]
+    c = f" {cls}" if cls else ""
+    if f["embed"]:
+        return (f'<div class="formslot formslot--{key}{c}"><div class="formslot__card">'
+                f'<iframe class="formslot__frame" src="{f["embed"]}" title="{f["title"]}" loading="lazy"></iframe></div>'
+                f'<p class="formslot__fallback"><a class="link" href="{f["fallback"]}">{f["label"]}</a></p></div>')
+    return f'<div class="formslot formslot--fallback{c}">{btn(f["label"], f["fallback"], "primary", "lg", " data-magnetic")}</div>'
+
+
+def cta_live(P, title, body, buttons, sec_id):
+    """Closing band in the flood style of the site CTA, with live text only."""
+    return f"""<section class="cta" aria-labelledby="{sec_id}">
+  <div class="cta__glow" aria-hidden="true"></div>
+  <div class="shell">
+    <h2 class="cta__title cta__title--live display" id="{sec_id}">{title}</h2>
+    <p class="cta__body">{body}</p>
+    <div class="btn-row btn-row--center">{buttons}</div>
+  </div>
+</section>"""
+
+
+def slot_hero(P, cls, title_html, lead, buttons, slot, sizes):
+    """Inner hero with a photo slot on the right (the poster is not drawn here, so the slot is not covered)."""
+    return f"""<section class="hero hero--inner {cls}" aria-labelledby="hero-title">
+  <div class="shell grid-split">
+    <div class="grid-split__text hero__copy">
+      <h1 id="hero-title" class="page-title display">{title_html}</h1>
+      <p class="lead">{lead}</p>
+      <div class="btn-row">{buttons}</div>
+    </div>
+    <div class="grid-split__media slot">{photo_slot(P, slot, sizes, eager=True)}</div>
+  </div>
+</section>"""
+
+
+def poster_hero(P, cls, title_html, lead, buttons):
+    """Inner hero with the 3D B poster, as on the other inner pages."""
+    return f"""<section class="hero hero--inner {cls}" data-universe-zone aria-labelledby="hero-title">
+  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
+  <div class="shell"><div class="hero__copy">
+    <h1 id="hero-title" class="page-title display">{title_html}</h1>
+    <p class="lead">{lead}</p>
+    <div class="btn-row">{buttons}</div>
+  </div></div>
+</section>"""
+
+
+# Legal documents: tools/legal/{key}.txt (verbatim from the live site; swap the file to swap the text).
+# Format: "# " document title; "Last Updated: ..." line; "## " section heading (numbered); "• " bullet; any other line is a paragraph.
+# "[[words]]" links those words to contact.html (the words themselves do not change).
+LEGAL_DIR = os.path.join(OUT, "tools", "legal")
+LEGAL_TOC_MIN = 5   # table of contents when a document has this many sections or more
+
+
+def legal_doc(P, key):
+    with open(os.path.join(LEGAL_DIR, key + ".txt"), encoding="utf-8") as f:
+        lines = [l.rstrip("\n") for l in f if l.strip()]
+    title, updated, sections, blocks, ul = "", "", [], [], None
+    for l in lines:
+        if l.startswith("# "):
+            title = l[2:]
+        elif l.startswith("Last Updated:"):
+            updated = l
+        elif l.startswith("## "):
+            ul = None
+            sid = f"sec-{len(sections) + 1}"
+            sections.append((sid, l[3:]))
+            blocks.append(("h", l[3:], sid))
+        elif l.startswith("• "):
+            if ul is None:
+                ul = []
+                blocks.append(("ul", ul))
+            ul.append(l[2:])
+        else:
+            ul = None
+            blocks.append(("p", l, None))
+
+    def inline(text):
+        t = hesc(text, quote=False)
+        return re.sub(r"\[\[(.+?)\]\]", lambda m: f'<a href="{P}contact.html">{m.group(1)}</a>', t)
+
+    body = []
+    for b in blocks:
+        if b[0] == "h":
+            body.append(f'<h3 id="{b[2]}" class="legal__h">{inline(b[1])}</h3>')
+        elif b[0] == "ul":
+            body.append('<ul class="legal__list">' + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
+        else:
+            body.append(f'<p class="legal__p">{inline(b[1])}</p>')
+    toc = ""
+    if len(sections) >= LEGAL_TOC_MIN:
+        items = "".join(f'<li><a href="#{sid}">{inline(name)}</a></li>' for sid, name in sections)
+        toc = (f'<nav class="legal__toc" aria-labelledby="toc-title"><p id="toc-title" class="legal__toc-title">Contents</p>'
+               f'<ol class="legal__toc-list">{items}</ol></nav>')
+    upd = f'<p class="legal__updated">{inline(updated)}</p>' if updated else ""
+    return (f'<section class="sec legal" aria-labelledby="doc-title"><div class="shell">'
+            f'<article class="legal__doc"><h2 id="doc-title" class="legal__title">{inline(title)}</h2>{upd}{toc}'
+            + "".join(body) + '</article></div></section>')
+
+
+def body_legal(c, key, h1, lead):
+    P = c["P"]
+    hero = (f'<section class="hero hero--legal" aria-labelledby="hero-title"><div class="shell"><div class="hero__copy">'
+            f'<h1 id="hero-title" class="page-title display">{h1}</h1><p class="lead">{lead}</p>'
+            '</div></div></section>')
+    return hero + legal_doc(P, key)
+
+
+# Marketing gallery (v4.5.0): six of Buldiy's own photos (gallery-01..15, live order), in this order, a 3x2 grid. No stock
+# photo is in the gallery (ui-direction-standalone.md, P-GAL). Each tile is a link to the lightbox (keyboard: Enter or Space).
+MARKETING_GALLERY = [("own", "gallery-02"), ("own", "gallery-04"), ("own", "gallery-05"), ("own", "gallery-12"),
+                     ("own", "gallery-03"), ("own", "gallery-10")]
+
+
+def marketing_gallery(P):
+    n = len(MARKETING_GALLERY)
+    lis = []
+    for i, (kind, stem) in enumerate(MARKETING_GALLERY, 1):
+        if kind == "own":
+            img = pic(P, stem, SZ_GAL, cls="gal__img")
+            href = f"{P}images/gallery/{stem}-1600.webp"
+        else:
+            img = hd(P, stem, SZ_GAL, cls="gal__img")
+            href = f"{P}images/stock-hd/{stem}-1600.webp"
+        lis.append(f'<li class="gal__item"><a class="gal__link lb" href="{href}" aria-label="View photo {i} of {n}">{img}</a></li>')
+    return '<ul class="gal" data-gallery>' + "".join(lis) + "</ul>"
+
+
+def marketing_gallery_section(P):
+    return f"""<section class="sec" aria-labelledby="gallery-title">
+  <div class="shell">
+    <div class="head head--split">
+      <h2 id="gallery-title">Professional Photos, Lasting Impressions</h2>
+      <p class="lead">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>
+    </div>
+    {marketing_gallery(P)}
+  </div>
+</section>"""
+
 
 _IDX = [0]  # running character index for kinetic headings (reset per page)
 
@@ -275,7 +468,6 @@ def marquee(P):
     items = "".join(f'<span class="marquee__item">{l}{SEP}</span>' for l in labels)
     return ('<section class="marquee" aria-hidden="true">'
             f'<div class="marquee__row" data-marquee="1">{items}{items}</div>'
-            f'<div class="marquee__row marquee__row--2" data-marquee="-1">{items}{items}</div>'
             '</section>')
 
 
@@ -293,6 +485,8 @@ def header(c):
     menu = f'<div class="svc-menu" id="svc-menu">{rows}</div>'
     trig_cls = "hdr__trigger" + (" is-current" if svc_on else "")
     crm_cls = "hdr__link" + (" is-current" if act == "crm" else "")
+    ai_cls = "hdr__link" + (" is-current" if act == "buldiy-ai" else "")
+    careers_cls = "hdr__link" + (" is-current" if act == "careers" else "")
     motion = ('<button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion">'
               '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
               '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>')
@@ -306,8 +500,8 @@ def header(c):
           {menu}
         </li>
         <li class="hdr__item"><a class="{crm_cls}" href="{P}crm.html"{cur(act, "crm")}>CRM</a></li>
-        <li class="hdr__item"><a class="hdr__link" href="{LIVE}buldiy-ai">Buldiy AI</a></li>
-        <li class="hdr__item"><a class="hdr__link" href="{LIVE}careers">Careers</a></li>
+        <li class="hdr__item"><a class="{ai_cls}" href="{P}buldiy-ai.html"{cur(act, "buldiy-ai")}>Buldiy AI</a></li>
+        <li class="hdr__item"><a class="{careers_cls}" href="{P}careers.html"{cur(act, "careers")}>Careers</a></li>
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="{LOGIN}">Login</a></li>
       </ul>
     </nav>
@@ -333,7 +527,7 @@ def footer(c):
       <h2 id="f-company">Company</h2>
       <ul class="ftr__list">
         <li><a href="{P}index.html">Home</a></li>
-        <li><a href="{LIVE}careers">Careers</a></li>
+        <li><a href="{P}careers.html">Careers</a></li>
         <li><a href="{P}contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -341,8 +535,8 @@ def footer(c):
       <h2 id="f-partner">Partner With Us</h2>
       <ul class="ftr__list">
         <li><a href="{LOGIN}">Login</a></li>
-        <li><a href="{LIVE}become-an-affiliate">Become An Affiliate</a></li>
-        <li><a href="{LIVE}affiliate-terms">Affiliate Legal Terms</a></li>
+        <li><a href="{P}become-an-affiliate.html">Become An Affiliate</a></li>
+        <li><a href="{P}affiliate-terms.html">Affiliate Legal Terms</a></li>
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--services" aria-labelledby="f-services">
@@ -352,7 +546,7 @@ def footer(c):
         <li><a href="{P}social-media.html">Social Media Management</a></li>
         <li><a href="{P}photo-video.html">Photo &amp; Video Production</a></li>
         <li><a href="{P}crm.html">CRM</a></li>
-        <li><a href="{LIVE}buldiy-ai">Buldiy AI</a></li>
+        <li><a href="{P}buldiy-ai.html">Buldiy AI</a></li>
         <li><a href="{P}marketing.html">Marketing</a></li>
       </ul>
     </nav>
@@ -369,8 +563,8 @@ def footer(c):
   <div class="shell ftr__legal">
     <p>&copy; 2026 Buldiy Ltd. All rights reserved. Reg. Number: <span class="greek">ΗΕ 461255</span> | Cyprus Registry of Companies</p>
     <nav aria-label="Legal">
-      <a href="{LIVE}privacy-policy">Privacy Policy</a>
-      <a href="{LIVE}terms-and-conditions">Terms &amp; Conditions</a>
+      <a href="{P}privacy-policy.html">Privacy Policy</a>
+      <a href="{P}terms-and-conditions.html">Terms &amp; Conditions</a>
     </nav>
   </div>
 </footer>"""
@@ -668,7 +862,7 @@ def body_home(c):
       <div class="ai__text">
         <h2 id="ai-title">Stop Coding. Start Creating with Buldiy AI.</h2>
         <p class="lead">Meet your new intelligent assistant. Transform simple text prompts into fully responsive, conversion-ready websites in seconds.</p>
-        <div class="btn-row">{btn("Explore Features", LIVE + "buldiy-ai", "primary", "", " data-magnetic")}</div>
+        <div class="btn-row">{btn("Explore Features", P + "buldiy-ai.html", "primary", "", " data-magnetic")}</div>
       </div>
       <div class="ai__window window">
         <div class="ai__bar" aria-hidden="true"></div>
@@ -738,7 +932,7 @@ def body_marketing(c):
     <div class="grid-faq__list">{accordion(faq_items())}</div>
   </div>
 </section>"""
-    return hero + statement + marquee(P) + services + faq + cta_burst(P, "marketing")
+    return hero + statement + marketing_gallery_section(P) + lightbox_html(P) + marquee(P) + services + faq + cta_burst(P, "marketing")
 
 
 def body_web(c):
@@ -814,6 +1008,51 @@ def lightbox_html(P):
             '</div></dialog>')
 
 
+# ---------- photo wall (photo-video.html; 26 photos from gallery demo 1, data in tools/wall/photos.json) ----------
+WALL_PHOTOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wall", "photos.json"), encoding="utf-8"))
+WALL_BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+WALL_LEAD = "Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography."
+
+
+def wall_card(P, p):
+    src = f"{P}images/gallery/gallery-{p['n']}-480.webp"
+    alt = hesc(p["alt"], quote=True)
+    return (f'<a class="bg3d__card" href="{P}images/gallery/gallery-{p["n"]}-1600.webp" data-w="{p["w"]}" data-h="{p["h"]}" '
+            f'data-cursor="view" style="background-image:url({p["preview"]})">'
+            f'<img src="{WALL_BLANK}" data-src="{src}" width="{p["iw"]}" height="{p["ih"]}" alt="{alt}">'
+            f'<noscript><img src="{src}" width="{p["iw"]}" height="{p["ih"]}" alt="{alt}" loading="lazy"></noscript></a>')
+
+
+def wall_section(P):
+    def ring(k):
+        return "".join(wall_card(P, p) for p in WALL_PHOTOS if p["ring"] == k)
+    return f"""<div class="bg3d" data-bg3d>
+<section class="bg3d__hero" aria-labelledby="gallery-title">
+  <header class="bg3d__head">
+    <h2 class="bg3d__title" id="gallery-title">Professional Photos, <span>Lasting Impressions</span></h2>
+    <p class="bg3d__hint">Drag to spin, tap to open</p>
+  </header>
+  <div class="bg3d__stage" data-bg3d-stage>
+    <div class="bg3d__floor" aria-hidden="true"></div>
+    <div class="bg3d__wheel" data-bg3d-wheel>
+      <div class="bg3d__ring">{ring(0)}</div>
+      <div class="bg3d__ring">{ring(1)}</div>
+    </div>
+    <button type="button" class="bg3d__btn bg3d__pause" data-paused="false" aria-label="Pause spinning"><svg class="bg3d__i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="bg3d__i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+</section>
+<p class="lead bg3d__lead">{WALL_LEAD}</p>
+<dialog class="bg3d__view" aria-label="Photo viewer">
+  <div class="bg3d__shade"></div>
+  <img class="bg3d__big" src="{WALL_BLANK}" width="1" height="1" alt="" draggable="false">
+  <p class="bg3d__count" aria-live="polite"></p>
+  <button type="button" class="bg3d__btn bg3d__close" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="bg3d__btn bg3d__prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="bg3d__btn bg3d__next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</dialog>
+</div>"""
+
+
 def body_photo(c):
     P = c["P"]
     hero = f"""<section class="hero hero--inner hero--photo" data-universe-zone aria-labelledby="hero-title">
@@ -832,21 +1071,7 @@ def body_photo(c):
   </div>
 </section>"""
 
-    photos = [g[0] for g in GALLERY_PHOTOS]
-    reel_items = "".join(
-        f'<a class="reel__item lb" href="{P}images/gallery/{s}-1600.webp" data-cursor="view">{pic(P, s, SZ_REEL)}</a>'
-        for s in photos)
-    gallery = f"""<section class="reel sec--deep" aria-labelledby="gallery-title">
-  <div class="shell head head--split">
-    <h2 id="gallery-title">Professional Photos, Lasting Impressions</h2>
-    <p class="lead">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>
-  </div>
-  <div class="reel--desk">
-    <div class="reel__track" role="region" aria-labelledby="gallery-title" tabindex="0" data-gallery>{reel_items}</div>
-  </div>
-  <div class="reel__mobile shell">{sheet(P, photos, eager_count=2)}</div>
-</section>"""
-    return hero + gallery + lightbox_html(P) + cta_burst(P, "photo-video")
+    return hero + wall_section(P) + lightbox_html(P) + cta_burst(P, "photo-video")
 
 
 MOD_LABEL = {"crm": "CRM System", "auto": "Automations", "shop": "Ecommerce", "cal": "Scheduling", "fin": "Financials"}
@@ -1062,7 +1287,7 @@ def body_contact(c):
       <p class="lead">Quick, friendly support - always ready to help!</p>
       <p class="lead">For marketing clients, please call any of your group (Viber or WhatsApp) members, or simply call us at <a href="tel:+35722522303">+357 22 522303</a>. For software support, you can always call our CY or US phone number to reach out to us.</p>
       <p class="office">Our main office is located in Nicosia, where our core team collaborates and manages daily operations.</p>
-      <div class="btn-row" style="margin-top: 24px">{btn("Get in contact with us", LIVE_CONTACT, "primary", "lg", " data-magnetic")}</div>
+      {form_slot(P, "contact")}
     </div>
     <div class="grid-contact__dir">
       <div class="postcard" data-tilt>{hd(P, "contact-postcard", "(min-width: 1024px) 400px, 100vw")}</div>
@@ -1096,6 +1321,166 @@ def body_404(c):
 </section>"""
 
 
+# ---------- v4.5.0 page bodies: Buldiy AI, Careers, Become an Affiliate (live text only) ----------
+AI_PROMPT = ("Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, "
+             "a bold headline, and a lead capture form in the hero section.")
+AI_FEATURES = [
+    ("Natural Language Design", "Simply type what you need. Our AI interprets your plain English prompts and constructs full web pages with appropriate sections, dynamic layouts, and stunning imagery instantly. Go from an abstract concept to a live, beautiful reality without writing a single line of code."),
+    ("Auto-Responsive Layouts", "Every website generated is automatically optimized for all devices. From ultra-wide desktop monitors to the smallest mobile screens, your site adapts with perfect fluid grids and touch-friendly navigation."),
+    ("AI Copywriting", "Buldiy AI populates your newly generated site with highly persuasive, industry-specific copy designed to drive instant conversions."),
+    ("Prompt&#8209;Based Editing", "Need a change? \"Make the hero darker\" or \"Change to a pricing table.\" The AI refines your site iteratively via chat."),
+    ("Direct CRM Sync", "Your AI-generated lead forms and interactive elements are instantly hooked into the powerful Buldiy CRM. Capture data, trigger automations, and close deals effortlessly the moment your site goes live."),
+]
+
+CAREER_ROLES = [
+    ("Sales Person", "Client Acquisition &amp; Outreach", ["Find and onboard new clients", "Attend meetings and present services", "Track leads and manage sales records"]),
+    ("Media Manager", "Content Creation &amp; Scheduling", ["Produce and schedule client content", "Maintain posting calendars", "Support clients and answer questions"]),
+    ("Web Developer", "Website Design &amp; Development", ["Design and build client websites", "Handle frontend and backend tasks", "Maintain and update existing sites"]),
+    ("Tribe Manager", "Team Coordination &amp; Productivity", ["Organize workloads and assignments", "Ensure deadlines and project flow", "Support staff and solve issues"]),
+]
+CAREER_AREAS = [
+    ("Sales &amp; SMM", "Drive growth through strategic outreach and social media management, helping brands expand their digital footprint."),
+    ("Development &amp; Design", "Craft high-performing websites and stunning visuals that convert visitors into loyal customers."),
+    ("Tribe Management", "Lead and support our internal communities, ensuring our teams stay connected, motivated, and supported."),
+]
+CAREER_FAQ = [
+    ("How Do I Apply for a Position?", "You can apply directly by filling out the application form available above. Once submitted, our team will review your information and contact you with the next steps if you’re a good fit for the role."),
+    ("What Qualities Do You Look for in Applicants?", "We look for individuals who are motivated, reliable, and eager to grow. Strong communication skills and the ability to collaborate within a professional environment are highly valued."),
+    ("Where Is Your Office Based?", "Our main office is located in Nicosia, where our core team collaborates and manages daily operations. Some roles also offer remote or flexible options depending on the position."),
+    ("Do You Offer Remote or Flexible Work Options?", "Yes, most of the time we do! Also team members who consistently demonstrate a strong work ethic and reliability may be granted flexibility with specific working hours or days, depending on the position and team needs."),
+]
+
+AFF_EARN = [
+    ("Your Dashboard", "Track clicks, referrals, commissions, and performance in one easy-to-use place."),
+    ("Monthly Payouts", "Get paid on time every month with clear reporting and transparent earnings."),
+    ("Cookie Tracking", "Earn credit for referrals up to 120 days after someone clicks your link."),
+]
+AFF_ESSENTIALS_TEXT = ("Before joining our affiliate program, we ask that you review our full Terms & Conditions to understand how "
+                       "commissions, payouts, and promotional guidelines work. Affiliates earn 40% monthly recurring commissions, "
+                       "receive monthly payouts, and benefit from a 120-day cookie period for long-term tracking. You’ll also get "
+                       "helpful reports to monitor your progress and support from us and other affiliates, ensuring a smooth and "
+                       "transparent experience from the start. If you’d like to become an affiliate, simply fill out the form below.")
+AFF_STATS = [("40%", "monthly recurring commissions"), ("Monthly", "payouts"), ("120-day", "cookie period")]
+AFF_FAQ = [
+    ("What is 'Two Tier Program'?", "A two tier affiliate program, also called a tiered affiliate program, is an affiliate marketing model that allows you to make commissions not only on your own sales but the sales from others (your sub-affiliates) that you refer into the program. On Buldiy Marketing Two Tier Program, you get 5% on each sale that your affiliates drive us. (Also based on monthly recurring commission)"),
+    ("I can't Login to my Account/Forgot my Password", 'Contact us here <a href="mailto:admin@buldiymarketing.com">admin@buldiymarketing.com</a> and we will login you to your account as soon as possible.'),
+    ("For How Long do i Get Paid for Each Sale?", "You can get paid as long as the customer you drove is still having an active plan. If the customer is still paying, then you are getting paid too!"),
+    ("What if the Customer Stays for Only Some Days?", "The customer have to pay in order for you to get paid. By the time that the customer starts paying, you will see that on your dashboard and you will get paid directly when the month ends."),
+]
+
+
+def body_buldiy_ai(c):
+    P = c["P"]
+    hero = slot_hero(P, "hero--ai", "Bring your ideas to life",
+                     "Bring your way past roadblocks with a smart platform delivering instant results.",
+                     btn("Get Access To Buldiy AI", CRM_PRICING, "primary", "lg", " data-magnetic")
+                     + btn("Explore Features", "#bento-features", "ghost", "lg"),
+                     "ai-hero", SZ_HERO_SLOT)
+    intro = f"""<section class="sec" aria-labelledby="ai-title">
+  <div class="shell grid-split">
+    <div class="grid-split__text">
+      <p class="kicker">The Future of Web Design is Here</p>
+      <div class="head"><h2 id="ai-title">Stop Coding. Start Creating with Buldiy AI.</h2>
+      <p class="lead">Transform your ideas into high-converting, fully functional websites in seconds. Describe what you want in plain English, and let Buldiy AI generate modern layouts, compelling copy, and seamless integrations instantly.</p></div>
+      <div class="prompt"><p>{AI_PROMPT}</p></div>
+    </div>
+    <div class="grid-split__media slot">{photo_slot(P, "ai-detail", SZ_HALF)}</div>
+  </div>
+</section>"""
+    features = f"""<section class="sec sec--deep" id="bento-features" aria-labelledby="features-title">
+  <div class="shell">
+    <div class="head"><h2 id="features-title">Instant Results. Flawless Execution.</h2>
+    <p class="lead">Work with professional problem-solvers who deliver fast results and support you around the clock.</p></div>
+    {spec(AI_FEATURES, "spec--ai")}
+  </div>
+</section>"""
+    cta = cta_live(P, "Ready to Transform Your Future?",
+                   "Join thousands of businesses scaling faster with Buldiy Marketing. Step into the future of AI-driven business growth and watch your ideas come to life instantly.",
+                   btn("Get Access To Buldiy AI Now", CRM_PRICING, "light", "lg", " data-magnetic"), "cta-title")
+    return hero + intro + features + cta
+
+
+def body_careers(c):
+    P = c["P"]
+    hero = slot_hero(P, "hero--careers", "Build Your Future Here",
+                     "Join a team driven by innovation, collaboration, and growth.",
+                     btn("Join the Team", "#join-the-team", "primary", "lg", " data-magnetic"),
+                     "careers-hero", SZ_HERO_SLOT)
+    roles = "".join(
+        f'<li class="role"><h3 class="role__name">{name}</h3><p class="role__tag">{tag}</p>'
+        '<ul class="role__list">' + "".join(f"<li>{x}</li>" for x in items) + "</ul></li>"
+        for name, tag, items in CAREER_ROLES)
+    work = f"""<section class="sec" aria-labelledby="work-title">
+  <div class="shell">
+    <div class="head"><h2 id="work-title">Work With Purpose, Grow With Us</h2>
+    <p class="lead">Be part of a team that values flexibility, creativity, and a healthy work environment. At Buldiy, you’ll develop your skills, contribute to meaningful projects, and grow alongside professionals who are dedicated to doing great work every day. If you’re interested in joining us, you can easily apply using the form below.</p></div>
+    <ul class="roles">{roles}</ul>
+  </div>
+</section>"""
+    culture = f"""<section class="sec sec--deep" aria-labelledby="culture-title">
+  <div class="shell grid-split">
+    <div class="grid-split__text">
+      <div class="head"><h2 id="culture-title">Your Career at Buldiy Marketing</h2>
+      <p class="lead">We offer opportunities across sales, social media management, web development, design, and tribe management, giving you room to advance in a role that fits your strengths. Our team values flexibility and a supportive work environment, helping you stay productive while maintaining balance in your day-to-day work.</p></div>
+    </div>
+    <div class="grid-split__media slot">{photo_slot(P, "careers-culture", SZ_HALF)}</div>
+  </div>
+</section>"""
+    areas = spec(CAREER_AREAS, "spec--areas")
+    explore = f"""<section class="sec" aria-labelledby="explore-title">
+  <div class="shell">
+    <div class="head"><h2 id="explore-title">Explore Roles</h2></div>
+    {areas}
+  </div>
+</section>"""
+    faq = f"""<section class="sec" aria-labelledby="faq-title">
+  <div class="shell grid-faq">
+    <div class="grid-faq__head"><h2 id="faq-title">Hiring FAQ</h2></div>
+    <div class="grid-faq__list">{accordion(CAREER_FAQ)}</div>
+  </div>
+</section>"""
+    join = f"""<section class="sec" id="join-the-team" aria-labelledby="join-title">
+  <div class="shell">
+    <div class="head"><h2 id="join-title">Join the Team</h2></div>
+    {form_slot(P, "careers-apply")}
+  </div>
+</section>"""
+    return hero + work + join + culture + explore + faq
+
+
+def body_affiliate(c):
+    P = c["P"]
+    hero = poster_hero(P, "hero--affiliate", split_chars("Drive Clients and Get Paid, We do the Rest"),
+                       "Join our affiliate program and get rewarded for spreading the word.",
+                       btn("Sign up now", "#affiliate-signup", "primary", "lg", " data-magnetic")
+                       + btn("Affiliate Login", LIVE_AFFILIATE_LOGIN, "ghost", "lg"))
+    earn = f"""<section class="sec" aria-labelledby="earn-title">
+  <div class="shell">
+    <div class="head"><h2 id="earn-title">Earn More, Grow Faster</h2>
+    <p class="lead">Join Buildiy as an affiliate and earn recurring income by promoting our services. Share your link to bring in new clients or new affiliates, and enjoy steady monthly commissions with full support from our team.</p></div>
+    {spec(AFF_EARN, "spec--aff")}
+  </div>
+</section>"""
+    stats = "".join(f'<li class="stat"><p class="stat__value">{v}</p><p class="stat__label">{l}</p></li>' for v, l in AFF_STATS)
+    essentials_text = AFF_ESSENTIALS_TEXT.replace("Terms & Conditions", '<a href="' + P + 'affiliate-terms.html">Terms &amp; Conditions</a>')
+    essentials = f"""<section class="sec sec--deep" aria-labelledby="essentials-title">
+  <div class="shell">
+    <div class="head"><p class="kicker">Partner Program</p><h2 id="essentials-title">Your Affiliate Program Essentials</h2></div>
+    <ul class="stats">{stats}</ul>
+    <p class="lead essentials__text">{essentials_text}</p>
+    <div class="essentials__faq">{accordion(AFF_FAQ)}</div>
+  </div>
+</section>"""
+    signup = f"""<section class="sec" id="affiliate-signup" aria-labelledby="signup-title">
+  <div class="shell">
+    <div class="head"><h2 id="signup-title">Sign up now</h2></div>
+    {form_slot(P, "affiliate-signup")}
+    <p class="legal-link"><a class="link" href="{P}affiliate-terms.html">Affiliate Legal Terms</a></p>
+  </div>
+</section>"""
+    return hero + earn + essentials + signup
+
+
 # (file, active, title, description, body fn, og image path, og w, og h, data-page)
 # OG and Twitter images (v4.3): 1200x630 JPG from tools/make_og.py. Marketing and photo keep their own gallery photos.
 OG_BASE = "images/stock-hd/og/"
@@ -1121,6 +1506,27 @@ PAGES = [
     ("contact.html", "contact", "Contact | Buldiy Marketing",
      "Have a question or idea? Reach out, our team’s ready to listen.",
      body_contact, OG_BASE + "contact-postcard-1200x630.jpg", 1200, 630, "contact"),
+    ("buldiy-ai.html", "buldiy-ai", "Buldiy AI | Buldiy Marketing",
+     "Bring your way past roadblocks with a smart platform delivering instant results.",
+     body_buldiy_ai, OG_BASE + "og-home-1200x630.jpg", 1200, 630, "buldiy-ai"),
+    ("careers.html", "careers", "Careers | Buldiy Marketing",
+     "Join a team driven by innovation, collaboration, and growth.",
+     body_careers, OG_BASE + "og-home-1200x630.jpg", 1200, 630, "careers"),
+    ("become-an-affiliate.html", "affiliate", "Become an Affiliate | Buldiy Marketing",
+     "Join our affiliate program and get rewarded for spreading the word.",
+     body_affiliate, OG_BASE + "og-home-1200x630.jpg", 1200, 630, "affiliate"),
+    ("affiliate-terms.html", "affiliate-terms", "Affiliate Legal Terms | Buldiy Marketing",
+     "Review our simple affiliate guidelines.",
+     lambda c: body_legal(c, "affiliate-terms", "Understand Before You Earn", "Review our simple affiliate guidelines."),
+     OG_BASE + "og-home-1200x630.jpg", 1200, 630, "affiliate-terms"),
+    ("privacy-policy.html", "privacy-policy", "Privacy Policy | Buldiy Marketing",
+     "Learn how we protect your information and ensure full transparency.",
+     lambda c: body_legal(c, "privacy-policy", "We Respect Your Privacy", "Learn how we protect your information and ensure full transparency."),
+     OG_BASE + "og-home-1200x630.jpg", 1200, 630, "privacy-policy"),
+    ("terms-and-conditions.html", "terms-and-conditions", "Terms &amp; Conditions | Buldiy Marketing",
+     "Review the terms that protect your rights and define our partnership.",
+     lambda c: body_legal(c, "terms-and-conditions", "Our Promise Of Fair Use", "Review the terms that protect your rights and define our partnership."),
+     OG_BASE + "og-home-1200x630.jpg", 1200, 630, "terms-and-conditions"),
 ]
 
 
@@ -1276,7 +1682,7 @@ def write(path, text):
 
 def trace_html():
     paths = f'<path d="{B_D["ribbon"]}"/><path d="{B_D["stem"]}"/>'
-    return ('<!-- trace-b.html - v4.4.0 - 2026-12-18 -->'
+    return ('<!-- trace-b.html - v4.5.0 - 2026-12-18 -->'
             '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>trace-b (dev, not linked)</title>'
             '<meta name="robots" content="noindex"></head><body style="margin:0;background:#05061a">'
             '<div style="position:relative;width:600px;height:600px">'

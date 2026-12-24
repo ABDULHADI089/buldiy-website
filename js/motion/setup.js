@@ -1,4 +1,4 @@
-// motion/setup.js - v4.4.0 - 2026-12-18
+// motion/setup.js - v4.5.0 - 2026-12-18
 // Loads GSAP + ScrollTrigger (every non-static tier), then the page module (spec 8.2). v4.4: no smooth-scroll library
 // (Lenis is gone): the page scrolls natively. If the page module fails, its hidden start states are reverted and every item shows.
 const ROOT = new URL('../../', import.meta.url);

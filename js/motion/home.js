@@ -1,4 +1,4 @@
-// motion/home.js - v4.4.0 - 2026-12-18
+// motion/home.js - v4.5.0 - 2026-12-18
 // Home scroll story. v4.4: nothing is pinned, no smooth-scroll library and no snap: one wheel tick always moves the page.
 // Reveals play once, when the item enters the view: 24 px rise (transform) over 0.4 s, or a short scale-in. No text is
 // hidden for longer than that. The 3D camera follows the page position (progress.Uh for the hero, progress.Uf for the

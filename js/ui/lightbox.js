@@ -1,4 +1,4 @@
-// ui/lightbox.js - v4.4.0 - 2026-12-18
+// ui/lightbox.js - v4.5.0 - 2026-12-18
 // Photo viewer (ported from v3, now with several galleries per page: Home reel 8, Photo & Video 15).
 // Each [data-gallery] container lists its photo links (a.lb). Native <dialog>: Esc closes, focus returns.
 const $ = (s, c = document) => c.querySelector(s);

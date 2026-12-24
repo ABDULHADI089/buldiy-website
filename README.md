@@ -1,6 +1,6 @@
-# Buldiy Marketing: standalone website (v4.4.0 "Buldiy Universe")
+# Buldiy Marketing: standalone website (v4.5.0 "Buldiy Universe")
 
-Static HTML, CSS and JavaScript for GitHub Pages. No framework and no build step in the browser: `tools/build.py` writes the pages, `css/site.css` and `js/three/b-path.js`. Last built 2026-12-18 (v4.4.0) from the Buldiy Ltd site content (`Customers/Buldiy Ltd/AGENT/site-content-2026-12-16.md`) and the copy already live on the v3.1.0 standalone site. Not a GoHighLevel site.
+Static HTML, CSS and JavaScript for GitHub Pages. No framework and no build step in the browser: `tools/build.py` writes the pages, `css/site.css` and `js/three/b-path.js`. Last built 2026-12-24 (v4.5.0) from the Buldiy Ltd site content (`Customers/Buldiy Ltd/AGENT/site-content-2026-12-16.md`) and the copy already live on the v3.1.0 standalone site. Not a GoHighLevel site.
 
 Live address once published: https://abdulhadi089.github.io/buldiy-website/
 
@@ -22,9 +22,39 @@ v4 design spec: `Customers/Buldiy Ltd/AGENT/ui-direction-standalone-v4.md`. Ligh
 | `crm.html` | CRM | Live deal board in the hero, module tabs (CRM, Automations, Ecommerce, Scheduling, Financials), plans with EUR/USD and monthly/yearly toggles, mobile app. |
 | `web-design.html` | Web Design & Development | Frame hero (full: the photo settles as the hero passes), statement, what is included (domain, hosting, email), Q&A. |
 | `social-media.html` | Social Media Management | Photo hero (full: the photo settles as the hero passes), statement, Q&A card. |
-| `photo-video.html` | Photo & Video Production | Collage hero, all 15 own photos in a native horizontal reel (desktop) or a justified sheet, lightbox. |
+| `photo-video.html` | Photo & Video Production | Collage hero, the 3D photo wall (26 photos, `js/gallery/wall3d.js`, own viewer), lead paragraph. |
 | `contact.html` | Contact | Postcard, live contact links, Nicosia office line. |
+| `buldiy-ai.html` | Buldiy AI (v4.5) | Photo hero (`ai-hero`), the prompt example and `ai-detail` photo, five feature cards (`#bento-features`), closing CTA to the CRM pricing. |
+| `careers.html` | Careers (v4.5) | Photo hero (`careers-hero`), the four roles, `careers-culture` photo, Explore Roles (3), Hiring FAQ (4), the application form (GHL iframe). |
+| `become-an-affiliate.html` | Become an Affiliate (v4.5) | 3D B hero with Sign up now and Affiliate Login, three program cards, essentials (40% recurring, monthly payouts, 120-day cookie), two-tier and FAQ, the sign-up form (GHL iframe). |
+| `affiliate-terms.html` | Affiliate Legal Terms (v4.5) | Legal document, 11 sections, contents with anchor links, 68 character column, print styles. |
+| `privacy-policy.html` | Privacy Policy (v4.5) | Legal document, 6 sections, contents, print styles. |
+| `terms-and-conditions.html` | Terms & Conditions (v4.5) | Legal document, 12 sections, contents, print styles. |
 | `404.html` | Not found | No 3D, no GSAP, `noindex`. Absolute `/buldiy-website/` paths. |
+
+## v4.5.0: new pages, forms, legal text, gallery and polish (2026-12-18)
+
+Built by `tools/build.py` only. Text is the live text of 2026-12-18 (`Customers/Buldiy Ltd/AGENT/site-content-2026-12-16.md` for the pages, `legal-text-2026-12-18.md` for the three legal documents). Nothing was added that the live site does not say.
+
+**Forms (no fake forms).** `FORM_SLOTS` in `tools/build.py` has one entry per form: `careers-apply`, `affiliate-signup`, `contact`. Each is the live GHL form, embedded in an iframe (`api.leadconnectorhq.com`, white card, `loading="lazy"`) with a small link under it to the live page's form for no-JS or a blocked iframe. The frame heights are set per breakpoint in `tools/site.src.css` (`.formslot--<key>`): careers 1500 / 1100 / 1000 px, affiliate 1000 / 900 / 800 px, contact 900 / 800 / 700 px (at under 768 / 768 to 1023 / 1024 px and up). These are estimates from the field count of each live form, because the build sandbox cannot load the live forms. A frame shorter than its form scrolls inside itself and takes the wheel, so the heights must cover the form at each width: measure them on the live embed and adjust the CSS. An entry with `"embed": ""` falls back to a button to the live page. The contact page's old button to the live form is replaced by the contact embed.
+
+**Photo slots.** `PHOTO_PLACEHOLDERS` in `tools/build.py` has four entries: `careers-hero` (wide), `careers-culture` (4:5), `ai-hero` (wide), `ai-detail` (4:5). All four are `ready: True` with the files in `images/stock-hd/` (800, 1600 and 2400 px; 4:5 and 16:10). Setting `ready: False` draws an empty tinted block of the same shape instead, so nothing breaks while a photo is missing.
+
+**Legal text.** `tools/legal/affiliate-terms.txt`, `privacy-policy.txt` and `terms-and-conditions.txt` hold the body text, word for word from `legal-text-2026-12-18.md`. To swap the text, replace these files (format: `# ` title, `Last Updated:` line, `## ` numbered section, `• ` bullet, any other line a paragraph, `[[words]]` a link to contact.html). "Last Updated" is a GHL merge tag (a dynamic date), so it is rendered as the value seen live, `17/12/2026`, with an HTML comment in the built page saying so. A contents list with anchor links appears when a document has 5 sections or more (all three do). The privacy "Contact Page" link points to contact.html.
+
+**Relinks.** Every internal link goes to a local page: header, mobile menu, footer, CTAs, and the 404 page. The only `buldiymarketing.com` hrefs left are the Login link (`https://app.buldiymarketing.com/`), the three CRM plan checkout links, the form fallbacks above, and the `mailto:admin@buldiymarketing.com` address (a mailto, kept as on the live site). The Affiliate Login link is `https://buldiymarketing.app.clientclub.net/`. The Buldiy AI buttons point to `crm.html#pricing` (the live link was `/crm-pricing`). The affiliate form fallback points to `become-an-affiliate#form-77sdYDJStW` (the live sign-up anchor).
+
+**Marketing gallery (`marketing.html`).** A 3 by 2 grid of 4:5 tiles, 16 px gaps, 16 px rounded corners, under the live heading "Professional Photos, Lasting Impressions". Each tile is a link to the existing lightbox (keyboard: Enter or Space), `loading="lazy"`, with `srcset`. Order: gallery-02, gallery-04, gallery-05, gallery-12, gallery-03, gallery-10. All six are Buldiy's own photos (`images/gallery/`, the own set gallery-01 to gallery-15; alt text from the own photo list). No stock photo is in the gallery (ui-direction-standalone.md, P-GAL). No captions. Hover zoom 1.04 only with a fine pointer and motion allowed.
+
+**Polish (whole site, text unchanged).**
+- Changed: tilt amplitude 16 to 6 degrees (about 3 degrees at the edge) and the glare halved (`js/fx/tilt.js`); cursor glow 280 to 180 px and half the opacity; background glow field about 40% weaker (dark); hero 3D B drop shadow softer; service card shadows neutral (no coloured glow); stickers flat (solid violet, no tilt, no 3D shadow); collage tilts -6/6 to -2/2, postcard 3 to 1 degrees, fan cards 8 to 3 degrees; marquee text smaller; gradient underlines and rules replaced by solid colour (spec rule, header current item, hover underlines, modules bar, window top bar); scene titles capped at 72 px from 1280 px.
+- Removed: the second marquee row; the window top gradient bar.
+- Kept: the 3D B, the subtle motion, the tiers and reduced-motion handling, the flood CTA, the primary and secondary buttons.
+- Not changed: the spacing scale (already one scale of tokens: `--b4-sec` for sections, `--b4-s-*` for gaps); the type scale (the tokens are unchanged, a few component sizes remain); the radius family (8, 16, 24 px).
+
+**Sizes.** `css/site.css` is about 74 KB raw (over the 56 KB budget) after the six pages, the forms, the legal layout, the gallery and the photo wall were added. Gzip is about 15 KB.
+
+**Light and dark.** Every new component uses the existing tokens, so both schemes follow `prefers-color-scheme`. The forms sit on a white card in both schemes (the GHL iframe is white).
 
 ## Tiers (decided once per page load: `js/tier.js`, written to `html[data-tier]`)
 
@@ -66,7 +96,7 @@ tools/make_og.py             (Pillow: the og/ JPGs from the stock-hd 1600 px fil
 - Pause motion (header, every page): stores the choice and reloads at the same scroll position as a static page. Play motion removes the choice and reloads. Reduced motion has the same effect automatically.
 - Intro (Home, once per tab session): the B draws itself for about 0.9 s and the intro is gone within 1.5 s at most; skippable (button or Esc); the page underneath is never held back; never with reduced motion.
 - Deal board: click or drag a deal to the next stage. The Home demo moves one deal once, unless you touch the page first.
-- Photos: the reel and the sheet open the lightbox. Each gallery on a page has its own photo list.
+- Photos: the reel and the sheet open the lightbox. The photo & video wall has its own viewer (click or Enter; arrows; Esc). Each gallery on a page has its own photo list.
 - Colour scheme: follows the device's light or dark setting (`prefers-color-scheme`). No toggle, nothing stored. Changing the setting while a page is open switches the page, the header and the 3D background at once, with no reload. The lightbox stays dark in both.
 
 ## Editing
@@ -133,6 +163,64 @@ Spec: `Customers/Buldiy Ltd/AGENT/ui-direction-standalone-v4.4-light.md`.
 - Dark is unchanged. Its values are the part-1 values; the light values only apply under the media query.
 - Header: at the top of the page it is solid. Once scrolled, it is a glass header (16 px blur, 90 % off-white), with a 96 % solid fallback where `backdrop-filter` is not supported.
 - 3D background (`js/three/universe.js`): one `THEMES` table. Dark is as before. Light uses the off-white clear colour (`#f7f8fc`), a shaded ribbon with an ink edge so its silhouette holds on white, no additive shells, no nebula sprites, a faint lilac halo (10 %), and soft ink dust only on the Home full-tier flight. `applyTheme()` runs at start and on each `prefers-color-scheme` change (a `matchMedia` listener, removed by `stop()`).
+
+## v4.5.0 final review fixes (2026-12-24)
+
+- 3D B: the universe starts only on pages with a `[data-universe-zone]` (`js/main.js`). Buldiy AI, Careers and the three legal pages have no zone, so they keep the static poster in the hero and no 3D B runs during the scroll. Marketing, Photo & Video, CRM, Contact and Home keep their zones.
+- Phone and tablet heroes with a zone (up to 1023 px): the H1 starts below the B (`.hero--inner[data-universe-zone] .hero__copy`).
+- Contact directory rows: 26 px at 1440 with a 64 px minimum height; they reveal from 24 px below (`js/motion/inner.js`).
+- `#here-title`, `#app-title` and `#reach-title` use the h2 size.
+- Legal contents: no list numbering (the headings already carry numbers); the links are 44 px tall on coarse pointers.
+- `.hero__copy > .lead` spacing.
+- Photo wall viewer: dark in light mode, like the other lightboxes.
+- Affiliate stats: no wrap, and 32 px from 640 to 1023 px.
+- Form link labels: "Open the application form", "Open the sign-up form", "Open the contact form".
+- Legal pages: the developer comment about the merge-tag date is removed; the date text is unchanged.
+- Small: contact hero minimum height 60svh; Buldiy AI and Careers H1 78 px from 1280 px; wall glow lower (12% 66%, both schemes); the affiliate essentials "Terms & Conditions" links to `affiliate-terms.html`; the 404 buttons are left-aligned and the B sits above them on phones; the careers FAQ has no grey band; "Prompt&#8209;Based" uses a non-breaking hyphen.
+- Stylesheet: `css/site.css` is now 74.9 KB raw, 14.9 KB gzip.
+
+Checks (2026-12-24, scratch harness; screenshots in the scratchpad `fix2/shots` folder): the universe canvas is absent on Buldiy AI, Careers and the legal page and present on Marketing (mid-scroll shots); the phone heroes clear the B; the contact rows measure 26 px and 64 px; the three ids measure 64 px at 1440; the affiliate stats measure 32 px at 768; the 404 poster overlaps no link at 390; the TOC has no numbering and 44 px links with a coarse pointer; the wall viewer is dark in light mode; the Buldiy AI and Careers H1s measure 78 px at 1440. Screenshots of Home, Web Design, Social Media, CRM and the open wall viewer at 1440 light were taken. Headless Chrome defaults to the flat tier, so the 3D checks were run with `?tier=full`.
+- Widths (56 checks per scheme, 320 to 1440 on all 14 pages): 0 failures in light and in dark.
+- Clip (all 14 pages, light and dark): 0 failures.
+- Links (all 14 pages): 583 hrefs, 3 iframes, 0 failures.
+- Contrast at 1440 on the 11 pages this round can change (Buldiy AI, Careers, Become an Affiliate, Affiliate Legal Terms, Privacy Policy, Terms & Conditions, Contact, Marketing, Photo & Video, CRM, 404): 742 checks per scheme, 0 failures in light and in dark.
+
+## v4.5.0 addition: 3D photo wall on `photo-video.html` (2026-12-24)
+
+The 3D wall from gallery demo 1 (v1.1.0, `Customers/Buldiy Ltd/AGENT/gallery-demo/demo-1-3d.html`, read only) replaces the photo reel on `photo-video.html`, under the same heading "Professional Photos, Lasting Impressions". It shows all 26 photos in the demo's order. Dark mode keeps the demo's look; light mode uses the site's light tokens. The existing lead paragraph sits below the wall.
+
+Files: `js/gallery/wall3d.js` (new: the wall); `js/main.js` (a `safe('wall')` hook that imports the wall only when it is within 300 px of the screen); `tools/wall/photos.json` (26 entries: order, alt text, 480 and 1600 px sizes, tiny preview); `tools/build.py` (`wall_card`, `wall_section`); `tools/site.src.css` (the `.bg3d` block; the old `.reel` rules were removed; the strip rules stay for the home page). Photos 16 to 26 are credited in `CREDITS.md`.
+
+Behaviour:
+- Each card links to the 1600 px file; the wall shows the 480 px file. The tiny previews are in the HTML, so the wall is never blank while the photos load.
+- No scroll lock. The wheel and touch move the page past the wall; the viewer does not lock the page.
+- The site's Pause motion switch stops the spin (its state is read on load); the wall's own pause button works too.
+- Lite tier: at most 30 frames a second and no mouse tilt. Flat tier, reduced motion and no JS: a plain grid of the 26 photos (no 3D code is loaded).
+- Stage height: the viewport minus the heading area and the sticky header (`--b4-header`).
+- Loading: the wall script and the photos load only when the wall is within 300 px of the screen. At 1440 by 900 and 768 by 1024 the wall is on screen at load, so it loads at once. At 390 by 844 its top edge is 17 px below the fold and it loads at once too. At 390 by 500 nothing from the wall loads until it is near.
+- Differences from the demo: the demo waits up to 6 s before it shows the wall; here the previews show at once and the photos sharpen in. The lead paragraph sits below the wall (it is six lines at 56 characters and would push the wall down). The plain grid uses a 150 px minimum column instead of the demo's 140 px wrap. The viewer (`dialog`) is the demo's, with the document scroll lock removed.
+- The wall cards are not lightbox links, so the site lightbox does not open on them.
+
+Results (2026-12-24, scratch harness `wall.mjs` and `suite41.mjs` reels and interact (scratchpad, not in the repo), both schemes):
+- Core, 390, 768 and 1440 in light and dark: 26 cards, 26 previews on first paint, 26 photos decoded, 26 cards visible, no horizontal overflow, the wheel over the wall moves the page in every run, click and Enter open the viewer, arrow keys move to the next photo, Escape and the close button close it, the site Pause motion and the wall's own button stop the spin and Play resumes it, no console or network errors.
+- Load rule: 390 by 500 on load: 0 wall requests and no wall script. 1440 by 500 is 299 px from the wall, inside the 300 px margin, so it loads.
+- Reduced motion (390, both schemes) and the flat tier (1440): plain grid, all 26 photos loaded after scrolling the wall, no 3D script.
+- No JS (390, both schemes): all 26 photos load as plain images, no wall script.
+- Suite reels: 26 of 26 on desktop and 26 of 26 on the 390 lite run, both schemes. Interactions: the viewer opens with a click, moves on and closes with Escape, both schemes.
+- Frame rate at 4x CPU slowdown (1440 by 900, light; the slowdown is checked: a fixed loop takes about 45 ms at 1x and 400 ms at 4x): full tier 60 wall renders a second and 60 page frames a second, script 160 ms a second; the same page with the wall paused by its button: script 135 ms a second, so the spinning wall adds about 25 ms a second. Lite tier: 30 renders a second (the cap), 60 page frames a second. The demo alone: 58 renders a second, script 39 ms a second, but the demo page has no site motion or background 3D, so the demo figure is not like for like. Headless Chrome does not throttle raster, so the frame rate is a weak test here; the script figure is the better guide.
+- Links check: 14 pages, 582 hrefs, 3 iframes, 0 failures.
+
+## Testing (v4.5.0 final, 2026-12-24, light and dark; scratch harness, not in the repo)
+
+Sequential run, one browser at a time, 14 pages. Results per scheme: suite (widths at 320, 390, 768, 1440 on 56 page-width checks; tiers; interactions; keys; reels; clip: 3248 headings in 224 loads at 1024 to 1920 px on all four tiers; scroll: 42 combinations; links: 586 hrefs and 3 iframes, all allowed; fps) 0 failures in light and in dark. Contrast at 1440, 768 and 390 (static tier) and at 1440 on the full tier: 1014 checks per run, 0 failures, both schemes. Network: no HTTP errors; the only flag is the empty `img.lightbox__img` inside the closed lightbox dialog (no `src` until a photo opens), not a request.
+
+Fixed in this run: the affiliate form fallback anchor (`#form-77sdYDJStW`); the form frame heights (per breakpoint, see the v4.5.0 section); the clip failure at 1920 px (scene titles capped at 72 px from 1280 px; the lite, flat and static tiers no longer carry the motion offset on the scene words).
+
+Scroll: `careers.html` at 390 px sticks at y 4500 when a wheel tick lands on the form frame. In the same test (`test/wheel.mjs`, one real wheel tick over the frame), 5 of 9 ticks in the earlier runs did not move the page; the cause is not proven. In the final runs 8 of 8 ticks (full and lite, after a 0.3 s to 3.5 s settle) moved it, and the suite's scroll check passed 42 of 42 combinations in both schemes. Cross-origin test pages showed the mechanism: a short frame passes the wheel to the page; a frame whose content is taller than the frame keeps it (inner scroll). The GHL forms cannot be loaded from the build sandbox (no DNS), so the frame height is an estimate per breakpoint; measure the live form at 390, 768 and 1440 and set the heights in `tools/site.src.css`. `crm.html` at 390 px (full, y 6300) stuck once in the light run and passed 4 of 4 re-runs and the full scroll suite in both schemes: a timing flake under load.
+
+Not verified here: that the Submit button is inside each form frame (the forms do not load in the sandbox).
+
+**Page weights (2026-12-24, before the photo wall; the wall adds about 6.5 KB raw and 1.4 KB gzip to the stylesheet).** `css/site.css` 67.3 KB raw, 13.4 KB gzip (budget 56 KB). HTML, raw and gzip: Buldiy AI 13.1 / 4.1 KB, Careers 15.3 / 4.6 KB, Become an Affiliate 15.9 / 4.5 KB, Affiliate Legal Terms 15.4 / 4.8 KB, Privacy Policy 13.9 / 4.5 KB, Terms & Conditions 16.9 / 5.4 KB, Contact 13.9 / 3.8 KB. First-load scripts on an inner page (non-static tier): 161 KB raw, 64 KB gzip (main, tier, UI, effects, motion setup, inner motion, GSAP and ScrollTrigger). The 3D universe (three.js, about 772 KB raw, 198 KB gzip) loads on idle on the full and lite tiers, on the pages that are not Web or Social. First-load images (eager only, 1x): about 51 to 60 KB on the four pages with a photo or poster hero (Buldiy AI, Careers, Become an Affiliate, Contact), 7 KB on the legal pages.
 
 ## Testing (v4.4.0 part 2, light and dark; headless Chrome with SwiftShader WebGL; scratch harness, not in the repo)
 
@@ -252,10 +340,11 @@ Not referenced by any built page, script or stylesheet. Kept on disk; deleting n
 - Stock photos are mood images only. The Photo & Video scene uses Buldiy's own photo (`gallery-05`) at the user's request.
 - Not done (from the v4.1 fix round): pause-restore by section index (it restores by scroll fraction); footer contact text nowrap (it would overflow at 1024 px).
 - Still open from v3: "Includes €10 / €20 / €30 credit" wording when USD is selected; the CRM board and mock demo names and prices are the live demo data (kept, as the user accepted in v3).
-- Not built here: Buldiy AI, Become An Affiliate, Affiliate Legal Terms, Privacy Policy, Terms & Conditions, the app-store links, the plan checkouts and the live contact form are links to the live site.
+- Built in v4.5.0 (see that section): Buldiy AI, Careers, Become An Affiliate, Affiliate Legal Terms, Privacy Policy and Terms & Conditions. Still links to the live site: the app-store links, the plan checkouts, the affiliate login and the form fallback links. The Careers, Affiliate and Contact forms are GHL embeds (iframes).
 
 ## Changelog
 
+- v4.5.0, 2026-12-18: six new pages (Buldiy AI, Careers, Become an Affiliate, Affiliate Legal Terms, Privacy Policy, Terms & Conditions) from the live text; GHL forms embedded for Careers, Affiliate sign-up and Contact, with fallback links; photo slots for careers-hero, careers-culture, ai-hero, ai-detail; legal text in `tools/legal/`; relinks to local pages; marketing gallery; polish (calmer tilt, glow, stickers, marquee, gradient rules); scene titles capped at 72 px from 1280 px after a clip failure at 1920 px (the second word's slide pushed it past the column on the non-full tiers, now turned off there); sitemap has 13 URLs; `links` test mode added; all suite modes cover the 14 pages in both schemes.
 - v4.4.0 fix round, 2026-12-18: clipped Home scene title and Marketing stack heading fixed; kinetic inner titles capped at 86 px from 1280 px; leftover scroll snap and five empty rules removed; `degrade()` in `js/three/universe.js` follows the theme's shell setting; clip check added to the suite; CREDITS line 3 updated. Details under Testing (part 2, fix round).
 - v4.4.0 part 2, 2026-12-18: light and dark (`prefers-color-scheme`, live switch, no toggle); the five -pro photos wired (Home services, the Marketing stack cards, the Web Design and Social heroes); a glass header when scrolled in light; the lightbox stays dark. Dark output is unchanged (see Testing).
   - `SVC_PHOTOS` now points at the -pro slugs with 16:10 files (except marketing-pro, see Photo slots). The stock panels and two Marketing card files are no longer on a page (Unused files).

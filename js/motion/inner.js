@@ -1,4 +1,4 @@
-// motion/inner.js - v4.4.0 - 2026-12-18
+// motion/inner.js - v4.5.0 - 2026-12-24
 // Motion for the inner pages (spec 8.4 M1-M3, W1, S1, P1, P2, C1, K1, statement M2). v4.4: nothing is pinned, sticky or
 // snapped; the CRM modules are the tabs on every tier. Reveals play once on enter (transform only, or 0.4 s).
 export function init({ gsap, ScrollTrigger, ctx, tier }) {
@@ -74,7 +74,7 @@ export function init({ gsap, ScrollTrigger, ctx, tier }) {
 
     // Contact: directory rows rise once (K1)
     const rows = qa('.dir__row');
-    if (rows.length) gsap.fromTo(rows, { x: -24 }, { x: 0, duration: 0.4, ease: 'expo.out', stagger: 0.05,
+    if (rows.length) gsap.fromTo(rows, { y: 24 }, { y: 0, duration: 0.4, ease: 'expo.out', stagger: 0.05,
       scrollTrigger: { trigger: '.dir', start: 'top 85%', once: true } });
 
     // Statement (M2) on every inner page: the words rise once

@@ -1,4 +1,4 @@
-// three/ribbon.js - v4.4.0 - 2026-12-18
+// three/ribbon.js - v4.5.0 - 2026-12-18
 // Twisted elliptical ribbon along a curve (spec 7.3). Generated geometry only: no downloaded models.
 import * as THREE from 'three';
 

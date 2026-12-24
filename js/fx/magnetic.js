@@ -1,4 +1,4 @@
-// fx/magnetic.js - v4.4.0 - 2026-12-18
+// fx/magnetic.js - v4.5.0 - 2026-12-18
 // Magnetic buttons (spec 8.5 M): fine pointers only, not in static. Keyboard focus never moves the element.
 export function initMagnetic(tier) {
   if (tier === 'static' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;

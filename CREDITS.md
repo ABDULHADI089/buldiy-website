@@ -1,6 +1,6 @@
-# Photo credits (v4.4.0)
+# Photo credits (v4.5.0)
 
-This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.4.0 (checked against the built HTML on 2026-12-18; v4.4.0 adds the five -pro photos (listed at the end of the stock section); no other photo changed). Photos that no page uses are listed in `README.md` under "Unused files". Credits for photos used in earlier versions are in git history (v3.1.0 `812361d`, v2.0.0 `0de912b`).
+This file lists every photo file that a page or an Open Graph / Twitter share tag uses in v4.5.0 (checked against the built HTML on 2026-12-24). v4.5.0 adds four Pexels photos for Careers and Buldiy AI (careers-hero, careers-culture, ai-hero and ai-detail; listed at the end of the stock section). The marketing gallery (six own photos: gallery-02, 03, 04, 05, 10, 12) uses Buldiy's own gallery files, not stock; no other photo changed.
 
 Each photo is a `{stem}-800.webp` (800 px) and/or `{stem}-1600.webp` (1600 px) WebP; the stock HD photos also have `{stem}-2400.webp` (2400 px). Stock photos are in `images/stock-hd/` (v4.3.0), cropped to 4:5 panels, 16:9 scenes and 3:2 cards and heroes. Buldiy's own gallery is in `images/gallery/`. Share images (Open Graph and Twitter) are 1200 x 630 JPG files in `images/stock-hd/og/`. Every `<img>` on the site carries its real width and height.
 
@@ -30,6 +30,28 @@ Notes:
 - All 15 photos are used on `photo-video.html` (v3.0.0 decision). Not used: `marketing-04.jpg` (a second copy of the chicken sign) and `marketing-extra-01.jpg` (a face photo; written consent needed).
 - Six photos show other businesses' names or logos (positions 6, 9, 11, 13, 14 and 15). The image inventory says to get the client's confirmation before publishing. They stay on the page as the client's live set until the client confirms; see `README.md` open items.
 - Alt text describes what is visible; it names no business.
+
+## Photo wall on `photo-video.html` (v4.5.0, 2026-12-24): photos 16 to 26
+
+The 3D photo wall on `photo-video.html` shows all 26 photos in the order of the gallery demo (demo 1, v1.1.0). Photos 01 to 15 are the own photos listed above; the wall uses their 480 px files (`gallery-01-480.webp` to `gallery-15-480.webp`) and their 1600 px files for the full view. Photos 16 to 26 are new in v4.5.0.
+
+Source of photos 16 to 26: https://toumazou.xyz/portfolio/photos (supplied by the user). This file makes no photographer or licence claim for them.
+
+| Photo | Files | 480 px file (wall) | 1600 px file (full view link) |
+|---|---|---|---|
+| 16 | `gallery-16-800.webp`, `gallery-16-1600.webp`, `gallery-16-480.webp` | 480×720 | 1067×1600 |
+| 17 | `gallery-17-800.webp`, `gallery-17-1600.webp`, `gallery-17-480.webp` | 480×640 | 1200×1600 |
+| 18 | `gallery-18-800.webp`, `gallery-18-1600.webp`, `gallery-18-480.webp` | 480×640 | 1200×1600 |
+| 19 | `gallery-19-800.webp`, `gallery-19-1600.webp`, `gallery-19-480.webp` | 480×640 | 1201×1600 |
+| 20 | `gallery-20-800.webp`, `gallery-20-1600.webp`, `gallery-20-480.webp` | 480×720 | 1067×1600 |
+| 21 | `gallery-21-800.webp`, `gallery-21-1600.webp`, `gallery-21-480.webp` | 480×640 | 1200×1600 |
+| 22 | `gallery-22-800.webp`, `gallery-22-1600.webp`, `gallery-22-480.webp` | 480×720 | 1067×1600 |
+| 23 | `gallery-23-800.webp`, `gallery-23-1600.webp`, `gallery-23-480.webp` | 480×720 | 1067×1600 |
+| 24 | `gallery-24-800.webp`, `gallery-24-1600.webp`, `gallery-24-480.webp` | 480×640 | 1200×1600 |
+| 25 | `gallery-25-800.webp`, `gallery-25-1600.webp`, `gallery-25-480.webp` | 480×640 | 1200×1600 |
+| 26 | `gallery-26-800.webp`, `gallery-26-1600.webp`, `gallery-26-480.webp` | 480×720 | 1067×1600 |
+
+Alt text describes what is visible and names no business. The wall's 480 px images load only when the wall is near the screen; the full-size files load when a photo is opened.
 
 ## Own photos on the Home page and elsewhere (v4.3.0)
 
@@ -85,7 +107,7 @@ Exact versions, source URLs and file sizes: `vendor/VERSIONS.txt`.
 
 ## Stock photos v4.3 (HD, `images/stock-hd/`)
 
-These are the HD stock photos (`images/stock-hd/`). The "Used on" column is the v4.4.0 build (checked against the built HTML on 2026-12-18). They replace the v4.1.0 stock slots listed above and add four panels for the Home services track (`marketing-panel`, `photovideo-panel`, `crm-panel-2`, `webdesign-panel-2`). All are from Pexels under the Pexels License (free to use, https://www.pexels.com/license/). The files are `{slug}-800.webp`, `{slug}-1600.webp` and `{slug}-2400.webp`. The slot map, sizes and original sizes are in `images/stock-hd/MANIFEST.md`. They are decorative mood images: alt text is empty and they are never captioned as Buldiy's team or work. The five share images in `images/stock-hd/og/` are 1200 x 630 JPG files made from the 1600 px files by `tools/make_og.py`; each carries the credit of its source slug.
+These are the HD stock photos (`images/stock-hd/`). The "Used on" column is the v4.4.0 build (checked against the built HTML on 2026-12-18); the v4.5.0 rows are listed above. They replace the v4.1.0 stock slots listed above and add four panels for the Home services track (`marketing-panel`, `photovideo-panel`, `crm-panel-2`, `webdesign-panel-2`). All are from Pexels under the Pexels License (free to use, https://www.pexels.com/license/). The files are `{slug}-800.webp`, `{slug}-1600.webp` and `{slug}-2400.webp`. The slot map, sizes and original sizes are in `images/stock-hd/MANIFEST.md`. They are decorative mood images: alt text is empty and they are never captioned as Buldiy's team or work. The five share images in `images/stock-hd/og/` are 1200 x 630 JPG files made from the 1600 px files by `tools/make_og.py`; each carries the credit of its source slug.
 
 | Slug | Used on (v4.3.0) | Photographer | Source URL | Licence |
 |---|---|---|---|---|
@@ -116,3 +138,7 @@ These are the HD stock photos (`images/stock-hd/`). The "Used on" column is the 
 | `webdesign-pro` | Used on: index.html (Home services card Web Design); marketing.html (stack card Web Design); web-design.html (hero frame) | Lisa Fotios | https://www.pexels.com/photo/16129700/ | Pexels License |
 | `social-pro` | Used on: index.html (Home services card Social Media); marketing.html (stack card Social Media); social-media.html (hero) | Anna Shvets | https://www.pexels.com/photo/6593719/ | Pexels License |
 | `photovideo-pro` | Used on: index.html (Home services card Photo & Video) | Zain Ali | https://www.pexels.com/photo/14933978/ | Pexels License |
+| `careers-hero` | Used on: careers.html (v4.5) | Ivan S | https://www.pexels.com/photo/8117465/ | Pexels License |
+| `careers-culture` | Used on: careers.html (v4.5) | Pavel Danilyuk | https://www.pexels.com/photo/8640075/ | Pexels License |
+| `ai-hero` | Used on: buldiy-ai.html (v4.5) | Mizuno K | https://www.pexels.com/photo/12899196/ | Pexels License |
+| `ai-detail` | Used on: buldiy-ai.html (v4.5) | Towfiqu barbhuiya | https://www.pexels.com/photo/11495746/ | Pexels License |

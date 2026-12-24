@@ -1,0 +1,30 @@
+# Buldiy Marketing Privacy Policy
+Last Updated: 17/12/2026
+## 1. How We Use Personal Data
+We use the account information you provide when signing up for our Subscription or Trends Services to send transactional emails or in-app notifications about billing, account management, and other administrative matters.
+We may also contact you with updates to our Terms & Conditions, Privacy Policy, or other legal agreements, and communicate with you about product updates or security incidents.
+We use your information to provide customer support, including resolving technical issues, investigating bugs, and managing service outages. We also use your account and payment details to deliver our products and services, create and manage user accounts, process payments for paid plans, and authenticate you when you log in.
+To improve our products, we collect usage data about how you and your users interact with our platform. This information helps us analyze trends, assess performance, and identify new features or integrations that our users may find valuable.
+## 2. How We Protect Your Information
+We take your privacy and security very seriously. Our teams work continuously to protect your data and maintain the integrity of our platform.
+We implement industry-standard security measures, including regular assessments by independent auditors, encrypted data storage, and strict access controls. However, please understand that no method of data transmission or electronic storage is 100% secure, and we cannot guarantee absolute protection.
+That said, we make a firm commitment:
+We will never share your personal information or your customers’ information with any third party.
+This includes all data such as contacts, customer information, websites, funnels, payment data, contracts, location data, and any other private details.
+## 3. Your Information Belongs to You
+We carefully analyze the information we collect and limit it to only what is necessary to deliver and improve our services.
+Our engineering, privacy, and security teams work closely to ensure that privacy is built into every part of our system and processes.
+Our guiding principle is simple:
+Your information belongs to you, and we only use it to benefit you.
+## 4. Our Core Privacy Values
+Trust is the foundation of Buldiy Marketing. We are committed to maintaining your confidence by being transparent, responsible, and respectful with your data.
+If a third party requests your personal information, we will refuse to share it unless you give us explicit permission or we are legally required to do so.
+If we are ever obligated by law to disclose your data, we will notify you in advance unless prohibited by legal restrictions.
+Although Buldiy Marketing is headquartered in Cyprus, we serve clients around the world. Your data remains securely stored within our internal management system and is never shared, sold, or transferred to any external company, individual, or user.
+## 5. How to Contact Us
+If you have questions, concerns, or requests regarding your personal data or this Privacy Policy, please reach out through:
+• Visit our Contact Page:
+[[Contact Page]]
+## 6. Changes to This Privacy Policy
+We may update this Privacy Policy from time to time to reflect new practices, technologies, or legal requirements.
+• The most recent version will always be available on our website.

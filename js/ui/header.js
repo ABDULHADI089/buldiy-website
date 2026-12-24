@@ -1,4 +1,4 @@
-// ui/header.js - v4.4.0 - 2026-12-18
+// ui/header.js - v4.5.0 - 2026-12-18
 // Header: scrolled state, Services dropdown (hover on fine pointers, click, keys), mobile menu with focus loop.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));

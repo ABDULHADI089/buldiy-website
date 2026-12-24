@@ -1,4 +1,4 @@
-// three/universe.js - v4.4.0 - 2026-12-18
+// three/universe.js - v4.5.0 - 2026-12-18
 // The 3D Buldiy universe (spec 7): a glowing ribbon B traced from the logo, dust, nebula, a camera that flies
 // through the B's upper loop on Home, bloom on full, glow shells on lite, adaptive quality, poster handover.
 // Placement is stored as screen fractions, so the 3D B and the CSS poster share one centre at every width.

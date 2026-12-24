@@ -1,5 +1,5 @@
-// fx/tilt.js - v4.4.0 - 2026-12-18
-// Tilt cards (spec 8.5 T): perspective tilt up to 8 degrees and a glare that follows the pointer. Fine pointers only.
+// fx/tilt.js - v4.5.0 - 2026-12-18
+// Tilt cards (spec 8.5 T): perspective tilt up to 3 degrees and a glare that follows the pointer. Fine pointers only.
 // Services cards (.svc__card) carry their own 3D on full, so they do not tilt. No tilt while a deal is focused or dragged.
 export function initTilt(tier) {
   if (tier === 'static' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -11,12 +11,12 @@ export function initTilt(tier) {
       const r = el.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - py) * 16;
-      const ry = (px - 0.5) * 16;
+      const rx = (0.5 - py) * 6;
+      const ry = (px - 0.5) * 6;
       el.style.transition = 'transform 120ms linear';
       el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       if (glare) {
-        glare.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,.18), transparent 50%)`;
+        glare.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,.08), transparent 50%)`;
         glare.style.opacity = '1';
       }
     });
