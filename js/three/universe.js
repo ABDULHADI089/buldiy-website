@@ -1,4 +1,4 @@
-// three/universe.js - v4.5.0 - 2026-12-18
+// three/universe.js - v4.5.0 - 2026-12-24 (final round 2: light only)
 // The 3D Buldiy universe (spec 7): a glowing ribbon B traced from the logo, dust, nebula, a camera that flies
 // through the B's upper loop on Home, bloom on full, glow shells on lite, adaptive quality, poster handover.
 // Placement is stored as screen fractions, so the 3D B and the CSS poster share one centre at every width.
@@ -25,12 +25,9 @@ void main() { float f = pow(max(dot(normalize(vN), normalize(vV)), 0.0), 2.0);
   #include <colorspace_fragment>
 }`;
 
-// v4.4.0 colour schemes. Dark is the v4 look (every value equals the v4.4 literal). Light follows prefers-color-scheme
-// (spec ui-direction-standalone-v4.4-light.md, section 5): a glossy solid B on white with an ink edge, no glow shells, a faint lilac halo.
+// Colour: one theme since v4.5.0 final round 2 (light). A glossy solid B on white with an ink edge, no glow shells,
+// a faint lilac halo (spec ui-direction-standalone-v4.4-light.md, section 5). The dark table and the scheme listener are gone.
 const THEMES = {
-  dark: { clear: 0x05061a, clearHex: '#05061a', fade: 0x000000, rimAmt: 0.45, spec: 0.36, edge: 0x1b0f5c, edgeAmt: 0.0, intensity: 1.0,
-          shells: true, haloBlend: THREE.AdditiveBlending, haloMax: 0.18,
-          dustLimited: false, dustBlend: THREE.AdditiveBlending, dustOpacity: 1.0, dustTint: 0xffffff, nebula: true },
   light: { clear: 0xf7f8fc, clearHex: '#f7f8fc', fade: 0xf7f8fc, rimAmt: 0.20, spec: 0.30, edge: 0x1b0f5c, edgeAmt: 0.45, intensity: 1.0,
            shells: false, haloBlend: THREE.NormalBlending, haloMax: 0.10,
            dustLimited: true, dustBlend: THREE.NormalBlending, dustOpacity: 0.28, dustTint: 0x4b3fb0, nebula: false },
@@ -151,7 +148,7 @@ export async function startUniverse({ tier, page }) {
   const stemShell = new THREE.Mesh(ribbonGeometry(curves.stem, { segments: L.shell[0] / 2, radial: L.shell[1], R: 0.13, flat: 0.8 }), shellMat);
   ribbonMesh.renderOrder = 1; stemMesh.renderOrder = 1;
   ribbonShell.renderOrder = 2; stemShell.renderOrder = 2;
-  // shell visibility is set by applyTheme (below): on in dark on every tier, as before
+  // shell visibility is set by applyTheme (below): off in light
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
     map: radialTexture(128, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)']]),
     color: 0x7b00ff, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.18, transparent: true,
@@ -233,10 +230,10 @@ export async function startUniverse({ tier, page }) {
   const undo = [];
   const on = (target, type, fn, opts) => { target.addEventListener(type, fn, opts); undo.push(() => target.removeEventListener(type, fn, opts)); };
 
-  // colour scheme: follows prefers-color-scheme live, through the same listener list as everything else (no reload, no storage)
-  let shellsWanted = true;   // dark: shells on (the composer is off, so they were always on)
-  let haloMax = THEMES.dark.haloMax;
-  let currentTheme = 'dark';
+  // colour: light only (v4.5.0 final round 2)
+  let shellsWanted = true;   // shells are off in light (THEMES.light.shells), so this flag has no effect
+  let haloMax = THEMES.light.haloMax;
+  let currentTheme = 'light';
   const applyTheme = (name) => {
     const t = THEMES[name]; currentTheme = name;
     renderer.setClearColor(t.clear, 1);
@@ -249,9 +246,7 @@ export async function startUniverse({ tier, page }) {
     nebulae.forEach((sp) => { sp.visible = t.nebula; });
     if (window.b4) { window.b4.theme = name; window.b4.clear = t.clearHex; }   // read-only hooks for the tests
   };
-  const schemeMq = matchMedia('(prefers-color-scheme: light)');
-  applyTheme(schemeMq.matches ? 'light' : 'dark');
-  on(schemeMq, 'change', (e) => applyTheme(e.matches ? 'light' : 'dark'));
+  applyTheme('light');
   let rt = 0;
   const resize = () => {
     const w = window.innerWidth; const h = window.innerHeight;

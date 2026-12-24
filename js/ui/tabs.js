@@ -1,10 +1,10 @@
-// ui/tabs.js - v4.5.0 - 2026-12-18
+// ui/tabs.js - v5.0.0 - 2026-12-24 (calm replaces reduced motion)
 // CRM module tabs (ported from v3): arrows, Home and End; the workflow nodes light one by one.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
 export function initTabs() {
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => document.documentElement.classList.contains('calm');
   // v4.4: the tabs are the CRM module view on every tier (the pinned theatre is gone).
   $$('[data-tabs]').forEach((mod) => {
     const list = $('.modules__tabs', mod);

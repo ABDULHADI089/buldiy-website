@@ -1,17 +1,13 @@
-// gallery/wall3d.js - v4.5.0 - 2026-12-24
+// gallery/wall3d.js - v4.5.0 - 2026-12-24 (final round 2: no pause button; the stored b4-motion value is ignored)
 // The 3D photo wall on photo-video.html. Ported from the Buldiy gallery demo 1 (v1.1.0) with these changes:
 // no scroll lock (the page always scrolls past the wall), the tiny built-in previews show at once (no 6 s wait),
-// the site's Pause motion switch stops it, the lite tier runs at 30 frames a second with no mouse tilt,
+// the lite tier runs at 30 frames a second with no mouse tilt,
 // and reduced motion or the flat tier get a plain grid. Loaded by main.js only when the wall is near the viewport.
 
 const TAU = Math.PI * 2;
 const RAD = 180 / Math.PI;
 const DRIFT = 0.085;                 // radians per second
 const LITE_FRAME_MS = 1000 / 30;     // lite tier: at most 30 frames a second
-
-function sitePaused() {
-  try { return localStorage.getItem('b4-motion') === 'off'; } catch (e) { return false; }
-}
 
 // Plain grid: every photo loads lazily once the wall is near. Used for reduced motion and the flat tier.
 function plain(root) {
@@ -34,14 +30,13 @@ export function initWall(root, tier) {
 }
 
 function start(root, tier) {
-  const quiet = sitePaused();          // Pause motion (site switch): no spin, no entrance, instant turns
+  const quiet = false;                 // no site Pause motion since v4.5.0 final round 2 (the stored value is ignored)
   const lite = tier !== 'full';        // lite and static: fewer frames, no mouse tilt
   const fineQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const stage = root.querySelector('[data-bg3d-stage]');
   const wheel = root.querySelector('[data-bg3d-wheel]');
   const ringEls = root.querySelectorAll('.bg3d__ring');
-  const pauseBtn = root.querySelector('.bg3d__pause');
   const view = root.querySelector('.bg3d__view');
   const shade = view.querySelector('.bg3d__shade');
   const big = view.querySelector('.bg3d__big');
@@ -80,13 +75,10 @@ function start(root, tier) {
   let user = 0, drift = 0, vel = 0, goal = null;
   let tiltX = baseTilt, tiltZ = 0, aimX = baseTilt, aimZ = 0;
   let auto = 0;                        // eases auto spin in and out
-  let paused = quiet, visible = true, holding = false, dragging = false, hovering = false, keyFocus = false;
+  let paused = false, visible = true, holding = false, dragging = false, hovering = false, keyFocus = false;
   let raf = 0, last = 0;
   let openIndex = -1, closing = false, entered = false;
 
-  pauseBtn.dataset.paused = String(paused);
-  pauseBtn.setAttribute('aria-label', paused ? 'Start spinning' : 'Pause spinning');
-  if (quiet) pauseBtn.hidden = true;   // site Pause motion is on: nothing spins, so there is nothing to toggle
 
   /* ---------- geometry (runs only when the stage size changes) ---------- */
   let sizeW = 0, sizeH = 0;
@@ -286,7 +278,7 @@ function start(root, tier) {
   }
 
   stage.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary || e.button !== 0 || e.target.closest('.bg3d__pause')) return;
+    if (!e.isPrimary || e.button !== 0) return;
     holding = true; dragging = false; moved = false; pid = e.pointerId;
     startX = lastX = e.clientX; startY = e.clientY; lastT = e.timeStamp;
     vel = 0; goal = null;
@@ -332,7 +324,6 @@ function start(root, tier) {
   stage.addEventListener('dragstart', (e) => { e.preventDefault(); });
 
   stage.addEventListener('click', (e) => {
-    if (e.target.closest('.bg3d__pause')) return;
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // modified click: the link works as a normal link
     const card = e.detail === 0 ? findCard(e.target) : (moved ? null : downCard);
     if (findCard(e.target) || card) e.preventDefault();
@@ -357,14 +348,6 @@ function start(root, tier) {
   });
   /* never let focus scroll the clipped stage */
   stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
-
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    vel = 0;
-    pauseBtn.dataset.paused = String(paused);
-    pauseBtn.setAttribute('aria-label', paused ? 'Start spinning' : 'Pause spinning');
-    kick();
-  });
 
   /* gentle tilt that follows a mouse (full tier only) */
   if (!lite) {

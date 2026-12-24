@@ -1,12 +1,29 @@
-// ui/board.js - v4.5.0 - 2026-12-18
-// Live deal board (ported from v3): click or drag a deal to the next stage; the demo moves one deal once.
+// ui/board.js - v5.0.0 - 2026-12-24
+// Live deal board (ported from v3): click or drag a deal to the next stage.
+// v5: moves are FLIP animations (element.animate, 600 ms, lifted 6 px); the home board runs itself every 2.8 s
+// (data-board-auto: deal 1, 2, 3 in turn). The first click, drag, focus or key on the board stops the auto-moves.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 const CHEV = '<svg class="deal__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
   'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const calm = () => document.documentElement.classList.contains('calm');
+const LIFT_SHADOW = '0 32px 64px -28px rgba(11,13,46,.30)';
+
+// Moves an element to a new place in the DOM and animates it from where it was (FLIP).
+function flip(item, mutate) {
+  const first = item.getBoundingClientRect();
+  mutate();
+  const last = item.getBoundingClientRect();
+  const dx = first.left - last.left, dy = first.top - last.top;
+  if (calm() || !item.animate || (!dx && !dy)) return;
+  item.animate([
+    { transform: `translate(${dx}px, ${dy}px)` },
+    { transform: 'translate(0, -6px)', boxShadow: LIFT_SHADOW, offset: 0.5 },
+    { transform: 'translate(0, 0)', boxShadow: 'none' },
+  ], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
 
 export function initBoards() {
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverMq = matchMedia('(hover: hover) and (pointer: fine)');
   $$('[data-board]').forEach((board) => {
     if (board.hasAttribute('data-board-ready')) return;
@@ -32,14 +49,8 @@ export function initBoards() {
     function relocate(deal, col, done) {
       const item = deal.parentNode;
       const list = $('.board__list', col);
-      const doMove = () => { list.appendChild(item); describe(deal); if (done) done(); };
-      if (document.startViewTransition && !reduce()) {
-        deal.style.viewTransitionName = 'b4-' + deal.id;
-        const vt = document.startViewTransition(doMove);
-        vt.finished.then(() => { deal.style.viewTransitionName = ''; });
-      } else {
-        doMove();
-      }
+      flip(item, () => { list.appendChild(item); describe(deal); });
+      if (done) done();
     }
     function move(deal, col) {
       relocate(deal, col, () => deal.focus({ preventScroll: true }));
@@ -49,20 +60,25 @@ export function initBoards() {
     const deals = $$('.deal', board);
     deals.forEach((deal) => {
       describe(deal);
-      deal.addEventListener('click', () => move(deal, cols[(cols.indexOf(colOf(deal)) + 1) % cols.length]));
+      deal.addEventListener('click', () => { stopAuto(); move(deal, cols[(cols.indexOf(colOf(deal)) + 1) % cols.length]); });
     });
 
-    if (board.hasAttribute('data-board-demo') && !reduce()) {
-      let demoOn = true;
-      const cancel = () => { demoOn = false; };
-      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => document.addEventListener(t, cancel, { passive: true, once: true }));
-      board.addEventListener('focusin', cancel, { once: true });
-      setTimeout(() => {
-        const deal = $('#deal-1', board);
-        if (!demoOn || colOf(deal) !== cols[0]) return;
-        demoOn = false;
-        relocate(deal, cols[1]);
-      }, 2600);
+    // Self-running board (home): one deal moves to the next column every 2.8 s, only while it is on screen.
+    let timer = 0, onScreen = false, tick = 0;
+    const stopAuto = () => { if (!timer) return; clearInterval(timer); timer = 0; board.removeAttribute('data-board-auto-on'); };
+    if (board.hasAttribute('data-board-auto') && !calm()) {
+      const step = () => {
+        if (document.hidden || !onScreen) return;
+        const deal = $('#deal-' + ((tick % 3) + 1), board);
+        tick += 1;
+        if (deal) relocate(deal, cols[(cols.indexOf(colOf(deal)) + 1) % cols.length]);
+      };
+      const start = () => { if (!timer) { timer = setInterval(step, 2800); board.setAttribute('data-board-auto-on', ''); } };
+      new IntersectionObserver((entries) => {
+        onScreen = entries.some((e) => e.isIntersecting);
+      }, { threshold: 0.3 }).observe(board);
+      start();
+      ['pointerdown', 'focusin', 'keydown', 'dragstart'].forEach((t) => board.addEventListener(t, stopAuto, { once: true }));
     }
 
     if (hoverMq.matches) {

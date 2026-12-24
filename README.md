@@ -342,6 +342,30 @@ Not referenced by any built page, script or stylesheet. Kept on disk; deleting n
 - Still open from v3: "Includes €10 / €20 / €30 credit" wording when USD is selected; the CRM board and mock demo names and prices are the live demo data (kept, as the user accepted in v3).
 - Built in v4.5.0 (see that section): Buldiy AI, Careers, Become An Affiliate, Affiliate Legal Terms, Privacy Policy and Terms & Conditions. Still links to the live site: the app-store links, the plan checkouts, the affiliate login and the form fallback links. The Careers, Affiliate and Contact forms are GHL embeds (iframes).
 
+## v5.0.0 "Ribbon on white" (2026-12-24)
+
+- One theme: white. No dark mode, no `prefers-color-scheme` rules, one theme-colour (#ffffff).
+- No pause button anywhere (header, photo wave). The stored `b4-motion` value is no longer read or written.
+- No tiers, no `data-tier`, no WebGL, no GSAP, no 3D B, no cylinder wall. Motion is CSS, the Web Animations API and IntersectionObserver (`js/motion.js`, `js/wall.js`, `js/ui/board.js`).
+- Slow connections, save-data, low memory and browsers without WebGL get the same animations. Reduced motion and `?motion=on` / `calm`: calm shows every page complete with fades only and no loops (head script in `tools/build.py`).
+- Home: hero with the logo B and a photo (gallery-02), marquee, "Reach More, Stress Less" story with the ribbon, phone feed (three photos in the phone), viewfinder (gallery-03), self-running deal board, slogans, six feature groups, Buldiy AI window with five chips, CTA panel.
+- Photo & Video: short hero, then the photo wave: two rows of the 26 photos from `tools/wall/photos.json`, copied once, drift at 30 px a second, hover slows, drag and swipe, focus centres, pause off screen and while the viewer is open. The lightbox lists the 26 originals only.
+- Fonts: Gabarito and Manrope (see CREDITS.md). Anybody is no longer loaded.
+- Unlinked, not deleted (deletion needs the user's OK): `js/tier.js`, `js/three/*`, `js/fx/*`, `js/gallery/wall3d.js`, `js/motion/home.js`, `js/motion/inner.js`, `js/motion/setup.js`, `js/ui/motion-toggle.js`, `vendor/gsap/`, `vendor/three/`. The pages do not load them.
+- Not done in this pass (spec section 9 per-page visuals and the cut list): Marketing fan and rows, Web Design browser frame, Social phone on the hero, AI and Careers hero photos (`*-wide`), removal of the dark `contact-postcard` photo, Affiliate stat pops, 404 lilac title, CRM tab slide-in, parallax on pictures, grow-from-thumbnail in the viewer, floating hearts. The Web Design and Social two-column heroes were removed with the v4 rules, so those heroes stack.
+- Open: spec section 12 question 2 (photos 16 to 26: names). Photo 17 (CROISSANTERIE) is visible in the first screen of the photo wave.
+
+Tests (2026-12-24, headless Chrome, scratch harness): 14 pages no horizontal overflow at 390 and 1440 (768 on home and photo); no console errors or exceptions on the pages checked; links 564 hrefs, 3 iframes, 0 failures; contrast AA at 390, 768 and 1440 on 7 pages with reveals forced on (545 checks each, 0 failures apart from hidden inactive slogan lines, which are opacity 0 by design); animations run with no WebGL on 3G with save-data; reduced motion gives the calm page; no JS shows all content; viewer opens on the clicked photo and closes; the slogan cycle advances; dark OS setting keeps the page white.
+
+## v5.0.0 round 2: theme and inner-page motion (2026-12-24)
+
+- Theme: the original site's look, white version (spec section 13). Inter everywhere, Playfair Display on the CTA line, both self-hosted in `fonts/` (see CREDITS.md). White page with a faint grid, soft glows and 14 drifting dots (CSS only, static under reduced motion). Floating white header pill, moving gradient buttons, gradient H1, white cards with pale icon tiles, full-width gradient CTA band, gradient footer line.
+- Hero: Home stacks below 1024 px (spec 6.1); the desktop hero size is capped so the nowrap lines fit the column with Inter.
+- Inner pages (spec 9): Marketing fan on load and bob, services as alternating rows (webdesign-pro, phone feed, gallery-12), gallery photos reveal one by one; Web Design browser frame (three dots, no URL) and icon tiles pop then bob; Social hero shows the phone feed; CRM board on a sky panel and tab panels slide in 40 px; Buldiy AI typing window replaces the dark photo and the static prompt; Careers and Buldiy AI hero photos reveal and breathe, role cards lift; Affiliate stat cards pop; 404 B on every size; CTA panel blobs drift inside.
+- Headings: plain H1 and H2 get the word reveal (spec 9); the five character-split H1s use the same word reveal.
+- Reveals observe each element directly (an element clipped by its own clip-path still reports as intersecting); a timed fallback shows anything in the first view after 1.8 s.
+- Fixes: Social Q&A heading uses the full column; the Home hero no longer clips at 768 to 1100.
+
 ## Changelog
 
 - v4.5.0, 2026-12-18: six new pages (Buldiy AI, Careers, Become an Affiliate, Affiliate Legal Terms, Privacy Policy, Terms & Conditions) from the live text; GHL forms embedded for Careers, Affiliate sign-up and Contact, with fallback links; photo slots for careers-hero, careers-culture, ai-hero, ai-detail; legal text in `tools/legal/`; relinks to local pages; marketing gallery; polish (calmer tilt, glow, stickers, marquee, gradient rules); scene titles capped at 72 px from 1280 px after a clip failure at 1920 px (the second word's slide pushed it past the column on the non-full tiers, now turned off there); sitemap has 13 URLs; `links` test mode added; all suite modes cover the 14 pages in both schemes.

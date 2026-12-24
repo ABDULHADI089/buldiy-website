@@ -1,4 +1,4 @@
-// ui/pricing.js - v4.5.0 - 2026-12-18
+// ui/pricing.js - v5.0.0 - 2026-12-24 (calm replaces reduced motion)
 // CRM pricing toggles: EUR/USD and monthly/yearly (ported from v3). Values come from data attributes only.
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -6,7 +6,7 @@ const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 export function initPricing() {
   const pricing = document.getElementById('pricing');
   if (!pricing) return;
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => document.documentElement.classList.contains('calm');
   let currency = 'eur';
   let billing = 'm';
   const currencyBtns = $$('[data-currency]', pricing);

@@ -1,12 +1,11 @@
-<!-- contact.html - v4.5.0 - 2026-12-24 -->
+<!-- contact.html - v5.0.0 - 2026-12-24 -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#05061a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <title>Contact | Buldiy Marketing</title>
   <meta name="description" content="Have a question or idea? Reach out, our team’s ready to listen.">
   <link rel="canonical" href="https://abdulhadi089.github.io/buldiy-website/contact.html">
@@ -23,18 +22,14 @@
   <meta name="twitter:description" content="Have a question or idea? Reach out, our team’s ready to listen.">
   <meta name="twitter:image" content="https://abdulhadi089.github.io/buldiy-website/images/stock-hd/og/contact-postcard-1200x630.jpg">
   <link rel="icon" href="images/brand/logo-buldiy.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&amp;family=Manrope:wght@400..700&amp;display=swap">
-  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;h.classList.add('js');if(d.currentScript.dataset.home){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('b4-intro')&&localStorage.getItem('b4-motion')!=='off'){h.classList.add('intro');sessionStorage.setItem('b4-intro','1');}}catch(e){}}})(document)</script>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/site.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;var on=/[?&]motion=on\b/.test(location.search),calm=!on&&matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.add('js',calm?'calm':'anim');try{localStorage.removeItem('b4-motion')}catch(e){}setTimeout(function(){if(!window.b5){h.classList.remove('anim','calm')}},4000)})(document)</script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="contact">
+<div class="bg-dots" aria-hidden="true"><i style="--x:8%;--y:12%;--c:#3b82f6;--dx:14px;--dy:-8px;--d:38s"></i><i style="--x:22%;--y:64%;--c:#ec4899;--dx:-10px;--dy:12px;--d:44s"></i><i style="--x:38%;--y:18%;--c:#22c55e;--dx:12px;--dy:10px;--d:52s"></i><i style="--x:47%;--y:82%;--c:#ef4444;--dx:-14px;--dy:-6px;--d:36s"></i><i style="--x:61%;--y:9%;--c:#eab308;--dx:10px;--dy:-12px;--d:46s"></i><i style="--x:72%;--y:58%;--c:#06b6d4;--dx:-8px;--dy:14px;--d:58s"></i><i style="--x:84%;--y:24%;--c:#3b82f6;--dx:16px;--dy:6px;--d:41s"></i><i style="--x:92%;--y:76%;--c:#ec4899;--dx:-12px;--dy:-10px;--d:49s"></i><i style="--x:16%;--y:40%;--c:#eab308;--dx:9px;--dy:-16px;--d:55s"></i><i style="--x:55%;--y:46%;--c:#22c55e;--dx:-12px;--dy:8px;--d:43s"></i><i style="--x:30%;--y:92%;--c:#06b6d4;--dx:8px;--dy:-10px;--d:50s"></i><i style="--x:78%;--y:40%;--c:#ef4444;--dx:-10px;--dy:12px;--d:47s"></i><i style="--x:68%;--y:88%;--c:#3b82f6;--dx:12px;--dy:-8px;--d:39s"></i><i style="--x:4%;--y:70%;--c:#ec4899;--dx:14px;--dy:4px;--d:51s"></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<div class="bg-glow" aria-hidden="true"></div>
 <header class="hdr">
   <div class="shell hdr__bar">
     <a class="hdr__logo" href="index.html"><img src="images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"></a>
@@ -50,30 +45,28 @@
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="https://app.buldiymarketing.com/">Login</a></li>
       </ul>
     </nav>
-    <button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>
-    <a class="btn btn--primary btn--sm hdr__cta" href="contact.html" data-magnetic><span class="btn__label">Contact</span></a>
+    <a class="btn btn--primary btn--sm hdr__cta" href="contact.html"><span class="btn__label">Contact</span></a>
     <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
 </header>
 <main id="main">
-<section class="hero hero--inner hero--contact" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true"><img class="b-poster" src="images/brand/b-poster-600.webp" srcset="images/brand/b-poster-600.webp 600w, images/brand/b-poster-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async"></div>
+<section class="hero hero--inner hero--contact" aria-labelledby="hero-title" data-loop>
+  <div class="hero__visual" aria-hidden="true"><div class="stage-b" aria-hidden="true"><i class="blob blob--sky"></i><i class="blob blob--blush"></i><div class="b-float"><img class="b-poster" src="images/brand/b-poster-600.webp" srcset="images/brand/b-poster-600.webp 600w, images/brand/b-poster-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async"><span class="b-sweep"></span></div></div></div>
   <div class="shell"><div class="hero__copy">
-    <h1 id="hero-title" class="page-title display"><span class="visually-hidden">We’re Ready To Help You</span><span class="kc" aria-hidden="true"><span class="kc__w"><span class="kc__c" style="--i:0">W</span><span class="kc__c" style="--i:1">e</span><span class="kc__c" style="--i:2">’</span><span class="kc__c" style="--i:3">r</span><span class="kc__c" style="--i:4">e</span></span> <span class="kc__w"><span class="kc__c" style="--i:5">R</span><span class="kc__c" style="--i:6">e</span><span class="kc__c" style="--i:7">a</span><span class="kc__c" style="--i:8">d</span><span class="kc__c" style="--i:9">y</span></span> <span class="kc__w"><span class="kc__c" style="--i:10">T</span><span class="kc__c" style="--i:11">o</span></span> <span class="kc__w"><span class="kc__c" style="--i:12">H</span><span class="kc__c" style="--i:13">e</span><span class="kc__c" style="--i:14">l</span><span class="kc__c" style="--i:15">p</span></span> <span class="kc__w"><span class="kc__c" style="--i:16">Y</span><span class="kc__c" style="--i:17">o</span><span class="kc__c" style="--i:18">u</span></span></span></h1>
-    <p class="lead">Have a question or idea? Reach out, our team’s ready to listen.</p>
+    <h1 id="hero-title" class="page-title display" data-r="words"><span class="visually-hidden">We’re Ready To Help You</span><span aria-hidden="true"><span class="w">We’re</span> <span class="w">Ready</span> <span class="w">To</span> <span class="w">Help</span> <span class="w">You</span></span></h1>
+    <p class="lead" data-r="up">Have a question or idea? Reach out, our team’s ready to listen.</p>
   </div></div>
 </section><section class="sec" aria-labelledby="here-title">
   <div class="shell grid-contact">
     <div class="grid-contact__help">
-      <h2 id="here-title">We’re Here to Help</h2>
+      <h2 id="here-title" data-r="words"><span class="visually-hidden">We’re Here to Help</span><span aria-hidden="true"><span class="w">We’re</span> <span class="w">Here</span> <span class="w">to</span> <span class="w">Help</span></span></h2>
       <h3 class="h3-sub">Get in Touch with Us Today</h3>
-      <p class="lead">Quick, friendly support - always ready to help!</p>
-      <p class="lead">For marketing clients, please call any of your group (Viber or WhatsApp) members, or simply call us at <a href="tel:+35722522303">+357 22 522303</a>. For software support, you can always call our CY or US phone number to reach out to us.</p>
+      <p class="lead" data-r="up">Quick, friendly support - always ready to help!</p>
+      <p class="lead" data-r="up">For marketing clients, please call any of your group (Viber or WhatsApp) members, or simply call us at <a href="tel:+35722522303">+357 22 522303</a>. For software support, you can always call our CY or US phone number to reach out to us.</p>
       <p class="office">Our main office is located in Nicosia, where our core team collaborates and manages daily operations.</p>
       <div class="formslot formslot--contact"><div class="formslot__card"><iframe class="formslot__frame" src="https://api.leadconnectorhq.com/widget/form/h9fnQ2tbC63go9QIFGke" title="Contact form" loading="lazy"></iframe></div><p class="formslot__fallback"><a class="link" href="https://buldiymarketing.com/contact">Open the contact form</a></p></div>
     </div>
     <div class="grid-contact__dir">
-      <div class="postcard" data-tilt><img src="images/stock-hd/contact-postcard-1600.webp" srcset="images/stock-hd/contact-postcard-800.webp 800w, images/stock-hd/contact-postcard-1600.webp 1600w, images/stock-hd/contact-postcard-2400.webp 2400w" sizes="(min-width: 1024px) 400px, 100vw" width="800" height="533" alt="" decoding="async" loading="lazy"></div>
       <h3 class="h3-sub">Contact Info</h3>
       <ul class="dir"><li><a class="dir__row" href="tel:+35722522303"><span class="dir__text">+357 22 522303 (CY)</span><span class="dir__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></li><li><a class="dir__row" href="tel:+18622420873"><span class="dir__text">+1 (862) 242-0873 (US)</span><span class="dir__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a></li><li><a class="dir__row dir__row--mail" href="mailto:admin@buldiymarketing.com"><span class="dir__text">admin@<wbr>buldiymarketing<wbr>.com</span><span class="dir__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></a></li><li><a class="dir__row dir__row--mail" href="mailto:info@buldiy.com"><span class="dir__text">info@buldiy.com</span><span class="dir__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></a></li></ul>
     </div>
@@ -90,7 +83,7 @@
       </div>
     </div>
     <nav class="ftr__col ftr__col--company" aria-labelledby="f-company">
-      <h2 id="f-company">Company</h2>
+      <h2 id="f-company" data-r="words"><span class="visually-hidden">Company</span><span aria-hidden="true"><span class="w">Company</span></span></h2>
       <ul class="ftr__list">
         <li><a href="index.html">Home</a></li>
         <li><a href="careers.html">Careers</a></li>
@@ -98,7 +91,7 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--partner" aria-labelledby="f-partner">
-      <h2 id="f-partner">Partner With Us</h2>
+      <h2 id="f-partner" data-r="words"><span class="visually-hidden">Partner With Us</span><span aria-hidden="true"><span class="w">Partner</span> <span class="w">With</span> <span class="w">Us</span></span></h2>
       <ul class="ftr__list">
         <li><a href="https://app.buldiymarketing.com/">Login</a></li>
         <li><a href="become-an-affiliate.html">Become An Affiliate</a></li>
@@ -106,7 +99,7 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--services" aria-labelledby="f-services">
-      <h2 id="f-services">Services</h2>
+      <h2 id="f-services" data-r="words"><span class="visually-hidden">Services</span><span aria-hidden="true"><span class="w">Services</span></span></h2>
       <ul class="ftr__list">
         <li><a href="web-design.html">Web Design &amp; Development</a></li>
         <li><a href="social-media.html">Social Media Management</a></li>
@@ -117,11 +110,11 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--contact" aria-labelledby="f-contact">
-      <h2 id="f-contact">Contact Info</h2>
+      <h2 id="f-contact" data-r="words"><span class="visually-hidden">Contact Info</span><span aria-hidden="true"><span class="w">Contact</span> <span class="w">Info</span></span></h2>
       <ul class="ftr__list">
         <li><a href="tel:+35722522303">+357 22 522303 (CY)</a></li>
         <li><a href="tel:+18622420873">+1 (862) 242-0873 (US)</a></li>
-        <li><a href="mailto:admin@buldiymarketing.com">admin@<wbr>buldiymarketing<wbr>.com</a></li>
+        <li><a href="mailto:admin@buldiymarketing.com">admin@buldiymarketing.com</a></li>
         <li><a href="mailto:info@buldiy.com">info@buldiy.com</a></li>
       </ul>
     </nav>

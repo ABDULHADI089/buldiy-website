@@ -1,10 +1,10 @@
-# build.py - v4.5.0 - 2026-12-24
+# build.py - v4.5.0 - 2026-12-24 (final round 2: light only, no pause buttons, reduced motion = fades)
 import json
 import os
 import re
 
 OUT = "C:/Buldiy/buldiy-website"
-VER = "v4.5.0"
+VER = "v5.0.0"
 DATE = "2026-12-24"
 SITE = "https://abdulhadi089.github.io/buldiy-website/"
 SITE_NAME = "Buldiy Marketing"
@@ -15,7 +15,7 @@ CRM_PRICING = "crm.html#pricing"  # Buldiy AI buttons: the local CRM pricing (th
 from html import escape as hesc
 LOGIN = "https://app.buldiymarketing.com/"
 INSTA = "https://www.instagram.com/buldiy.ltd/"
-FONT_URL = ("https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900"
+FONT_URL = ("https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800"
             "&amp;family=Manrope:wght@400..700&amp;display=swap")
 LOGO_ALT = "Buldiy Logo"
 
@@ -167,44 +167,46 @@ def form_slot(P, key, cls=""):
         return (f'<div class="formslot formslot--{key}{c}"><div class="formslot__card">'
                 f'<iframe class="formslot__frame" src="{f["embed"]}" title="{f["title"]}" loading="lazy"></iframe></div>'
                 f'<p class="formslot__fallback"><a class="link" href="{f["fallback"]}">{f["label"]}</a></p></div>')
-    return f'<div class="formslot formslot--fallback{c}">{btn(f["label"], f["fallback"], "primary", "lg", " data-magnetic")}</div>'
+    return f'<div class="formslot formslot--fallback{c}">{btn(f["label"], f["fallback"], "primary", "lg", "")}</div>'
 
 
 def cta_live(P, title, body, buttons, sec_id):
-    """Closing band in the flood style of the site CTA, with live text only."""
-    return f"""<section class="cta" aria-labelledby="{sec_id}">
-  <div class="cta__glow" aria-hidden="true"></div>
-  <div class="shell">
-    <h2 class="cta__title cta__title--live display" id="{sec_id}">{title}</h2>
-    <p class="cta__body">{body}</p>
-    <div class="btn-row btn-row--center">{buttons}</div>
+    """Closing panel with live text only (v5 CTA panel)."""
+    return f"""<section class="cta" data-loop aria-labelledby="{sec_id}">
+  <div class="shell cta__panel">
+    {cta_panel_b(P)}
+    <h2 class="cta__title display" id="{sec_id}" data-r="words">{split_words(title)}</h2>
+    <p class="cta__body" data-r="up">{body}</p>
+    <div class="btn-row btn-row--center" data-r="up">{buttons}</div>
   </div>
 </section>"""
 
 
 def slot_hero(P, cls, title_html, lead, buttons, slot, sizes):
     """Inner hero with a photo slot on the right (the poster is not drawn here, so the slot is not covered)."""
-    return f"""<section class="hero hero--inner {cls}" aria-labelledby="hero-title">
+    return f"""<section class="hero hero--inner {cls}" data-loop aria-labelledby="hero-title">
   <div class="shell grid-split">
     <div class="grid-split__text hero__copy">
       <h1 id="hero-title" class="page-title display">{title_html}</h1>
-      <p class="lead">{lead}</p>
+      <p class="lead" data-r="up">{lead}</p>
       <div class="btn-row">{buttons}</div>
     </div>
-    <div class="grid-split__media slot">{photo_slot(P, slot, sizes, eager=True)}</div>
+    <div class="grid-split__media slot" data-r="photo">{photo_slot(P, slot, sizes, eager=True)}</div>
   </div>
 </section>"""
 
 
 def poster_hero(P, cls, title_html, lead, buttons):
-    """Inner hero with the 3D B poster, as on the other inner pages."""
-    return f"""<section class="hero hero--inner {cls}" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
-  <div class="shell"><div class="hero__copy">
-    <h1 id="hero-title" class="page-title display">{title_html}</h1>
-    <p class="lead">{lead}</p>
-    <div class="btn-row">{buttons}</div>
-  </div></div>
+    """v5 inner hero: copy on the left, the floating logo B on the right (a single column on phones)."""
+    return f"""<section class="hero hero--inner {cls}" data-loop aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="page-title display" data-r="words">{title_html}</h1>
+      <p class="lead" data-r="up">{lead}</p>
+      <div class="btn-row" data-r="up">{buttons}</div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
+  </div>
 </section>"""
 
 
@@ -264,7 +266,7 @@ def legal_doc(P, key):
 def body_legal(c, key, h1, lead):
     P = c["P"]
     hero = (f'<section class="hero hero--legal" aria-labelledby="hero-title"><div class="shell"><div class="hero__copy">'
-            f'<h1 id="hero-title" class="page-title display">{h1}</h1><p class="lead">{lead}</p>'
+            f'<h1 id="hero-title" class="page-title display">{h1}</h1><p class="lead" data-r="up">{lead}</p>'
             '</div></div></section>')
     return hero + legal_doc(P, key)
 
@@ -285,7 +287,7 @@ def marketing_gallery(P):
         else:
             img = hd(P, stem, SZ_GAL, cls="gal__img")
             href = f"{P}images/stock-hd/{stem}-1600.webp"
-        lis.append(f'<li class="gal__item"><a class="gal__link lb" href="{href}" aria-label="View photo {i} of {n}">{img}</a></li>')
+        lis.append(f'<li class="gal__item" data-r="photo"><a class="gal__link lb" href="{href}" aria-label="View photo {i} of {n}">{img}</a></li>')
     return '<ul class="gal" data-gallery>' + "".join(lis) + "</ul>"
 
 
@@ -294,7 +296,7 @@ def marketing_gallery_section(P):
   <div class="shell">
     <div class="head head--split">
       <h2 id="gallery-title">Professional Photos, Lasting Impressions</h2>
-      <p class="lead">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>
+      <p class="lead" data-r="up">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>
     </div>
     {marketing_gallery(P)}
   </div>
@@ -316,6 +318,10 @@ def svg(name, cls=""):
 def tile(name, cls=""):
     c = f" {cls}" if cls else ""
     return f'<span class="tile{c}" aria-hidden="true">{svg(name)}</span>'
+
+
+def tile_pop(name):
+    return tile(name, "tile--big tile--blue").replace('<span class="tile', '<span data-r="pop" class="tile', 1)
 
 
 def cur(active, key):
@@ -421,8 +427,78 @@ def split_chars(text):
             '<span class="kc" aria-hidden="true">' + " ".join(words) + "</span>")
 
 
-def split_words(text):
-    return " ".join(f'<span class="w">{w}</span>' for w in text.split(" "))
+def split_words(text, kw=False):
+    """Word spans; with kw=True the gradient words of a section heading get the kw class (KW_HEADS)."""
+    marks = kw_indices(text) if kw else set()
+    return " ".join(f'<span class="w kw">{w}</span>' if i in marks else f'<span class="w">{w}</span>'
+                    for i, w in enumerate(text.split(" ")))
+
+
+_PLAIN_H = re.compile(r'<h([12])([^>]*)>([^<]+)</h\1>')
+_PLAIN_H3 = re.compile(r'<h3([^>]*)>([^<]+)</h3>')
+# Gradient key words in section headings (theme, 2026-12-24). Key = the heading text as it reads; value = the words in
+# the gradient (None = the whole heading). The CTA band headings stay white and the H1s are already gradient.
+KW_HEADS = {
+    "Services": None,
+    "Reach More, Stress Less": None,
+    "Everything in One Place": "One Place",
+    "Stop Coding. Start Creating with Buldiy AI.": "Creating with Buldiy AI.",
+    "Organize. Track. Connect.": None,
+    "Automate. Simplify. Scale.": None,
+    "Sell. Manage. Grow.": None,
+    "Book. Sync. Meet.": None,
+    "Bill. Collect. Expand.": None,
+    "Simple Pricing, For All": "For All",
+    "Your All-In-One Mobile Lead Management App": "Mobile Lead Management",
+    "Marketing Services 101": "101",
+    "Instant Results. Flawless Execution.": None,
+    "Your Career at Buldiy Marketing": "Career",
+    "Explore Roles": "Roles",
+    "Hiring FAQ": "FAQ",
+    "Your Affiliate Program Essentials": "Essentials",
+}
+
+
+def kw_indices(text):
+    """Word positions of the gradient words in a heading (empty set when the heading has none)."""
+    if text not in KW_HEADS:
+        return set()
+    words = text.split(" ")
+    spec = KW_HEADS[text]
+    if spec is None:
+        return set(range(len(words)))
+    sub = spec.split(" ")
+    for i in range(len(words) - len(sub) + 1):
+        if words[i:i + len(sub)] == sub:
+            return set(range(i, i + len(sub)))
+    return set()
+
+
+def head_words(text, kw=False):
+    """Heading for the word reveal (spec 5.2): the plain string for AT, the word spans hidden from it."""
+    plain = re.sub(r"&(?!amp;|#\d+;|\w+;)", "&amp;", text)
+    marks = kw_indices(text) if kw else set()
+    words = " ".join(f'<span class="w kw">{w}</span>' if i in marks else f'<span class="w">{w}</span>'
+                     for i, w in enumerate(text.split(" ")))
+    return f'<span class="visually-hidden">{plain}</span><span aria-hidden="true">{words}</span>'
+
+
+def words_headings(html, kw=True):
+    """Every plain H1/H2 (no inner markup) gets data-r="words" (spec 9: words on H1 and H2)."""
+    def rep_h(m):
+        lvl, attrs, text = m.group(1), m.group(2), m.group(3)
+        if "data-r=" in attrs:
+            return m.group(0)
+        return f'<h{lvl}{attrs} data-r="words">{head_words(text, kw=(kw and lvl == "2"))}</h{lvl}>'
+    def rep_h3(m):
+        attrs, text = m.group(1), m.group(2)
+        marks = kw_indices(text) if kw else set()
+        if not marks:
+            return m.group(0)
+        words = text.split(" ")
+        inner = " ".join(f'<span class="kw">{w}</span>' if i in marks else w for i, w in enumerate(words))
+        return f'<h3{attrs}>{inner}</h3>'
+    return _PLAIN_H3.sub(rep_h3, _PLAIN_H.sub(rep_h, html))
 
 
 # ---------- B geometry (spec 7.9 SVG twin) ----------
@@ -452,22 +528,26 @@ INTRO_SVG = ('<svg class="intro__b" viewBox="0 0 1000 1000" aria-hidden="true" f
 
 
 def poster(P, cls="b-poster"):
-    return (f'<img class="{cls}" src="{P}images/brand/b-poster-600.webp" '
-            f'srcset="{P}images/brand/b-poster-600.webp 600w, {P}images/brand/b-poster-1200.webp 1200w" '
-            'sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async">')
+    """v5: the logo B as a float with a light sweep (masked by the same image) and two tint blobs."""
+    base = f"{P}images/brand/b-poster"
+    return (f'<div class="stage-b" aria-hidden="true"><i class="blob blob--sky"></i><i class="blob blob--blush"></i>'
+            f'<div class="b-float"><img class="{cls}" src="{base}-600.webp" '
+            f'srcset="{base}-600.webp 600w, {base}-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" '
+            'width="1200" height="1200" alt="" decoding="async">'
+            '<span class="b-sweep"></span></div></div>')
 
 
 def intro_html():
-    return ('<div class="intro">' + INTRO_SVG +
-            '<button class="intro__skip btn btn--ghost btn--sm" type="button"><span class="btn__label">Skip intro</span></button></div>')
+    return ""   # v5: no intro overlay
 
 
 def marquee(P):
     labels = ["Web Design &amp; Development", "Social Media Management", "Photo &amp; Video Production",
               "CRM", "Buldiy AI", "Marketing"]
-    items = "".join(f'<span class="marquee__item">{l}{SEP}</span>' for l in labels)
+    sep = f'<img class="marquee__sep" src="{P}images/brand/logo-buldiy-120.webp" width="26" height="26" alt="" decoding="async">'
+    items = "".join(f'<span class="marquee__item">{l}{sep}</span>' for l in labels)
     return ('<section class="marquee" aria-hidden="true">'
-            f'<div class="marquee__row" data-marquee="1">{items}{items}</div>'
+            f'<div class="marquee__row" data-loop>{items}{items}</div>'
             '</section>')
 
 
@@ -487,9 +567,6 @@ def header(c):
     crm_cls = "hdr__link" + (" is-current" if act == "crm" else "")
     ai_cls = "hdr__link" + (" is-current" if act == "buldiy-ai" else "")
     careers_cls = "hdr__link" + (" is-current" if act == "careers" else "")
-    motion = ('<button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion">'
-              '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
-              '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>')
     return f"""<header class="hdr">
   <div class="shell hdr__bar">
     <a class="hdr__logo" href="{P}index.html">{logo_img(P, LOGO_ALT, cls="", size=400)}</a>
@@ -505,8 +582,7 @@ def header(c):
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="{LOGIN}">Login</a></li>
       </ul>
     </nav>
-    {motion}
-    <a class="btn btn--primary btn--sm hdr__cta" href="{P}contact.html" data-magnetic><span class="btn__label">Contact</span></a>
+    <a class="btn btn--primary btn--sm hdr__cta" href="{P}contact.html"><span class="btn__label">Contact</span></a>
     <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{svg("burger", "i-open")}{svg("close", "i-close")}</button>
   </div>
 </header>"""
@@ -555,7 +631,7 @@ def footer(c):
       <ul class="ftr__list">
         <li><a href="tel:+35722522303">+357 22 522303 (CY)</a></li>
         <li><a href="tel:+18622420873">+1 (862) 242-0873 (US)</a></li>
-        <li><a href="mailto:admin@buldiymarketing.com">admin@<wbr>buldiymarketing<wbr>.com</a></li>
+        <li><a href="mailto:admin@buldiymarketing.com">admin@buldiymarketing.com</a></li>
         <li><a href="mailto:info@buldiy.com">info@buldiy.com</a></li>
       </ul>
     </nav>
@@ -572,6 +648,14 @@ def footer(c):
 
 # ---------- shared blocks ----------
 
+def cta_panel_b(P):
+    base = f"{P}images/brand/b-poster"
+    return ('<span class="cta__blobs" aria-hidden="true"><i class="blob blob--sky"></i><i class="blob blob--blush"></i></span>'
+            f'<div class="cta__b" aria-hidden="true">'
+            f'<img src="{base}-600.webp" srcset="{base}-600.webp 600w, {base}-1200.webp 1200w" sizes="150px" '
+            'width="600" height="600" alt="" decoding="async" class="b-poster"></div>')
+
+
 def cta_burst(P, current=None):
     nav = ""
     if current is not None:
@@ -580,14 +664,14 @@ def cta_burst(P, current=None):
             for href, label, key in SERVICES
         )
         nav = f'<nav class="svc-nav" aria-label="Services"><ul class="svc-nav__list">{lis}</ul></nav>'
-    return f"""<section class="cta" aria-labelledby="cta-title">
-  <div class="cta__glow" aria-hidden="true"></div>
-  <div class="shell">
-    <p class="cta__line">Smart strategy. Strong results.</p>
-    <h2 class="cta__title display" id="cta-title"><span class="visually-hidden">Ready to Elevate Your Marketing?</span><span aria-hidden="true">{split_words("Ready to Elevate Your Marketing?")}</span></h2>
-    <p class="cta__body">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
-    {btn("Get in contact with us", P + "contact.html", "light", "lg", " data-magnetic")}
-    <p class="cta__sub">Tell us what you are working on.</p>
+    return f"""<section class="cta" data-loop aria-labelledby="cta-title">
+  <div class="shell cta__panel">
+    {cta_panel_b(P)}
+    <p class="cta__line" data-r="up">Smart strategy. Strong results.</p>
+    <h2 class="cta__title display" id="cta-title" data-r="words">{split_words("Ready to Elevate Your Marketing?")}</h2>
+    <p class="cta__body" data-r="up">Start growing your brand with targeted strategy, polished content, and marketing that actually delivers.</p>
+    <div class="btn-row btn-row--center" data-r="up">{btn("Get in contact with us", P + "contact.html", "primary", "lg")}</div>
+    <p class="cta__sub" data-r="up">Tell us what you are working on.</p>
     {nav}
   </div>
 </section>"""
@@ -703,13 +787,13 @@ def plan(pid, name, desc, eur_m, usd_m, eur_y, usd_y, shown, url, feats, feature
 ROLLER_FLOOD = ["#0022cc", "#7b00ff", "#e60000", "#7b00ff", "#0022cc"]   # v4.4: each step's colour (turns on when the step enters the view)
 
 
-def roller(items):
-    lis = []
-    for i, (label, words) in enumerate(items):
-        lis.append(f'<li class="roller__item" style="--flood:{ROLLER_FLOOD[i % len(ROLLER_FLOOD)]}">'
-                   f'<div class="roller__inner">{sticker(label, "-4deg")}'
-                   f'<h3 class="roller__words display">{" ".join(words)}</h3></div></li>')
-    return '<div class="roller" data-roller><ul class="roller__list">' + "".join(lis) + "</ul></div>"
+def slogans():
+    """v5 slogans: one line at a time (JS turns .is-on every 2.8 s); all five stay in the DOM."""
+    items = []
+    for i, (label, words) in enumerate(ROLLER_ITEMS):
+        items.append(f'<div class="slogan{" is-on" if i == 0 else ""}"><p class="slogan__chip">{label}</p>'
+                     f'<h3 class="slogan__words display">{split_words(" ".join(words), kw=True)}</h3></div>')
+    return '<div class="slogans" data-slogans>' + "".join(items) + "</div>"
 
 
 ROLLER_ITEMS = [
@@ -745,9 +829,9 @@ def svc_card(P, href, label, img, line, chips=""):
     col = PANEL_COL.get(href, "#7b00ff")
     txt = SVC_TEXT.get(href, "var(--b4-text)")
     return (f'<article class="svc__card" style="--pc:{col};--pct:{txt}">'
-            f'<a class="svc__media" href="{P}{href}" tabindex="-1" aria-hidden="true" data-cursor="view">{img}'
+            f'<a class="svc__media" href="{P}{href}" tabindex="-1" aria-hidden="true">{img}'
             f'<span class="svc__scrim" aria-hidden="true"></span>{chips}</a>'
-            f'<a class="svc__body" href="{P}{href}" data-cursor="view">'
+            f'<a class="svc__body" href="{P}{href}">'
             f'<h3 class="svc__title display">{label}</h3>'
             f'<p class="svc__line">{line}</p>'
             f'<span class="svc__more">Explore {label}</span></a></article>')
@@ -762,71 +846,144 @@ def scene(P, kind, title_html, text, img, sec_id):
 
 # ---------- page bodies ----------
 
+def phone_feed(P):
+    """v5 phone feed: three posts plus a copy of the first, slid up one post at a time (CSS loop)."""
+    def post(n):
+        return ('<article class="post"><div class="post__head">'
+                f'<span class="post__av"><img src="{P}images/brand/logo-buldiy-120.webp" width="24" height="24" alt="" decoding="async"></span>'
+                '<span class="post__bar post__bar--a"></span><span class="post__bar post__bar--b"></span></div>'
+                f'<img class="post__img" src="{P}images/gallery/gallery-{n}-480.webp" alt="" decoding="async" loading="lazy">'
+                '<div class="post__foot"><span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+                '<path d="M12 21s-7-4.4-9.3-8.6C1.2 9.4 2.6 6 6 6c2 0 3.4 1.2 4 2.4C10.6 7.2 12 6 14 6c3.4 0 4.8 3.4 3.3 6.4C19 16.6 12 21 12 21z"/>'
+                '</svg></span></div></article>')
+    feed = "".join(post(n) for n in ("12", "04", "08", "12"))
+    return ('<div class="phone-panel" aria-hidden="true"><div class="phone"><div class="phone__screen">'
+            f'<div class="feed">{feed}</div></div></div></div>')
+
+
+def viewfinder(P, n):
+    src = f"{P}images/gallery/gallery-{n}"
+    return ('<figure class="finder" aria-hidden="true">'
+            f'<img class="finder__img" src="{src}-800.webp" srcset="{src}-480.webp 480w, {src}-800.webp 800w" '
+            'sizes="(min-width: 1024px) 40vw, 90vw" alt="" decoding="async" loading="lazy">'
+            f'<img class="finder__blur" src="{src}-480.webp" alt="" decoding="async">'
+            '<span class="br br--tl"></span><span class="br br--tr"></span><span class="br br--bl"></span>'
+            '<span class="br br--br"></span><span class="rec"></span></figure>')
+
+
+AIWIN_BLOCKS = ["nav", "h1", "h2", "btn", "pic", "card1", "card2", "card3"]
+
+
+def aiwin(prompt):
+    words = " ".join(f'<span class="w" style="--i:{i}">{w}</span>' for i, w in enumerate(prompt.split(" ")))
+    blocks = "".join(f'<i class="blk blk--{b}" style="--i:{i}"></i>' for i, b in enumerate(AIWIN_BLOCKS))
+    return ('<div class="aiwin" data-restart="11000"><div class="aiwin__win">'
+            '<div class="aiwin__bar" aria-hidden="true"><i></i><i></i><i></i></div>'
+            f'<div class="aiwin__body"><p class="aiwin__prompt">{words}</p>'
+            '<p class="aiwin__status">Generating your website...</p>'
+            f'<div class="aiwin__wire" aria-hidden="true">{blocks}</div></div></div></div>')
+
+
+def wave_item(P, p, i):
+    src = f"{P}images/gallery/gallery-{p['n']}-480.webp"
+    alt = hesc(p["alt"], quote=True)
+    return (f'<li class="wave__li" style="--i:{i}"><a class="wave__item lb" '
+            f'href="{P}images/gallery/gallery-{p["n"]}-1600.webp" style="background-image:url({p["preview"]})">'
+            f'<img src="{src}" srcset="{src} 480w, {P}images/gallery/gallery-{p["n"]}-800.webp 800w" sizes="260px" '
+            f'width="{p["iw"]}" height="{p["ih"]}" alt="{alt}" loading="lazy" decoding="async"></a></li>')
+
+
+def wave_section(P):
+    rows = []
+    for k in (0, 1):
+        items = "".join(wave_item(P, p, i) for i, p in enumerate([q for q in WALL_PHOTOS if q["ring"] == k]))
+        rows.append(f'<div class="wave__row{" wave__row--rev" if k else ""}" tabindex="0" role="region" aria-label="Photos, row {k + 1} of 2"><div class="wave__track">'
+                    f'<ul class="wave__set">{items}</ul></div></div>')
+    return ('<section class="wave" aria-labelledby="gallery-title" data-wall data-gallery data-loop>'
+            '<div class="wave__rows">' + "".join(rows) + '</div></section>')
+
+
+def stat_chips(items):
+    return "".join(f'<span class="chip" data-r="pop">{t}</span>' for t in items)
+
+
+HOME_PROMPT = ('"Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, '
+               'a bold headline, and a lead capture form in the hero section."')
+STORY = [
+    ("Web Design &amp; Development", "We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.", "web-design.html", "right", "webdesign"),
+    ("Social Media Management", "We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.", "social-media.html", "left", "phone"),
+    ("Photo &amp; Video Production", "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.", "photo-video.html", "right", "finder"),
+]
+RIBBON = ('<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1000 3000" preserveAspectRatio="none" focusable="false">'
+          '<defs><linearGradient id="ribbon-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="3000">'
+          '<stop offset="0" stop-color="#0022cc"/><stop offset=".33" stop-color="#7b00ff"/>'
+          '<stop offset=".5" stop-color="#ff2bd6"/><stop offset=".67" stop-color="#7b00ff"/><stop offset="1" stop-color="#0022cc"/>'
+          '</linearGradient></defs>'
+          '<path d="M500 0 C500 250 780 250 780 500 S500 780 500 1000 S220 1250 220 1500 S500 1780 500 2000 S780 2250 780 2500 S500 2800 500 3000"/>'
+          '</svg></div>')
+
+
+def story_row(P, label, line, href, side, kind, n):
+    if kind == "webdesign":
+        media = hd(P, "webdesign-panel-2", "(min-width: 1024px) 40vw, 90vw", cls="story__img")
+        media = f'<figure class="story__pic" data-r="photo">{media}</figure>'
+    elif kind == "phone":
+        media = f'<div class="story__pic" data-r="photo">{phone_feed(P)}</div>'
+    else:
+        media = viewfinder(P, "03")
+    text = (f'<div class="story__text"><h3 class="display" data-r="words">{split_words(label)}</h3>'
+            f'<p class="story__line" data-r="up">{line}</p>'
+            f'<a class="tlink" href="{P}{href}" data-r="up">Explore {label}</a></div>')
+    media_html = f'<div class="story__media">{media}</div>'
+    cls = f"story__row story__row--{side}"
+    return f'<div class="{cls}" data-loop>' + (text + media_html if side == "left" else media_html + text) + "</div>"
+
+
+def service_row(P, label, line, href, side, media_html):
+    """Marketing service row: the Home story row (6.3) without the ribbon."""
+    text = (f'<div class="story__text"><h3 class="display" data-r="words">{split_words(label)}</h3>'
+            f'<p class="story__line" data-r="up">{line}</p>'
+            f'<a class="tlink" href="{P}{href}" data-r="up">Explore {label}</a></div>')
+    media = f'<div class="story__media">{media_html}</div>'
+    return f'<div class="story__row story__row--{side}" data-loop>' + (text + media if side == "left" else media + text) + "</div>"
+
+
 def body_home(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--home" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
-  <div class="shell hero__shell">
+    hero = f"""<section class="hero hero--home" data-loop aria-labelledby="hero-title">
+  <div class="shell hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title display">
-        <span class="hl">{split_chars("Powerful Software.")}</span>
-        <span class="hl">{split_chars("Proven Marketing.")}</span>
-        <span class="hl">{split_chars("Real Growth.")}</span>
-      </h1>
-      <p class="hero__line">Operating and supporting clients across 25+ countries.</p>
-      <div class="hero__btn">{btn("Get in contact with us", P + "contact.html", "primary", "lg", " data-magnetic")}</div>
+      <h1 id="hero-title" class="hero__title display" data-r="words"><span class="hl">{split_words("Powerful Software.")}</span> <span class="hl">{split_words("Proven Marketing.")}</span> <span class="hl">{split_words("Real Growth.")}</span></h1>
+      <p class="hero__line" data-r="up">Operating and supporting clients across 25+ countries.</p>
+      <div class="hero__btn" data-r="up">{btn("Get in contact with us", P + "contact.html", "primary", "lg")}</div>
+    </div>
+    <div class="stage">
+      <figure class="stage__photo" data-r="photo">{pic(P, "gallery-02", "(min-width: 1024px) 40vw, 80vw", eager=True)}</figure>
+      {poster(P)}
     </div>
   </div>
 </section>"""
 
-    card_text = {
-        "marketing.html": ("Marketing", "Work with professional problem solvers who deliver fast results and support you around the clock.", ""),
-        "crm.html": ("CRM", "We prioritize your growth by delivering robust CRM solutions tailored to your business needs. Close deals faster, automate tedious tasks, and keep track of your pipelines with ease.",
-                     '<span class="svc__chips" aria-hidden="true"><span class="chip">New Leads</span>'
-                     '<span class="chip chip--progress">In Progress</span><span class="chip chip--closed">Closed</span></span>'),
-        "web-design.html": ("Web Design &amp; Development", "We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.", ""),
-        "social-media.html": ("Social Media Management", "We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.", ""),
-        "photo-video.html": ("Photo &amp; Video Production", "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.", ""),
-    }
-    cards = "".join(svc_card(P, href, card_text[href][0], svc_photo(P, href), card_text[href][1], card_text[href][2])
-                    for href in SVC_ORDER)
-    services = f"""<section class="svc" data-universe-zone aria-labelledby="svc-title">
-  <div class="shell svc__head"><h2 id="svc-title" class="display">Services</h2></div>
-  <div class="shell svc__track">{cards}</div>
+    rows = "".join(story_row(P, label, line, href, side, kind, i) for i, (label, line, href, side, kind) in enumerate(STORY))
+    story = f"""<section class="story" aria-labelledby="story-title">
+  <div class="shell story__intro">
+    <h2 id="story-title" class="display" data-r="words">{split_words("Reach More, Stress Less", kw=True)}</h2>
+    <p class="lead" data-r="up">Let Buldiy handle your social media and run your website so you can stay focused on running your business. We boost your visibility, strengthen your image, and help you reach your goals, without added stress.</p>
+  </div>
+  <div class="shell story__rows">{RIBBON}{rows}</div>
 </section>"""
 
-    scenes = (
-        scene(P, "web", '<a href="web-design.html"><span>Web Design &amp;</span> <span>Development</span></a>',
-              "We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.",
-              hd(P, "webdesign-scene", SZ_FULL), "sc-web")
-        + scene(P, "social", '<a href="social-media.html"><span class="st-a">Social Media</span> <span class="st-b">Management</span></a>',
-                "We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.",
-                hd(P, "social-scene", SZ_FULL), "sc-social")
-        + scene(P, "photo", '<a href="photo-video.html"><span>Photo &amp; Video</span> <span>Production</span></a>',
-                "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.",
-                pic(P, "gallery-05", SZ_FULL, pos="50% 45%", alt_override=""), "sc-photo")
-    )
-
-    reel_items = "".join(
-        f'<a class="strip__item lb" href="{P}images/gallery/{s}-1600.webp" data-cursor="view">{pic(P, s, SZ_REEL)}</a>'
-        for s in HOME_REEL)
-    strip = f"""<section class="strip" aria-labelledby="strip-title">
-  <div class="strip__track" role="region" aria-labelledby="strip-title" tabindex="0" data-gallery>
-    <div class="strip__head">
-      <h2 id="strip-title" class="display">Professional Photos, Lasting Impressions</h2>
-      <p class="lead">Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography.</p>
+    board_html = board(P, demo=True).replace('class="window board" data-board', 'class="window board" data-board data-board-auto', 1)
+    crm = f"""<section class="sec crm-home" aria-labelledby="crm-title">
+  <div class="shell crm-home__row">
+    <div class="crm-home__copy">
+      <h2 id="crm-title" class="display" data-r="words">{split_words("Everything in One Place", kw=True)}</h2>
+      <p class="lead" data-r="up">Access your full suite of tools to build, launch, and scale your marketing.</p>
+      <div class="btn-row" data-r="up">{btn("View Pricing", P + "crm.html#pricing", "primary")}{btn("CRM", P + "crm.html", "ghost")}{sticker("7-Days Free Trial", "0deg")}</div>
     </div>
-    {reel_items}
-    <a class="strip__end" href="{P}photo-video.html" data-magnetic data-cursor="view"><span>Photo &amp; Video Production</span></a>
+    <div class="crm-home__panel" data-r="photo">{board_html}</div>
   </div>
-</section>"""
-
-    crm = f"""<section class="sec" aria-labelledby="crm-title">
-  <div class="shell head head--split">
-    <h2 id="crm-title">Everything in One Place</h2>
-    <p class="lead">Access your full suite of tools to build, launch, and scale your marketing.</p>
-  </div>
-  {roller(ROLLER_ITEMS)}
+  {slogans()}
   <div class="shell">
     {spec([
         ("CRM System", ["See all contacts info", "Filters &amp; relations", "Conversions", "Pipelines"]),
@@ -836,60 +993,49 @@ def body_home(c):
         ("Ecommerce", ["Payments", "Inventory management", "Client billing", "Invoicing tools"]),
         ("Mobile App", ["Mobile lead hub", "Real-time bookings", "Instant outreach", "Organized dashboard"]),
     ])}
-    <div class="btn-row btn-row--start">
-      {btn("View Pricing", P + "crm.html#pricing", "primary")}
-      {btn("CRM", P + "crm.html", "ghost")}
-      {sticker("7-Days Free Trial", "6deg")}
-    </div>
   </div>
 </section>"""
 
-    prompt = ('"Generate a high-converting landing page for a modern marketing agency. Use a clean light theme, '
-              'a bold headline, and a lead capture form in the hero section."')
-    tiles = "".join(
-        f'<div class="ai__tile" data-tilt><h3 class="display">{t}</h3><ul>'
-        + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>"
-        for t, items in [
-            ("Instant Generation", ["Turn ideas into live pages", "No technical skills needed", "Bypass development time"]),
-            ("Smart Responsive Design", ["Flawless on every screen", "Automatic mobile scaling", "Perfect fluid grids"]),
-            ("Conversion-Focused Copy", ["Persuasive sales text", "Tailored to your industry", "Drives immediate action"]),
-            ("Chat-Driven Tweaks", ["Refine via simple chat", "Change styles instantly", "Real-time visual feedback"]),
-            ("Built-In Automation", ["Direct CRM connection", "Capture leads instantly", "Launch workflows on day one"]),
-        ])
-    ai = f"""<section class="sec ai" aria-labelledby="ai-title">
-  <div class="shell">
-    <div class="ai__grid">
-      <div class="ai__text">
-        <h2 id="ai-title">Stop Coding. Start Creating with Buldiy AI.</h2>
-        <p class="lead">Meet your new intelligent assistant. Transform simple text prompts into fully responsive, conversion-ready websites in seconds.</p>
-        <div class="btn-row">{btn("Explore Features", P + "buldiy-ai.html", "primary", "", " data-magnetic")}</div>
-      </div>
-      <div class="ai__window window">
-        <div class="ai__bar" aria-hidden="true"></div>
-        <div class="ai__body">
-          <p class="prompt" data-words>{split_words(prompt)}</p>
-          <p class="ai__status"><img src="{P}images/brand/logo-buldiy.webp" width="400" height="400" alt="" decoding="async" loading="lazy"><span>Generating your website...</span></p>
-        </div>
-      </div>
+    ai = f"""<section class="sec ai-home" data-loop aria-labelledby="ai-title">
+  <div class="shell ai-home__row">
+    <div class="ai-home__copy">
+      <h2 id="ai-title" class="display" data-r="words">{split_words("Stop Coding. Start Creating with Buldiy AI.", kw=True)}</h2>
+      <p class="lead" data-r="up">Meet your new intelligent assistant. Transform simple text prompts into fully responsive, conversion-ready websites in seconds.</p>
+      <div class="btn-row" data-r="up">{btn("Explore Features", P + "buldiy-ai.html", "primary")}</div>
     </div>
-    <div class="ai__tiles">{tiles}</div>
+    <div class="ai-home__visual" data-r="pop">{aiwin(HOME_PROMPT)}</div>
+  </div>
+  <div class="shell chips-row">{stat_chips(["Instant Generation", "Smart Responsive Design", "Conversion-Focused Copy", "Chat-Driven Tweaks", "Built-In Automation"])}</div>
+</section>"""
+    return hero + story + marquee(P) + crm + ai + lightbox_html(P) + cta_burst(P)
+
+
+def body_photo(c):
+    P = c["P"]
+    hero = f"""<section class="hero hero--inner hero--photo" aria-labelledby="hero-title">
+  <div class="shell hero__center">
+    <h1 id="hero-title" class="page-title display" data-r="words">{split_words("Photo &amp; Video Production")}</h1>
+    <p class="lead" data-r="up">We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.</p>
+    <div class="btn-row btn-row--center" data-r="up">{btn("Get in contact with us", "contact.html", "primary", "lg")}</div>
   </div>
 </section>"""
-    return hero + services + marquee(P) + scenes + strip + crm + ai + lightbox_html(P) + cta_burst(P)
+    head = (f'<div class="shell wave__head"><h2 id="gallery-title" class="display" data-r="words">'
+            f'{split_words("Professional Photos, Lasting Impressions")}</h2>'
+            f'<p class="lead" data-r="up">{WALL_LEAD}</p></div>')
+    return hero + wave_section(P) + head + lightbox_html(P) + cta_burst(P, "photo-video")
 
 
 def body_marketing(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--marketing" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
+    hero = f"""<section class="hero hero--inner hero--marketing" aria-labelledby="hero-title" data-loop>
   <div class="shell grid-split">
     <div class="grid-split__text hero__copy">
-      <h1 id="hero-title" class="page-title display">{split_chars("Build Your Brand’s Future")}</h1>
-      <p class="lead">Work with professional problem solvers who deliver fast results and support you around the clock.</p>
-      <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", " data-magnetic")}</div>
+      <h1 id="hero-title" class="page-title display" data-r="words">{head_words("Build Your Brand’s Future")}</h1>
+      <p class="lead" data-r="up">Work with professional problem solvers who deliver fast results and support you around the clock.</p>
+      <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", "")}</div>
     </div>
     <div class="grid-split__media">
-      <div class="fan" data-tilt>
+      <div class="fan">
         <div class="fan__card">{pic(P, "gallery-02", "(min-width: 1024px) 280px, 42vw", eager=True)}</div>
         <div class="fan__card">{pic(P, "gallery-05", "(min-width: 1024px) 280px, 42vw")}</div>
         <div class="fan__card">{pic(P, "gallery-04", "(min-width: 1024px) 280px, 42vw")}</div>
@@ -911,18 +1057,19 @@ def body_marketing(c):
         ("social-media.html", "Social Media Management", "Engage your audience and build your brand with data-driven social media strategies. We handle everything from content creation to community management across all major platforms to maximize your online footprint.", hd(P, "social-pro", SZ_CARD, pos="60% 50%")),
         ("photo-video.html", "Photo &amp; Video Production", "We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.", pic(P, "gallery-12", SZ_CARD)),
     ]
-    stack = "".join(
-        f'<li><a class="stack__card" href="{P}{href}" style="--i:{i}" data-cursor="view">'
-        f'<div class="stack__photo">{img}</div><div class="stack__copy"><h3 class="display"><span>{label}</span></h3>'
-        f'<p>{text}</p></div><span class="stack__dim" aria-hidden="true"></span></a></li>'
-        for i, (href, label, text, img) in enumerate(cards))
+    media = [
+        f'<figure class="story__pic" data-r="photo">{hd(P, "webdesign-pro", "(min-width: 1024px) 40vw, 90vw", cls="story__img")}</figure>',
+        f'<div class="story__pic" data-r="photo">{phone_feed(P)}</div>',
+        f'<figure class="story__pic" data-r="photo">{pic(P, "gallery-12", "(min-width: 1024px) 40vw, 90vw", cls="story__img")}</figure>',
+    ]
+    rows = "".join(service_row(P, label, text, href, "left" if i % 2 == 0 else "right", media[i])
+                   for i, (href, label, text, _img) in enumerate(cards))
     services = f"""<section class="sec" aria-labelledby="services-title">
   <div class="shell">
     <div class="head"><h2 id="services-title">Services</h2></div>
-    <ul class="stack">{stack}</ul>
+    <div class="svc-rows">{rows}</div>
   </div>
 </section>"""
-
     faq = f"""<section class="sec sec--deep" aria-labelledby="faq-title">
   <div class="shell grid-faq">
     <div class="grid-faq__head">
@@ -937,28 +1084,28 @@ def body_marketing(c):
 
 def body_web(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--web" aria-labelledby="hero-title">
-  <div class="shell"><div class="hero__copy">
-    <h1 id="hero-title" class="page-title display">{split_chars("Web Design & Development")}</h1>
-    <p class="lead">We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.</p>
-    <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", " data-magnetic")}</div>
+    hero = f"""<section class="hero hero--inner hero--web" data-loop aria-labelledby="hero-title">
+  <div class="shell"><div class="hero__copy" data-r="up">
+    <h1 id="hero-title" class="page-title display" data-r="words">{head_words("Web Design & Development")}</h1>
+    <p class="lead" data-r="up">We create high-quality, modern websites with fast and reliable delivery, fully mobile-optimized designs, and an SEO-ready structure tailored for your brand.</p>
+    <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", "")}</div>
   </div></div>
-  <div class="frame">{hd_wide(P, "webdesign-pro", SZ_FULL, eager=True, cls="frame__img")}<span class="frame__scrim" aria-hidden="true"></span></div>
+  <div class="browser" data-r="photo"><div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="browser__view">{hd_wide(P, "webdesign-pro", SZ_FULL, eager=True)}</div></div>
 </section>"""
 
     statement = f"""<section class="sec">
   <div class="shell"><p class="stmt" data-words>{split_words("Generate high-converting landing pages instantly or let our experts craft a custom, mobile-optimized experience. We build fast, beautiful, and fully functional websites tailored perfectly to your business identity.")}</p></div>
 </section>"""
 
-    includes = f"""<section class="sec sec--deep">
+    includes = f"""<section class="sec sec--deep" data-loop>
   <div class="shell grid-split">
     <div class="grid-split__text">
       <p class="visually-hidden">Includes</p>
-      <div class="tiles">{tile("globe", "tile--big tile--blue")}{tile("server", "tile--big tile--blue")}{tile("mail", "tile--big tile--blue")}</div>
+      <div class="tiles">{tile_pop("globe")}{tile_pop("server")}{tile_pop("mail")}</div>
       <p class="includes-line display">Includes domain name management, hosting and email services.</p>
     </div>
     <div class="grid-split__media">
-      <p class="lead">Secure your unique online identity effortlessly. We offer seamless domain registration, transfer, and management services, ensuring your digital real estate is always protected, active, and perfectly routed.</p>
+      <p class="lead" data-r="up">Secure your unique online identity effortlessly. We offer seamless domain registration, transfer, and management services, ensuring your digital real estate is always protected, active, and perfectly routed.</p>
     </div>
   </div>
 </section>"""
@@ -973,12 +1120,12 @@ def body_web(c):
 
 def body_social(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--social" aria-labelledby="hero-title">
-  <div class="hero__visual-social">{hd_wide(P, "social-pro", SZ_FULL, eager=True)}<span class="hero__scrim" aria-hidden="true"></span></div>
-  <div class="shell"><div class="hero__copy">
+    hero = f"""<section class="hero hero--inner hero--social" data-loop aria-labelledby="hero-title">
+  <div class="hero__visual-social" data-r="photo">{phone_feed(P)}</div>
+  <div class="shell"><div class="hero__copy" data-r="up">
     <h1 id="hero-title" class="page-title display"><span class="st-a">Social Media</span> <span class="st-b">Management</span></h1>
-    <p class="lead">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p>
-    <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", " data-magnetic")}</div>
+    <p class="lead" data-r="up">We manage your social channels with weekly content posting, strategic growth and engagement, creative reels, and consistent efforts to boost online exposure.</p>
+    <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", "")}</div>
   </div></div>
 </section>"""
 
@@ -988,7 +1135,7 @@ def body_social(c):
 
     qa_sec = f"""<section class="sec sec--deep" aria-labelledby="qa-title">
   <div class="shell grid-split">
-    <figure class="grid-split__text tilt-card" data-tilt>{hd(P, "social-qa", "(min-width: 1024px) 472px, 100vw", cls="tilt-card__img")}</figure>
+    <figure class="grid-split__text tilt-card" data-r="photo">{hd(P, "social-qa", "(min-width: 1024px) 472px, 100vw", cls="tilt-card__img")}</figure>
     <div class="grid-split__media">
       <article class="qa"><h2 id="qa-title" class="qa__q">How can social media management services help my business?</h2><p class="qa__a">Our social media marketing services are designed to boost your online presence, increase engagement, and generate more leads. We manage platforms like Facebook, Instagram and TikTok to help your brand grow effectively.</p></article>
     </div>
@@ -1012,66 +1159,6 @@ def lightbox_html(P):
 WALL_PHOTOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wall", "photos.json"), encoding="utf-8"))
 WALL_BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
 WALL_LEAD = "Browse professional photos captured by our in-house team, showcasing the quality of our photo and video production services. We offer full video production as well, and this section will be updated in the future to include our video projects alongside our photography."
-
-
-def wall_card(P, p):
-    src = f"{P}images/gallery/gallery-{p['n']}-480.webp"
-    alt = hesc(p["alt"], quote=True)
-    return (f'<a class="bg3d__card" href="{P}images/gallery/gallery-{p["n"]}-1600.webp" data-w="{p["w"]}" data-h="{p["h"]}" '
-            f'data-cursor="view" style="background-image:url({p["preview"]})">'
-            f'<img src="{WALL_BLANK}" data-src="{src}" width="{p["iw"]}" height="{p["ih"]}" alt="{alt}">'
-            f'<noscript><img src="{src}" width="{p["iw"]}" height="{p["ih"]}" alt="{alt}" loading="lazy"></noscript></a>')
-
-
-def wall_section(P):
-    def ring(k):
-        return "".join(wall_card(P, p) for p in WALL_PHOTOS if p["ring"] == k)
-    return f"""<div class="bg3d" data-bg3d>
-<section class="bg3d__hero" aria-labelledby="gallery-title">
-  <header class="bg3d__head">
-    <h2 class="bg3d__title" id="gallery-title">Professional Photos, <span>Lasting Impressions</span></h2>
-    <p class="bg3d__hint">Drag to spin, tap to open</p>
-  </header>
-  <div class="bg3d__stage" data-bg3d-stage>
-    <div class="bg3d__floor" aria-hidden="true"></div>
-    <div class="bg3d__wheel" data-bg3d-wheel>
-      <div class="bg3d__ring">{ring(0)}</div>
-      <div class="bg3d__ring">{ring(1)}</div>
-    </div>
-    <button type="button" class="bg3d__btn bg3d__pause" data-paused="false" aria-label="Pause spinning"><svg class="bg3d__i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="bg3d__i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
-  </div>
-</section>
-<p class="lead bg3d__lead">{WALL_LEAD}</p>
-<dialog class="bg3d__view" aria-label="Photo viewer">
-  <div class="bg3d__shade"></div>
-  <img class="bg3d__big" src="{WALL_BLANK}" width="1" height="1" alt="" draggable="false">
-  <p class="bg3d__count" aria-live="polite"></p>
-  <button type="button" class="bg3d__btn bg3d__close" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button type="button" class="bg3d__btn bg3d__prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button type="button" class="bg3d__btn bg3d__next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-</dialog>
-</div>"""
-
-
-def body_photo(c):
-    P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--photo" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
-  <div class="shell grid-split">
-    <div class="grid-split__text hero__copy">
-      <h1 id="hero-title" class="page-title display">{split_chars("Photo & Video Production")}</h1>
-      <p class="lead">We deliver professional photography, high-end video production, expert editing and retouching, and branded visual content that elevates your business presence.</p>
-      <div class="btn-row">{btn("Get in contact with us", "contact.html", "primary", "lg", " data-magnetic")}</div>
-    </div>
-    <div class="grid-split__media collage" data-tilt>
-      <figure>{pic(P, "gallery-05", "(min-width: 1024px) 280px, 42vw", eager=True)}</figure>
-      <figure>{pic(P, "gallery-03", "(min-width: 1024px) 280px, 42vw")}</figure>
-      <figure>{pic(P, "gallery-04", "(min-width: 1024px) 280px, 42vw")}</figure>
-    </div>
-  </div>
-</section>"""
-
-    return hero + wall_section(P) + lightbox_html(P) + cta_burst(P, "photo-video")
 
 
 MOD_LABEL = {"crm": "CRM System", "auto": "Automations", "shop": "Ecommerce", "cal": "Scheduling", "fin": "Financials"}
@@ -1170,15 +1257,14 @@ def modules_block(P):
 
 def body_crm(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--crm" data-universe-zone aria-labelledby="hero-title">
-  <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
+    hero = f"""<section class="hero hero--inner hero--crm" aria-labelledby="hero-title" data-loop>
   <div class="shell grid-split">
     <div class="grid-split__text hero__copy">
-      <h1 id="hero-title" class="page-title display">{split_chars("Everything in One Place")}</h1>
-      <p class="lead">Access your full suite of tools to build, launch, and scale your marketing.</p>
-      <div class="btn-row">{btn("View Pricing", "#pricing", "primary", "lg", " data-magnetic")}</div>
+      <h1 id="hero-title" class="page-title display" data-r="words">{head_words("Everything in One Place")}</h1>
+      <p class="lead" data-r="up">Access your full suite of tools to build, launch, and scale your marketing.</p>
+      <div class="btn-row">{btn("View Pricing", "#pricing", "primary", "lg", "")}</div>
     </div>
-    <div class="grid-split__media hero__board" data-tilt>{board(P, lazy=False)}</div>
+    <div class="grid-split__media hero__board sky-panel">{board(P, lazy=False).replace('class="window board" data-board', 'class="window board" data-board data-board-auto', 1)}</div>
   </div>
 </section>"""
 
@@ -1186,7 +1272,7 @@ def body_crm(c):
   <div class="shell">
     <div class="head head--split">
       <h2 id="modules-title">Manage Clients, Bookings, And Sales Effortlessly</h2>
-      <p class="lead">Run your business from one powerful platform designed to keep everything organized and accessible. Our software helps you manage clients, track bookings, monitor sales, and stay in control of your daily operations with ease.</p>
+      <p class="lead" data-r="up">Run your business from one powerful platform designed to keep everything organized and accessible. Our software helps you manage clients, track bookings, monitor sales, and stay in control of your daily operations with ease.</p>
     </div>
     {modules_block(P)}
     <div class="btn-row btn-row--start">{btn("View Pricing", "#pricing", "ghost")}</div>
@@ -1197,7 +1283,7 @@ def body_crm(c):
   <div class="shell">
     <div class="head head--split">
       <h2 id="inc-title">Everything Included With Your CRM</h2>
-      <p class="lead">We prioritize your growth by delivering robust CRM solutions tailored to your business needs. Close deals faster, automate tedious tasks, and keep track of your pipelines with ease.</p>
+      <p class="lead" data-r="up">We prioritize your growth by delivering robust CRM solutions tailored to your business needs. Close deals faster, automate tedious tasks, and keep track of your pipelines with ease.</p>
     </div>
     {spec([
         ("Lead &amp; Contact Management", "Organize all your leads and customers in one unified database with rich profiles, activity history, and custom tags."),
@@ -1248,7 +1334,7 @@ def body_crm(c):
   <div class="shell grid-split">
     <div class="grid-split__text"><h2 id="app-title">Your All-In-One Mobile Lead Management App</h2></div>
     <div class="grid-split__media">
-      <p class="lead">Buldiy Marketing gives you a powerful mobile Lead Connector that keeps everything you need on the go. Make calls, send messages, manage conversations, and stay connected with clients from one simple interface. View bookings, track form submissions, and keep your workflow running smoothly wherever you are.</p>
+      <p class="lead" data-r="up">Buldiy Marketing gives you a powerful mobile Lead Connector that keeps everything you need on the go. Make calls, send messages, manage conversations, and stay connected with clients from one simple interface. View bookings, track form submissions, and keep your workflow running smoothly wherever you are.</p>
       <p class="lead" style="margin-top: 16px">Stay on top of your pipeline with built-in email and SMS tools for fast, professional outreach. Every lead is organized in a clean dashboard so you can instantly see who needs attention. Buldiy Marketing’s mobile app makes managing your business easier and more effective anytime, anywhere.</p>
       <div class="btn-row" style="margin-top: 24px">
         {btn("Download on the App Store", "https://apps.apple.com/us/app/lead-connector/id1564302502", "ghost")}
@@ -1262,11 +1348,11 @@ def body_crm(c):
 
 def body_contact(c):
     P = c["P"]
-    hero = f"""<section class="hero hero--inner hero--contact" data-universe-zone aria-labelledby="hero-title">
+    hero = f"""<section class="hero hero--inner hero--contact" aria-labelledby="hero-title" data-loop>
   <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
   <div class="shell"><div class="hero__copy">
-    <h1 id="hero-title" class="page-title display">{split_chars("We’re Ready To Help You")}</h1>
-    <p class="lead">Have a question or idea? Reach out, our team’s ready to listen.</p>
+    <h1 id="hero-title" class="page-title display" data-r="words">{head_words("We’re Ready To Help You")}</h1>
+    <p class="lead" data-r="up">Have a question or idea? Reach out, our team’s ready to listen.</p>
   </div></div>
 </section>"""
     rows = [
@@ -1284,13 +1370,12 @@ def body_contact(c):
     <div class="grid-contact__help">
       <h2 id="here-title">We’re Here to Help</h2>
       <h3 class="h3-sub">Get in Touch with Us Today</h3>
-      <p class="lead">Quick, friendly support - always ready to help!</p>
-      <p class="lead">For marketing clients, please call any of your group (Viber or WhatsApp) members, or simply call us at <a href="tel:+35722522303">+357 22 522303</a>. For software support, you can always call our CY or US phone number to reach out to us.</p>
+      <p class="lead" data-r="up">Quick, friendly support - always ready to help!</p>
+      <p class="lead" data-r="up">For marketing clients, please call any of your group (Viber or WhatsApp) members, or simply call us at <a href="tel:+35722522303">+357 22 522303</a>. For software support, you can always call our CY or US phone number to reach out to us.</p>
       <p class="office">Our main office is located in Nicosia, where our core team collaborates and manages daily operations.</p>
       {form_slot(P, "contact")}
     </div>
     <div class="grid-contact__dir">
-      <div class="postcard" data-tilt>{hd(P, "contact-postcard", "(min-width: 1024px) 400px, 100vw")}</div>
       <h3 class="h3-sub">Contact Info</h3>
       <ul class="dir">{rows_html}</ul>
     </div>
@@ -1311,7 +1396,7 @@ def body_404(c):
         (P + "contact.html", "Contact"),
     ]
     lis = "".join(f'<li><a class="svc-nav__link" href="{href}">{label}</a></li>' for href, label in items)
-    return f"""<section class="nf" aria-labelledby="nf-title">
+    return f"""<section class="nf" aria-labelledby="nf-title" data-loop>
   <div class="hero__visual" aria-hidden="true">{poster(P)}</div>
   <div class="shell nf__inner">
     <p class="nf__code" aria-hidden="true">404</p>
@@ -1373,7 +1458,7 @@ def body_buldiy_ai(c):
     P = c["P"]
     hero = slot_hero(P, "hero--ai", "Bring your ideas to life",
                      "Bring your way past roadblocks with a smart platform delivering instant results.",
-                     btn("Get Access To Buldiy AI", CRM_PRICING, "primary", "lg", " data-magnetic")
+                     btn("Get Access To Buldiy AI", CRM_PRICING, "primary", "lg", "")
                      + btn("Explore Features", "#bento-features", "ghost", "lg"),
                      "ai-hero", SZ_HERO_SLOT)
     intro = f"""<section class="sec" aria-labelledby="ai-title">
@@ -1381,22 +1466,21 @@ def body_buldiy_ai(c):
     <div class="grid-split__text">
       <p class="kicker">The Future of Web Design is Here</p>
       <div class="head"><h2 id="ai-title">Stop Coding. Start Creating with Buldiy AI.</h2>
-      <p class="lead">Transform your ideas into high-converting, fully functional websites in seconds. Describe what you want in plain English, and let Buldiy AI generate modern layouts, compelling copy, and seamless integrations instantly.</p></div>
-      <div class="prompt"><p>{AI_PROMPT}</p></div>
+      <p class="lead" data-r="up">Transform your ideas into high-converting, fully functional websites in seconds. Describe what you want in plain English, and let Buldiy AI generate modern layouts, compelling copy, and seamless integrations instantly.</p></div>
     </div>
-    <div class="grid-split__media slot">{photo_slot(P, "ai-detail", SZ_HALF)}</div>
+    <div class="grid-split__media">{aiwin(AI_PROMPT)}</div>
   </div>
 </section>"""
     features = f"""<section class="sec sec--deep" id="bento-features" aria-labelledby="features-title">
   <div class="shell">
     <div class="head"><h2 id="features-title">Instant Results. Flawless Execution.</h2>
-    <p class="lead">Work with professional problem-solvers who deliver fast results and support you around the clock.</p></div>
+    <p class="lead" data-r="up">Work with professional problem-solvers who deliver fast results and support you around the clock.</p></div>
     {spec(AI_FEATURES, "spec--ai")}
   </div>
 </section>"""
     cta = cta_live(P, "Ready to Transform Your Future?",
                    "Join thousands of businesses scaling faster with Buldiy Marketing. Step into the future of AI-driven business growth and watch your ideas come to life instantly.",
-                   btn("Get Access To Buldiy AI Now", CRM_PRICING, "light", "lg", " data-magnetic"), "cta-title")
+                   btn("Get Access To Buldiy AI Now", CRM_PRICING, "light", "lg", ""), "cta-title")
     return hero + intro + features + cta
 
 
@@ -1404,16 +1488,16 @@ def body_careers(c):
     P = c["P"]
     hero = slot_hero(P, "hero--careers", "Build Your Future Here",
                      "Join a team driven by innovation, collaboration, and growth.",
-                     btn("Join the Team", "#join-the-team", "primary", "lg", " data-magnetic"),
+                     btn("Join the Team", "#join-the-team", "primary", "lg", ""),
                      "careers-hero", SZ_HERO_SLOT)
     roles = "".join(
-        f'<li class="role"><h3 class="role__name">{name}</h3><p class="role__tag">{tag}</p>'
+        f'<li class="role" data-r="up"><h3 class="role__name">{name}</h3><p class="role__tag">{tag}</p>'
         '<ul class="role__list">' + "".join(f"<li>{x}</li>" for x in items) + "</ul></li>"
         for name, tag, items in CAREER_ROLES)
     work = f"""<section class="sec" aria-labelledby="work-title">
   <div class="shell">
     <div class="head"><h2 id="work-title">Work With Purpose, Grow With Us</h2>
-    <p class="lead">Be part of a team that values flexibility, creativity, and a healthy work environment. At Buldiy, you’ll develop your skills, contribute to meaningful projects, and grow alongside professionals who are dedicated to doing great work every day. If you’re interested in joining us, you can easily apply using the form below.</p></div>
+    <p class="lead" data-r="up">Be part of a team that values flexibility, creativity, and a healthy work environment. At Buldiy, you’ll develop your skills, contribute to meaningful projects, and grow alongside professionals who are dedicated to doing great work every day. If you’re interested in joining us, you can easily apply using the form below.</p></div>
     <ul class="roles">{roles}</ul>
   </div>
 </section>"""
@@ -1421,9 +1505,9 @@ def body_careers(c):
   <div class="shell grid-split">
     <div class="grid-split__text">
       <div class="head"><h2 id="culture-title">Your Career at Buldiy Marketing</h2>
-      <p class="lead">We offer opportunities across sales, social media management, web development, design, and tribe management, giving you room to advance in a role that fits your strengths. Our team values flexibility and a supportive work environment, helping you stay productive while maintaining balance in your day-to-day work.</p></div>
+      <p class="lead" data-r="up">We offer opportunities across sales, social media management, web development, design, and tribe management, giving you room to advance in a role that fits your strengths. Our team values flexibility and a supportive work environment, helping you stay productive while maintaining balance in your day-to-day work.</p></div>
     </div>
-    <div class="grid-split__media slot">{photo_slot(P, "careers-culture", SZ_HALF)}</div>
+    <div class="grid-split__media slot" data-r="photo">{photo_slot(P, "careers-culture", SZ_HALF)}</div>
   </div>
 </section>"""
     areas = spec(CAREER_AREAS, "spec--areas")
@@ -1450,18 +1534,18 @@ def body_careers(c):
 
 def body_affiliate(c):
     P = c["P"]
-    hero = poster_hero(P, "hero--affiliate", split_chars("Drive Clients and Get Paid, We do the Rest"),
+    hero = poster_hero(P, "hero--affiliate", head_words("Drive Clients and Get Paid, We do the Rest"),
                        "Join our affiliate program and get rewarded for spreading the word.",
-                       btn("Sign up now", "#affiliate-signup", "primary", "lg", " data-magnetic")
+                       btn("Sign up now", "#affiliate-signup", "primary", "lg", "")
                        + btn("Affiliate Login", LIVE_AFFILIATE_LOGIN, "ghost", "lg"))
     earn = f"""<section class="sec" aria-labelledby="earn-title">
   <div class="shell">
     <div class="head"><h2 id="earn-title">Earn More, Grow Faster</h2>
-    <p class="lead">Join Buildiy as an affiliate and earn recurring income by promoting our services. Share your link to bring in new clients or new affiliates, and enjoy steady monthly commissions with full support from our team.</p></div>
+    <p class="lead" data-r="up">Join Buildiy as an affiliate and earn recurring income by promoting our services. Share your link to bring in new clients or new affiliates, and enjoy steady monthly commissions with full support from our team.</p></div>
     {spec(AFF_EARN, "spec--aff")}
   </div>
 </section>"""
-    stats = "".join(f'<li class="stat"><p class="stat__value">{v}</p><p class="stat__label">{l}</p></li>' for v, l in AFF_STATS)
+    stats = "".join(f'<li class="stat" data-r="pop"><p class="stat__value">{v}</p><p class="stat__label">{l}</p></li>' for v, l in AFF_STATS)
     essentials_text = AFF_ESSENTIALS_TEXT.replace("Terms & Conditions", '<a href="' + P + 'affiliate-terms.html">Terms &amp; Conditions</a>')
     essentials = f"""<section class="sec sec--deep" aria-labelledby="essentials-title">
   <div class="shell">
@@ -1539,14 +1623,28 @@ def canon(file):
     return SITE if file == "index.html" else SITE + file
 
 
+HEAD_SCRIPT = r"""<script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;var on=/[?&]motion=on\b/.test(location.search),calm=!on&&matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.add('js',calm?'calm':'anim');try{localStorage.removeItem('b4-motion')}catch(e){}setTimeout(function(){if(!window.b5){h.classList.remove('anim','calm')}},4000)})(document)</script>"""
+
+
+# Background dots (theme, 2026-12-24): 14 small coloured dots that drift slowly; CSS only, behind the content.
+_DOTS = [(8, 12, "#3b82f6", 14, -8, 38), (22, 64, "#ec4899", -10, 12, 44), (38, 18, "#22c55e", 12, 10, 52),
+         (47, 82, "#ef4444", -14, -6, 36), (61, 9, "#eab308", 10, -12, 46), (72, 58, "#06b6d4", -8, 14, 58),
+         (84, 24, "#3b82f6", 16, 6, 41), (92, 76, "#ec4899", -12, -10, 49), (16, 40, "#eab308", 9, -16, 55),
+         (55, 46, "#22c55e", -12, 8, 43), (30, 92, "#06b6d4", 8, -10, 50), (78, 40, "#ef4444", -10, 12, 47),
+         (68, 88, "#3b82f6", 12, -8, 39), (4, 70, "#ec4899", 14, 4, 51)]
+BG_DOTS = ('<div class="bg-dots" aria-hidden="true">'
+           + "".join(f'<i style="--x:{x}%;--y:{y}%;--c:{c};--dx:{dx}px;--dy:{dy}px;--d:{d}s"></i>' for x, y, c, dx, dy, d in _DOTS)
+           + "</div>\n")
+
+
 def page(c, title, desc, body, canonical=None, og=None, noindex=False, body_key="", home=False):
     P = c["P"]
+    body = words_headings(body)
     head = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<meta name="color-scheme" content="light dark">',
-        '<meta name="theme-color" content="#05061a" media="(prefers-color-scheme: dark)">',
-        '<meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">',
+        '<meta name="color-scheme" content="light">',
+        '<meta name="theme-color" content="#ffffff">',
         f"<title>{title}</title>",
     ]
     if desc:
@@ -1570,33 +1668,24 @@ def page(c, title, desc, body, canonical=None, og=None, noindex=False, body_key=
             f'<meta name="twitter:description" content="{desc}">',
             f'<meta name="twitter:image" content="{SITE}{img_path}">',
         ]
-    home_attr = ' data-home="1"' if home else ""
     head += [
         f'<link rel="icon" href="{P}images/brand/logo-buldiy.png" type="image/png">',
-        '<link rel="preconnect" href="https://fonts.googleapis.com">',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        f'<link rel="stylesheet" href="{FONT_URL}">',
-        "<script" + home_attr + ">(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;h.classList.add('js');"
-        "if(d.currentScript.dataset.home){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;"
-        "if(!r&&!sessionStorage.getItem('b4-intro')&&localStorage.getItem('b4-motion')!=='off'){h.classList.add('intro');sessionStorage.setItem('b4-intro','1');}}catch(e){}}})(document)</script>",
+        f'<link rel="stylesheet" href="{P}fonts/fonts.css">',
         f'<link rel="stylesheet" href="{P}css/site.css">',
-        '<script type="importmap">{"imports":{"three":"' + (P or "./") + 'vendor/three/three.module.min.js","three/addons/":"' + (P or "./") + 'vendor/three/addons/"}}</script>',
+        HEAD_SCRIPT,
         f'<script type="module" src="{P}js/main.js"></script>',
     ]
     head_html = "\n  ".join(head)
-    intro = intro_html() if home else ""
     return (
         f"<!-- {c['file']} - {VER} - {DATE} -->\n"
         "<!doctype html>\n"
-        '<html lang="en">\n<head>\n  ' + head_html + f'\n</head>\n<body data-page="{body_key}">\n'
+        '<html lang="en">\n<head>\n  ' + head_html + f'\n</head>\n<body data-page="{body_key}">\n{BG_DOTS}'
         '<a class="skip-link" href="#main">Skip to content</a>\n'
-        + intro + "\n"
-        + '<div class="bg-glow" aria-hidden="true"></div>\n'
         + header(c)
         + '\n<main id="main">\n'
         + body
         + "\n</main>\n"
-        + footer(c)
+        + words_headings(footer(c), kw=False)
         + "\n</body>\n</html>\n"
     )
 
@@ -1638,13 +1727,15 @@ def minify_css(src, corpus):
     return css
 
 
+JS_IN_USE = ["main.js", "motion.js", "wall.js", "ui/header.js", "ui/board.js", "ui/tabs.js", "ui/pricing.js", "ui/lightbox.js"]
+
+
 def js_sources():
+    """v5: only the modules main.js still imports (unused files stay on disk, unlinked, so their CSS is pruned)."""
     out = []
-    for root, _dirs, files in os.walk(JS_DIR):
-        for name in files:
-            if name.endswith(".js") and not (root.endswith(os.sep + "three") and name == "b-path.js"):
-                with open(os.path.join(root, name), encoding="utf-8") as f:
-                    out.append(f.read())
+    for rel in JS_IN_USE:
+        with open(os.path.join(JS_DIR, rel.replace("/", os.sep)), encoding="utf-8") as f:
+            out.append(f.read())
     return "".join(out)
 
 

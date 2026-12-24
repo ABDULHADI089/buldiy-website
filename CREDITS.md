@@ -142,3 +142,14 @@ These are the HD stock photos (`images/stock-hd/`). The "Used on" column is the 
 | `careers-culture` | Used on: careers.html (v4.5) | Pavel Danilyuk | https://www.pexels.com/photo/8640075/ | Pexels License |
 | `ai-hero` | Used on: buldiy-ai.html (v4.5) | Mizuno K | https://www.pexels.com/photo/12899196/ | Pexels License |
 | `ai-detail` | Used on: buldiy-ai.html (v4.5) | Towfiqu barbhuiya | https://www.pexels.com/photo/11495746/ | Pexels License |
+
+## Fonts (v5.1 theme, 2026-12-24)
+
+Inter and Playfair Display are self-hosted in `fonts/` (woff2 subsets from Google Fonts, served with `fonts/fonts.css`).
+
+| Font | Used for | Source | Licence |
+|---|---|---|---|
+| Inter (variable, weights 400 to 900) | All headings and body text, footer Greek | Google Fonts, `fonts/inter-normal-*.woff2` | SIL Open Font License 1.1 |
+| Playfair Display (italic, weight 700) | CTA line only | Google Fonts, `fonts/playfair-display-italic-*.woff2` | SIL Open Font License 1.1 |
+
+Gabarito and Manrope (v5.0.0) are no longer loaded; the theme change of 2026-12-24 replaced them with Inter.

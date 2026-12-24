@@ -1,4 +1,4 @@
-// ui/lightbox.js - v4.5.0 - 2026-12-18
+// ui/lightbox.js - v5.0.0 - 2026-12-24 (white lightbox; calm replaces reduced motion)
 // Photo viewer (ported from v3, now with several galleries per page: Home reel 8, Photo & Video 15).
 // Each [data-gallery] container lists its photo links (a.lb). Native <dialog>: Esc closes, focus returns.
 const $ = (s, c = document) => c.querySelector(s);
@@ -7,7 +7,7 @@ const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 export function initLightbox() {
   const dialog = $('dialog.lightbox');
   if (!dialog || typeof dialog.showModal !== 'function') return;
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => document.documentElement.classList.contains('calm');
   const countEl = $('.lightbox__count', dialog);
   const imgEl = $('.lightbox__img', dialog);
   const figureEl = $('.lightbox__figure', dialog);

@@ -1,27 +1,22 @@
-<!-- 404.html - v4.5.0 - 2026-12-24 -->
+<!-- 404.html - v5.0.0 - 2026-12-24 -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#05061a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <title>Page not found | Buldiy Marketing</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/buldiy-website/images/brand/logo-buldiy.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&amp;family=Manrope:wght@400..700&amp;display=swap">
-  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;h.classList.add('js');if(d.currentScript.dataset.home){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('b4-intro')&&localStorage.getItem('b4-motion')!=='off'){h.classList.add('intro');sessionStorage.setItem('b4-intro','1');}}catch(e){}}})(document)</script>
+  <link rel="stylesheet" href="/buldiy-website/fonts/fonts.css">
   <link rel="stylesheet" href="/buldiy-website/css/site.css">
-  <script type="importmap">{"imports":{"three":"/buldiy-website/vendor/three/three.module.min.js","three/addons/":"/buldiy-website/vendor/three/addons/"}}</script>
+  <script>(function(d){var h=d.documentElement;if(!('noModule' in HTMLScriptElement.prototype))return;var on=/[?&]motion=on\b/.test(location.search),calm=!on&&matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.add('js',calm?'calm':'anim');try{localStorage.removeItem('b4-motion')}catch(e){}setTimeout(function(){if(!window.b5){h.classList.remove('anim','calm')}},4000)})(document)</script>
   <script type="module" src="/buldiy-website/js/main.js"></script>
 </head>
 <body data-page="404">
+<div class="bg-dots" aria-hidden="true"><i style="--x:8%;--y:12%;--c:#3b82f6;--dx:14px;--dy:-8px;--d:38s"></i><i style="--x:22%;--y:64%;--c:#ec4899;--dx:-10px;--dy:12px;--d:44s"></i><i style="--x:38%;--y:18%;--c:#22c55e;--dx:12px;--dy:10px;--d:52s"></i><i style="--x:47%;--y:82%;--c:#ef4444;--dx:-14px;--dy:-6px;--d:36s"></i><i style="--x:61%;--y:9%;--c:#eab308;--dx:10px;--dy:-12px;--d:46s"></i><i style="--x:72%;--y:58%;--c:#06b6d4;--dx:-8px;--dy:14px;--d:58s"></i><i style="--x:84%;--y:24%;--c:#3b82f6;--dx:16px;--dy:6px;--d:41s"></i><i style="--x:92%;--y:76%;--c:#ec4899;--dx:-12px;--dy:-10px;--d:49s"></i><i style="--x:16%;--y:40%;--c:#eab308;--dx:9px;--dy:-16px;--d:55s"></i><i style="--x:55%;--y:46%;--c:#22c55e;--dx:-12px;--dy:8px;--d:43s"></i><i style="--x:30%;--y:92%;--c:#06b6d4;--dx:8px;--dy:-10px;--d:50s"></i><i style="--x:78%;--y:40%;--c:#ef4444;--dx:-10px;--dy:12px;--d:47s"></i><i style="--x:68%;--y:88%;--c:#3b82f6;--dx:12px;--dy:-8px;--d:39s"></i><i style="--x:4%;--y:70%;--c:#ec4899;--dx:14px;--dy:4px;--d:51s"></i></div>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<div class="bg-glow" aria-hidden="true"></div>
 <header class="hdr">
   <div class="shell hdr__bar">
     <a class="hdr__logo" href="/buldiy-website/index.html"><img src="/buldiy-website/images/brand/logo-buldiy-120.webp" width="120" height="120" alt="Buldiy Logo" decoding="async"></a>
@@ -37,17 +32,16 @@
         <li class="hdr__item hdr__item--login"><a class="hdr__link hdr__login" href="https://app.buldiymarketing.com/">Login</a></li>
       </ul>
     </nav>
-    <button class="hdr__motion" id="motion-toggle" type="button" data-paused="false" aria-label="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg></button>
-    <a class="btn btn--primary btn--sm hdr__cta" href="/buldiy-website/contact.html" data-magnetic><span class="btn__label">Contact</span></a>
+    <a class="btn btn--primary btn--sm hdr__cta" href="/buldiy-website/contact.html"><span class="btn__label">Contact</span></a>
     <button class="hdr__toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </div>
 </header>
 <main id="main">
-<section class="nf" aria-labelledby="nf-title">
-  <div class="hero__visual" aria-hidden="true"><img class="b-poster" src="/buldiy-website/images/brand/b-poster-600.webp" srcset="/buldiy-website/images/brand/b-poster-600.webp 600w, /buldiy-website/images/brand/b-poster-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async"></div>
+<section class="nf" aria-labelledby="nf-title" data-loop>
+  <div class="hero__visual" aria-hidden="true"><div class="stage-b" aria-hidden="true"><i class="blob blob--sky"></i><i class="blob blob--blush"></i><div class="b-float"><img class="b-poster" src="/buldiy-website/images/brand/b-poster-600.webp" srcset="/buldiy-website/images/brand/b-poster-600.webp 600w, /buldiy-website/images/brand/b-poster-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 80vw" width="1200" height="1200" alt="" decoding="async"><span class="b-sweep"></span></div></div></div>
   <div class="shell nf__inner">
     <p class="nf__code" aria-hidden="true">404</p>
-    <h1 id="nf-title" class="nf__title display">Page not found</h1>
+    <h1 id="nf-title" class="nf__title display" data-r="words"><span class="visually-hidden">Page not found</span><span aria-hidden="true"><span class="w">Page</span> <span class="w">not</span> <span class="w">found</span></span></h1>
     <nav aria-label="Pages"><ul class="svc-nav__list"><li><a class="svc-nav__link" href="/buldiy-website/">Home</a></li><li><a class="svc-nav__link" href="/buldiy-website/marketing.html">Marketing</a></li><li><a class="svc-nav__link" href="/buldiy-website/web-design.html">Web Design &amp; Development</a></li><li><a class="svc-nav__link" href="/buldiy-website/social-media.html">Social Media Management</a></li><li><a class="svc-nav__link" href="/buldiy-website/photo-video.html">Photo &amp; Video Production</a></li><li><a class="svc-nav__link" href="/buldiy-website/crm.html">CRM</a></li><li><a class="svc-nav__link" href="/buldiy-website/contact.html">Contact</a></li></ul></nav>
   </div>
 </section>
@@ -62,7 +56,7 @@
       </div>
     </div>
     <nav class="ftr__col ftr__col--company" aria-labelledby="f-company">
-      <h2 id="f-company">Company</h2>
+      <h2 id="f-company" data-r="words"><span class="visually-hidden">Company</span><span aria-hidden="true"><span class="w">Company</span></span></h2>
       <ul class="ftr__list">
         <li><a href="/buldiy-website/index.html">Home</a></li>
         <li><a href="/buldiy-website/careers.html">Careers</a></li>
@@ -70,7 +64,7 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--partner" aria-labelledby="f-partner">
-      <h2 id="f-partner">Partner With Us</h2>
+      <h2 id="f-partner" data-r="words"><span class="visually-hidden">Partner With Us</span><span aria-hidden="true"><span class="w">Partner</span> <span class="w">With</span> <span class="w">Us</span></span></h2>
       <ul class="ftr__list">
         <li><a href="https://app.buldiymarketing.com/">Login</a></li>
         <li><a href="/buldiy-website/become-an-affiliate.html">Become An Affiliate</a></li>
@@ -78,7 +72,7 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--services" aria-labelledby="f-services">
-      <h2 id="f-services">Services</h2>
+      <h2 id="f-services" data-r="words"><span class="visually-hidden">Services</span><span aria-hidden="true"><span class="w">Services</span></span></h2>
       <ul class="ftr__list">
         <li><a href="/buldiy-website/web-design.html">Web Design &amp; Development</a></li>
         <li><a href="/buldiy-website/social-media.html">Social Media Management</a></li>
@@ -89,11 +83,11 @@
       </ul>
     </nav>
     <nav class="ftr__col ftr__col--contact" aria-labelledby="f-contact">
-      <h2 id="f-contact">Contact Info</h2>
+      <h2 id="f-contact" data-r="words"><span class="visually-hidden">Contact Info</span><span aria-hidden="true"><span class="w">Contact</span> <span class="w">Info</span></span></h2>
       <ul class="ftr__list">
         <li><a href="tel:+35722522303">+357 22 522303 (CY)</a></li>
         <li><a href="tel:+18622420873">+1 (862) 242-0873 (US)</a></li>
-        <li><a href="mailto:admin@buldiymarketing.com">admin@<wbr>buldiymarketing<wbr>.com</a></li>
+        <li><a href="mailto:admin@buldiymarketing.com">admin@buldiymarketing.com</a></li>
         <li><a href="mailto:info@buldiy.com">info@buldiy.com</a></li>
       </ul>
     </nav>
